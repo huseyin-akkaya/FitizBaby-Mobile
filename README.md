@@ -1,6 +1,6 @@
 # FitizBaby Mobil
 
-FitizBaby Mobil; ürünlerin kalori, protein, karbonhidrat, şeker ve yağ değerlerini incelemeyi kolaylaştıran eğitim amaçlı bir mini katalog uygulamasıdır. FitizBaby web projesinin yeşil, sade ve eğlenceli marka dilini mobil ekrana taşır.
+FitizBaby Mobil; ürünlerin kalori, protein, karbonhidrat, şeker ve yağ değerlerini incelemeyi kolaylaştıran eğitim amaçlı bir mini katalog uygulamasıdır. Temelde geliştirmelerini web üzerinden yatığı projeyi andorid için yönergeye uygun şekilde düzenledim. Halihazırda geliştirmeye devam ettiğim bu projeyi teslim süresi nedeniyle öncelikliolarak yönerge şartlarına uygun yapmaya çabaladım.
 
 ## Kullanılan Teknolojiler
 
@@ -53,4 +53,4 @@ assets/
 5. **Ürün detayı:** Ürün adı, açıklaması ve besin değerleri görünmeli.
 6. **Sepet state örneği:** Ürün eklendikten sonra buton metni ve sayaç değişmiş olmalı.
 
-Ekran görüntülerini `screenshots/` klasöründe saklayıp README'ye ekleyebilirsiniz.
+Ekran görüntülerini `Screenshots/` klasöründe blunmakta
