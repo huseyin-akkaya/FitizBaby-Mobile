@@ -75,15 +75,19 @@ class ProductCard extends StatelessWidget {
                 product.brand,
                 style: const TextStyle(fontSize: 12, color: Color(0xFF71717A)),
               ),
+              const SizedBox(height: 8),
               const Spacer(),
               Row(
                 children: [
                   Expanded(
-                    child: _Value(text: '${product.calories}', label: 'kcal'),
+                    child: _Value(
+                      text: '${product.calories ?? '—'}',
+                      label: 'kcal',
+                    ),
                   ),
                   Expanded(
                     child: _Value(
-                      text: '${product.protein} g',
+                      text: '${product.protein ?? '—'} g',
                       label: 'Protein',
                     ),
                   ),

@@ -1,172 +1,118 @@
 import 'package:flutter/material.dart';
-
+import '../account.dart';
 import '../models/product.dart';
+import 'meals.dart';
 
-class ProductDetailScreen extends StatefulWidget {
-  const ProductDetailScreen({super.key});
-
-  @override
-  State<ProductDetailScreen> createState() => _ProductDetailScreenState();
+Future<void> favorite(BuildContext context, Account account, Product p) async {
+  try {
+    await account.toggle(p.id);
+  } catch (e) {
+    if (context.mounted) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(message(e))));
+    }
+  }
 }
 
-class _ProductDetailScreenState extends State<ProductDetailScreen> {
-  int cartCount = 0;
+List<String> values(Product p) => [
+  p.name,
+  p.brand,
+  p.serving,
+  '${p.calories ?? '—'} kcal',
+  '${p.protein ?? '—'} g',
+  '${p.carbs ?? '—'} g',
+  '${p.fat ?? '—'} g',
+  '${p.sugar ?? '—'} g',
+];
+const labels = [
+  'Ürün',
+  'Marka',
+  'Referans',
+  'Enerji',
+  'Protein',
+  'Karbonhidrat',
+  'Yağ',
+  'Şeker',
+];
 
+class Comparison extends StatelessWidget {
+  const Comparison(this.account, this.productIds, {super.key})
+    : assert(productIds.length >= 2 && productIds.length <= 4);
+  final Account account;
+  final List<String> productIds;
+
+  List<Product> get items => [
+    for (final id in productIds)
+      account.products.firstWhere((product) => product.id == id),
+  ];
   @override
   Widget build(BuildContext context) {
-    final product = ModalRoute.of(context)!.settings.arguments as Product;
+    final columns = items.map(values).toList();
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Ürün Detayı'),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 16),
-            child: Badge(
-              label: Text('$cartCount'),
-              child: const Icon(Icons.shopping_bag_outlined),
-            ),
-          ),
-        ],
-      ),
+      appBar: AppBar(title: const Text('Karşılaştır')),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              height: 220,
-              width: double.infinity,
-              decoration: BoxDecoration(
-                color: const Color(0xFFE8F7ED),
-                borderRadius: BorderRadius.circular(26),
-              ),
-              alignment: Alignment.center,
-              child: Text(product.emoji, style: const TextStyle(fontSize: 100)),
-            ),
-            const SizedBox(height: 22),
-            Chip(
-              label: Text(product.category),
-              backgroundColor: const Color(0xFFE8F7ED),
-              side: BorderSide.none,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              product.name,
-              style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w900),
-            ),
-            Text(
-              product.brand,
-              style: const TextStyle(fontSize: 15, color: Color(0xFF71717A)),
-            ),
-            const SizedBox(height: 16),
-            Text(
-              product.description,
-              style: const TextStyle(
-                fontSize: 16,
-                height: 1.5,
-                color: Color(0xFF52525B),
-              ),
-            ),
-            const SizedBox(height: 24),
-            const Text(
-              '100 g için besin değerleri',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
-            ),
-            const SizedBox(height: 12),
-            GridView.count(
-              crossAxisCount: 2,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              childAspectRatio: 2.25,
-              crossAxisSpacing: 10,
-              mainAxisSpacing: 10,
-              children: [
-                _MacroTile(
-                  label: 'Kalori',
-                  value: '${product.calories} kcal',
-                  color: const Color(0xFFFFF7D6),
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Table(
+            defaultColumnWidth: const FixedColumnWidth(145),
+            border: TableBorder.all(color: Colors.black12),
+            children: [
+              for (int i = 0; i < labels.length; i++)
+                TableRow(
+                  children: [
+                    for (final value in [
+                      labels[i],
+                      for (final column in columns) column[i],
+                    ])
+                      Padding(
+                        padding: const EdgeInsets.all(10),
+                        child: Text(value),
+                      ),
+                  ],
                 ),
-                _MacroTile(
-                  label: 'Protein',
-                  value: '${product.protein} g',
-                  color: const Color(0xFFE8F7ED),
-                ),
-                _MacroTile(
-                  label: 'Karbonhidrat',
-                  value: '${product.carbs} g',
-                  color: const Color(0xFFEFF6FF),
-                ),
-                _MacroTile(
-                  label: 'Şeker',
-                  value: '${product.sugar} g',
-                  color: const Color(0xFFFFF1F2),
-                ),
-                _MacroTile(
-                  label: 'Yağ',
-                  value: '${product.fat} g',
-                  color: const Color(0xFFF3E8FF),
-                ),
-              ],
-            ),
-            const SizedBox(height: 24),
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton.icon(
-                onPressed: () {
-                  setState(() => cartCount++);
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Ürün sepete eklendi.')),
-                  );
-                },
-                icon: const Icon(Icons.add_shopping_cart_rounded),
-                label: Text(
-                  cartCount == 0 ? 'Sepete Ekle' : 'Sepette $cartCount adet',
-                ),
-                style: FilledButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 15),
-                  textStyle: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
-class _MacroTile extends StatelessWidget {
-  final String label;
-  final String value;
-  final Color color;
-  const _MacroTile({
-    required this.label,
-    required this.value,
-    required this.color,
-  });
-
+class ProductDetailScreen extends StatelessWidget {
+  const ProductDetailScreen(this.account, this.id, {super.key});
+  final Account account;
+  final String id;
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(15),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.center,
+    final p = account.products.firstWhere((p) => p.id == id);
+    return Scaffold(
+      appBar: AppBar(title: const Text('Ürün detayı')),
+      body: ListView(
+        padding: const EdgeInsets.all(20),
         children: [
-          Text(
-            value,
-            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+          Text(p.name, style: Theme.of(context).textTheme.headlineSmall),
+          Text('${p.brand} · ${p.category}'),
+          Text(p.description),
+          for (int i = 2; i < labels.length; i++)
+            ListTile(title: Text(labels[i]), subtitle: Text(values(p)[i])),
+          ListenableBuilder(
+            listenable: account,
+            builder: (_, _) => OutlinedButton(
+              onPressed: () => favorite(context, account, p),
+              child: Text(
+                account.favorites.contains(id)
+                    ? 'Favorilerden çıkar'
+                    : 'Favorilere ekle',
+              ),
+            ),
           ),
-          Text(
-            label,
-            style: const TextStyle(fontSize: 12, color: Color(0xFF52525B)),
+          FilledButton(
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => Meals(account, product: p)),
+            ),
+            child: const Text('Öğüne ekle'),
           ),
         ],
       ),

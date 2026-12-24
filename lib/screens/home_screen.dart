@@ -11,7 +11,14 @@ class HomeScreen extends StatelessWidget {
           children: [
             Icon(Icons.eco_rounded, color: Color(0xFF16A34A)),
             SizedBox(width: 8),
-            Text('FitizBaby', style: TextStyle(fontWeight: FontWeight.w800)),
+            Flexible(
+              child: Text(
+                'FitizBaby',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontWeight: FontWeight.w800),
+              ),
+            ),
           ],
         ),
       ),
@@ -19,80 +26,78 @@ class HomeScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Image.asset(
-              'assets/images/hero-cartoon.png',
-              height: 245,
-              fit: BoxFit.cover,
-              alignment: Alignment.topLeft,
+            AspectRatio(
+              aspectRatio: 1916 / 609,
+              child: Image.asset(
+                'assets/images/hero-cartoon.png',
+                fit: BoxFit.contain,
+              ),
             ),
-            Transform.translate(
-              offset: const Offset(0, -22),
-              child: Container(
-                padding: const EdgeInsets.fromLTRB(22, 28, 22, 22),
-                decoration: const BoxDecoration(
-                  color: Color(0xFFFAFAFA),
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      'Etiketi değil,\ndeğerleri karşılaştır.',
-                      style: TextStyle(
-                        fontSize: 30,
-                        height: 1.12,
-                        fontWeight: FontWeight.w900,
-                        color: Color(0xFF18181B),
-                      ),
+            Container(
+              padding: const EdgeInsets.fromLTRB(22, 28, 22, 22),
+              decoration: const BoxDecoration(
+                color: Color(0xFFFAFAFA),
+                borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Etiketi değil,\ndeğerleri karşılaştır.',
+                    style: TextStyle(
+                      fontSize: 30,
+                      height: 1.12,
+                      fontWeight: FontWeight.w900,
+                      color: Color(0xFF18181B),
                     ),
-                    const SizedBox(height: 12),
-                    const Text(
-                      'Kalori, protein ve şekeri tek bakışta gör. Sana uygun ürünü daha kolay seç.',
-                      style: TextStyle(
-                        fontSize: 16,
-                        height: 1.5,
-                        color: Color(0xFF52525B),
-                      ),
+                  ),
+                  const SizedBox(height: 12),
+                  const Text(
+                    'Kalori, protein ve şekeri tek bakışta gör. Sana uygun ürünü daha kolay seç.',
+                    style: TextStyle(
+                      fontSize: 16,
+                      height: 1.5,
+                      color: Color(0xFF52525B),
                     ),
-                    const SizedBox(height: 22),
-                    SizedBox(
-                      width: double.infinity,
-                      child: FilledButton.icon(
-                        onPressed: () =>
-                            Navigator.pushNamed(context, '/products'),
-                        icon: const Icon(Icons.grid_view_rounded),
-                        label: const Text('Ürünleri Keşfet'),
-                        style: FilledButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 15),
-                          textStyle: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                          ),
+                  ),
+                  const SizedBox(height: 22),
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      onPressed: () =>
+                          Navigator.pushNamed(context, '/products'),
+                      icon: const Icon(Icons.grid_view_rounded),
+                      label: const Text('Ürünleri Keşfet'),
+                      style: FilledButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 15),
+                        textStyle: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                     ),
-                    const SizedBox(height: 24),
-                    const Row(
-                      children: [
-                        Expanded(
-                          child: _FeatureCard(
-                            icon: Icons.compare_arrows_rounded,
-                            title: 'Karşılaştır',
-                            color: Color(0xFFE8F7ED),
-                          ),
+                  ),
+                  const SizedBox(height: 24),
+                  const Row(
+                    children: [
+                      Expanded(
+                        child: _FeatureCard(
+                          icon: Icons.compare_arrows_rounded,
+                          title: 'Karşılaştır',
+                          color: Color(0xFFE8F7ED),
                         ),
-                        SizedBox(width: 12),
-                        Expanded(
-                          child: _FeatureCard(
-                            icon: Icons.track_changes_rounded,
-                            title: 'Hedefini Seç',
-                            color: Color(0xFFF3E8FF),
-                          ),
+                      ),
+                      SizedBox(width: 12),
+                      Expanded(
+                        child: _FeatureCard(
+                          icon: Icons.track_changes_rounded,
+                          title: 'Hedefini Seç',
+                          color: Color(0xFFF3E8FF),
                         ),
-                      ],
-                    ),
-                  ],
-                ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
           ],

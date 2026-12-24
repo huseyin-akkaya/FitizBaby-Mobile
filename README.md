@@ -1,56 +1,43 @@
 # FitizBaby Mobil
 
-FitizBaby Mobil; ürünlerin kalori, protein, karbonhidrat, şeker ve yağ değerlerini incelemeyi kolaylaştıran eğitim amaçlı bir mini katalog uygulamasıdır. Temelde geliştirmelerini web üzerinden yatığı projeyi andorid için yönergeye uygun şekilde düzenledim. Halihazırda geliştirmeye devam ettiğim bu projeyi teslim süresi nedeniyle öncelikliolarak yönerge şartlarına uygun yapmaya çabaladım.
+FitizBaby, paketli gıdaların besin değerlerini incelemek, ürün karşılaştırmak ve günlük öğünleri takip etmek için geliştirilen bir Flutter uygulamasıdır. Android uygulaması ve web sitesi aynı demo hesabını kullanır.
 
-## Kullanılan Teknolojiler
+Geliştirmeye devam ettiğim FitizBaby web projesini Android’e uyarladım. Teslim süresini göz önünde bulundurarak ders yönergesindeki zorunlu özelliklere öncelik verdim.
 
-- Flutter 3.44.8
-- Dart 3.12.2
-- Material Design (`material.dart`)
-- Ekstra paket kullanılmamıştır.
+## Android Studio ile çalıştırma
 
-## Özellikler
+1. Flutter SDK ve Android SDK kurulu bir bilgisayarda deponun kök klasörünü açın. Bu klasörde `pubspec.yaml` bulunur.
+2. Terminalde `flutter pub get` çalıştırın.
+3. İnternete bağlı, tarayıcısı olan bir Android emülatörü veya telefon seçin.
+4. `lib/main.dart` dosyasını **Run** ile başlatın.
 
-- Ana sayfa, ürün listesi ve ürün detay ekranı
-- `Navigator` ve named route ile sayfalar arası geçiş
-- Route argument ile seçilen ürünü detay sayfasına taşıma
-- `Product` model sınıfı ve yerel JSON simülasyonu
-- `GridView` ile ürün kartları
-- Ürün ve marka adına göre arama
-- Kategoriye göre filtreleme
-- Favori ve sepete ekleme state simülasyonu
-- Yerel asset görseli
+Uygulama varsayılan olarak yayındaki demo sunucusuna bağlanır. Bilgisayarda Node.js veya PostgreSQL kurulumu gerekmez.
 
-## Çalıştırma Adımları
+## İlk kullanım
 
-1. Bilgisayarınızda Flutter SDK'nın kurulu olduğundan emin olun.
-   Android derlemesi için JDK 17 kullanılması önerilir.
-2. Proje klasörünü Visual Studio Code veya Android Studio ile açın.
-3. Terminalde proje klasörüne geçin.
-4. `flutter pub get` komutunu çalıştırın.
-5. Bir Android emülatörü açın veya fiziksel cihaz bağlayın.
-6. `flutter run` komutunu çalıştırın.
+**Kaydol** düğmesi web kayıt formunu tarayıcıda açar. Demo için bir deneme e-postası ve başka yerde kullanmadığınız en az 15 karakterlik bir parola seçin. Kayıt tamamlanınca uygulamaya geri dönüp aynı bilgilerle **Giriş yap** düğmesini kullanın.
 
-## Klasör Yapısı
+Ücretsiz sunucu bir süre kullanılmadığında uykuya geçebilir. İlk bağlantı yaklaşık bir dakika sürebilir. Demo ortamında e-posta gönderimi ve parola kurtarma kapalıdır. Gerçek sağlık verileri girmeyin.
 
-```text
-lib/
-├── data/       Yerel ürün verileri
-├── models/     Product model sınıfı
-├── screens/    Uygulama ekranları
-├── widgets/    Tekrar kullanılan ürün kartı
-└── main.dart   Tema ve route tanımları
-assets/
-└── images/     Uygulama görselleri
+## Deneme akışı
+
+- Ürün adıyla arayın. Kategori, marka ve protein filtrelerini deneyin.
+- **Kıyasla** ile 2–4 ürün seçip her birinin 100 g veya 100 ml başına değerlerini inceleyin.
+- Ürün detayında favori ekleyin veya bir öğüne miktar kaydedin.
+- Sağ üst menüden **Favoriler**, **Öğünler** ve **Beslenme asistanı** sayfalarını açın.
+- Webde aynı hesapla kayıtlı bir öğünü görmek için mobilde aynı tarihi seçin. Webde sonradan değişen favorileri yeniden giriş yaparak güncelleyebilirsiniz.
+
+## Geliştirme
+
+API iletişimi için `http` paketi kullanılır. Kayıt sayfası Android tarayıcısında açılır. Oturum uygulama belleğinde tutulur.
+
+```sh
+flutter analyze
+flutter test
 ```
 
-## Teslim İçin Ekran Görüntüleri
+Testler örnek HTTP yanıtlarıyla çalışır. Küçük ekran kontrolleri 360 dp ile 320 dp genişliklerini ve büyütülmüş metni kapsar.
 
-1. **Ana sayfa:** Logo, banner ve “Ürünleri Keşfet” butonu görünmeli.
-2. **Ürün listesi:** Arama alanı, kategori filtreleri ve GridView görünmeli.
-3. **Arama veya filtre sonucu:** Örneğin “Süt Ürünleri” seçiliyken ürünler görünmeli.
-4. **Favori state örneği:** Bir ürün favoride ve üstteki sayaç değişmiş olmalı.
-5. **Ürün detayı:** Ürün adı, açıklaması ve besin değerleri görünmeli.
-6. **Sepet state örneği:** Ürün eklendikten sonra buton metni ve sayaç değişmiş olmalı.
+[Proje kapsamı](SPEC.md) · [Uygulama planı](PLAN.md) · [Demo ve yerel ayarlar](DEMO.md)
 
-Ekran görüntülerini `Screenshots/` klasöründe blunmakta
+[Screenshots](Screenshots/) klasöründe projenin ilk sürümüne ait ekran görüntüleri bulunur.

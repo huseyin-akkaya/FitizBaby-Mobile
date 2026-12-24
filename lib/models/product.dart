@@ -1,15 +1,15 @@
 class Product {
-  final int id;
+  final String id;
   final String name;
   final String brand;
   final String category;
-  final String emoji;
+  final String emoji, serving;
   final String description;
-  final int calories;
-  final int protein;
-  final int carbs;
-  final int sugar;
-  final int fat;
+  final num? calories;
+  final num? protein;
+  final num? carbs;
+  final num? sugar;
+  final num? fat;
 
   const Product({
     required this.id,
@@ -17,6 +17,7 @@ class Product {
     required this.brand,
     required this.category,
     required this.emoji,
+    this.serving = '100 g',
     required this.description,
     required this.calories,
     required this.protein,
@@ -26,12 +27,13 @@ class Product {
   });
 
   factory Product.fromJson(Map<String, dynamic> json) => Product(
-    id: json['id'],
+    id: json['id'].toString(),
+    serving: json['serving'] ?? '100 g',
     name: json['name'],
     brand: json['brand'],
     category: json['category'],
-    emoji: json['emoji'],
-    description: json['description'],
+    emoji: json['emoji'] ?? '🍽️',
+    description: json['description'] ?? '',
     calories: json['calories'],
     protein: json['protein'],
     carbs: json['carbs'],
@@ -41,6 +43,7 @@ class Product {
 
   Map<String, dynamic> toJson() => {
     'id': id,
+    'serving': serving,
     'name': name,
     'brand': brand,
     'category': category,

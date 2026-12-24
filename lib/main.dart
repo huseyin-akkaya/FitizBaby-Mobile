@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'screens/home_screen.dart';
-import 'screens/product_detail_screen.dart';
-import 'screens/products_screen.dart';
+import 'screens/login.dart';
 
 void main() => runApp(const FitizBabyApp());
 
@@ -28,12 +26,7 @@ class FitizBabyApp extends StatelessWidget {
           elevation: 0,
         ),
       ),
-      initialRoute: '/',
-      routes: {
-        '/': (context) => const HomeScreen(),
-        '/products': (context) => const ProductsScreen(),
-        '/detail': (context) => const ProductDetailScreen(),
-      },
+      home: Login(),
     );
   }
 }
