@@ -15,11 +15,13 @@ Uygulama varsayılan olarak yayındaki demo sunucusuna bağlanır. Bilgisayarda 
 
 ## İlk kullanım
 
-**Kaydol** düğmesi web kayıt formunu tarayıcıda açar. Demo için bir deneme e-postası ve başka yerde kullanmadığınız en az 15 karakterlik bir parola seçin. Kayıt tamamlanınca uygulamaya geri dönüp aynı bilgilerle **Giriş yap** düğmesini kullanın.
+**Kaydol** düğmesi web kayıt formunu tarayıcıda açar. Erişebildiğiniz bir e-posta adresi ve başka yerde kullanmadığınız en az 15 karakterlik bir parola seçin. **Doğrulama kodu gönder** düğmesine basın. Neon Auth üzerinden gelen altı haneli kodu girip kaydı tamamlayın. Uygulamaya dönüp aynı bilgilerle **Giriş yap** düğmesini kullanın. Mevcut hesaplarla doğrudan giriş yapabilirsiniz.
 
-Ücretsiz sunucu bir süre kullanılmadığında uykuya geçebilir. İlk bağlantı yaklaşık bir dakika sürebilir. Demo ortamında e-posta gönderimi ve parola kurtarma kapalıdır. Gerçek sağlık verileri girmeyin.
+Ücretsiz sunucu bir süre kullanılmadığında uykuya geçebilir. İlk bağlantı yaklaşık bir dakika sürebilir. Demoda parola kurtarma kapalıdır. Gerçek sağlık verileri girmeyin.
 
 ## Deneme akışı
+
+Girişte web sürümünün ürünler sayfası açılır. Ders kapsamındaki Flutter ekranlarını denemek için alttaki **Mobil katalog** düğmesine dokunun. Geri tuşuyla web ekranına dönebilirsiniz.
 
 - Ürün adıyla arayın. Kategori, marka ve protein filtrelerini deneyin.
 - **Kıyasla** ile 2–4 ürün seçip her birinin 100 g veya 100 ml başına değerlerini inceleyin.

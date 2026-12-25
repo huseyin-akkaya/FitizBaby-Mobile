@@ -1,8 +1,33 @@
 import 'package:flutter/material.dart';
 
 import '../models/product.dart';
+import '../account.dart';
+
+class ProductImage extends StatelessWidget {
+  const ProductImage(this.product, this.account, {super.key});
+  final Product product;
+  final Account? account;
+
+  @override
+  Widget build(BuildContext context) {
+    final path = product.image;
+    final personal = path.startsWith('/api/v1/products/');
+    final fallback = Text(product.emoji, style: const TextStyle(fontSize: 44));
+    if (!personal && !path.startsWith('/images/products/')) return fallback;
+    final origin = personal ? Account.base : Account.origin;
+    return Image.network(
+      '$origin$path',
+      fit: BoxFit.contain,
+      headers: personal && account?.cookie != null
+          ? {'Cookie': account!.cookie!}
+          : null,
+      errorBuilder: (_, _, _) => fallback,
+    );
+  }
+}
 
 class ProductCard extends StatelessWidget {
+  final Account? account;
   final Product product;
   final bool isFavorite;
   final VoidCallback onFavoritePressed;
@@ -11,6 +36,7 @@ class ProductCard extends StatelessWidget {
   const ProductCard({
     super.key,
     required this.product,
+    this.account,
     required this.isFavorite,
     required this.onFavoritePressed,
     required this.onTap,
@@ -32,17 +58,15 @@ class ProductCard extends StatelessWidget {
               Stack(
                 children: [
                   Container(
-                    height: 88,
+                    height: 126,
                     width: double.infinity,
                     decoration: BoxDecoration(
                       color: const Color(0xFFE8F7ED),
                       borderRadius: BorderRadius.circular(14),
                     ),
                     alignment: Alignment.center,
-                    child: Text(
-                      product.emoji,
-                      style: const TextStyle(fontSize: 48),
-                    ),
+                    padding: const EdgeInsets.all(8),
+                    child: ProductImage(product, account),
                   ),
                   Positioned(
                     right: 2,
@@ -64,7 +88,7 @@ class ProductCard extends StatelessWidget {
               const SizedBox(height: 10),
               Text(
                 product.name,
-                maxLines: 1,
+                maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
                   fontSize: 16,
@@ -72,7 +96,7 @@ class ProductCard extends StatelessWidget {
                 ),
               ),
               Text(
-                product.brand,
+                '${product.brand} · ${product.serving}',
                 style: const TextStyle(fontSize: 12, color: Color(0xFF71717A)),
               ),
               const SizedBox(height: 8),

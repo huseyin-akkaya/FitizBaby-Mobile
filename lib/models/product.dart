@@ -4,6 +4,7 @@ class Product {
   final String brand;
   final String category;
   final String emoji, serving;
+  final String image;
   final String description;
   final num? calories;
   final num? protein;
@@ -17,6 +18,7 @@ class Product {
     required this.brand,
     required this.category,
     required this.emoji,
+    this.image = '',
     this.serving = '100 g',
     required this.description,
     required this.calories,
@@ -33,6 +35,7 @@ class Product {
     brand: json['brand'],
     category: json['category'],
     emoji: json['emoji'] ?? '🍽️',
+    image: json['image'] ?? '',
     description: json['description'] ?? '',
     calories: json['calories'],
     protein: json['protein'],
@@ -48,6 +51,7 @@ class Product {
     'brand': brand,
     'category': category,
     'emoji': emoji,
+    'image': image,
     'description': description,
     'calories': calories,
     'protein': protein,

@@ -8,10 +8,55 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fitizbaby_mobile/account.dart';
 import 'package:fitizbaby_mobile/main.dart';
+import 'package:fitizbaby_mobile/screens/home_screen.dart';
 import 'package:fitizbaby_mobile/registration.dart';
 import 'package:fitizbaby_mobile/widgets/product_card.dart';
+import 'package:fitizbaby_mobile/widgets/turkish_input.dart';
 
 void main() {
+  test('Türkçe ürün arama ve harfler', () {
+    expect(searchKey('ÇİĞ SÜT ıŞık Ö'), 'cig sut isik o');
+  });
+
+  testWidgets('Small Phone klavyesinde @ ve Türkçe harfler', (tester) async {
+    tester.view.physicalSize = const Size(320, 568);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(const FitizBabyApp());
+    final field = find.byType(TextField).first;
+    await tester.enterText(field, 'isimornek.com');
+    final email = tester.widget<TextField>(field).controller!;
+    email.selection = const TextSelection.collapsed(offset: 4);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('@ ekle'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('@ ekle'));
+    expect(email.text, 'isim@ornek.com');
+    tester.view.viewInsets = const FakeViewPadding(bottom: 260);
+    await tester.enterText(find.byType(TextField).last, 'a');
+    await tester.pumpAndSettle();
+    for (final item in [
+      find.text('ğ'),
+      find.byTooltip('Büyük harf'),
+      find.text('İ'),
+    ]) {
+      expect(
+        item,
+        findsOneWidget,
+        reason:
+            'keys: ${find.byType(TurkishKeys).evaluate().length}, focus: ${tester.widget<TextField>(find.byType(TextField).last).focusNode?.hasFocus}',
+      );
+      await Scrollable.ensureVisible(tester.element(item), alignment: .5);
+      await tester.pumpAndSettle();
+      await tester.tap(item);
+      await tester.pumpAndSettle();
+    }
+    expect(
+      tester.widget<TextField>(find.byType(TextField).last).controller!.text,
+      'ağİ',
+    );
+    expect(tester.takeException(), isNull);
+  });
   testWidgets('Giriş ekranı temel içerikleri gösterir', (tester) async {
     await tester.pumpWidget(const FitizBabyApp());
 
@@ -133,11 +178,8 @@ void main() {
         );
       });
       await tester.pumpWidget(MaterialApp(home: Login(client: client)));
-      final hero = find.byType(Image).first;
-      final heroSize = tester.getSize(hero);
-      expect(heroSize.width / heroSize.height, closeTo(1916 / 609, 0.001));
-      expect(tester.widget<Image>(hero).fit, BoxFit.contain);
-
+      expect(find.text('Tekrar hoş geldin'), findsOneWidget);
+      expect(find.byTooltip('@ ekle'), findsOneWidget);
       final signup = find.text('Kaydol');
       await tester.pumpAndSettle();
       expect(signup.hitTestable(), findsOneWidget);
@@ -161,6 +203,13 @@ void main() {
         lessThan(tester.getRect(card).bottom),
       );
       expect(tester.takeException(), isNull);
+      await tester.pumpWidget(
+        MaterialApp(key: UniqueKey(), home: const HomeScreen()),
+      );
+      final hero = find.byType(Image).first;
+      final heroSize = tester.getSize(hero);
+      expect(heroSize.width / heroSize.height, closeTo(1916 / 609, 0.001));
+      expect(tester.widget<Image>(hero).fit, BoxFit.contain);
     });
   }
 }

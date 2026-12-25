@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../account.dart';
 import '../models/product.dart';
 import 'meals.dart';
+import '../widgets/product_card.dart';
 
 Future<void> favorite(BuildContext context, Account account, Product p) async {
   try {
@@ -91,6 +92,8 @@ class ProductDetailScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
+          if (p.image.isNotEmpty)
+            SizedBox(height: 180, child: ProductImage(p, account)),
           Text(p.name, style: Theme.of(context).textTheme.headlineSmall),
           Text('${p.brand} · ${p.category}'),
           Text(p.description),

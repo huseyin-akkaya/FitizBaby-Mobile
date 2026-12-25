@@ -12,6 +12,7 @@ class Account extends ChangeNotifier {
   List<Product> products = [];
   Set<String> favorites = {};
   bool saving = false;
+  int changeCount = 0;
   // The hosted app serves both /register and /api from the same origin.
   static const site = String.fromEnvironment(
     'FITIZBABY_URL',
@@ -76,8 +77,16 @@ class Account extends ChangeNotifier {
     return result;
   }
 
-  Future<void> login(String email, String password) async {
+  Future<void> login(
+    String email,
+    String password, {
+    bool loadCatalog = true,
+  }) async {
     await call('auth/login', {'email': email, 'password': password});
+    if (loadCatalog) await refreshCatalog();
+  }
+
+  Future<void> refreshCatalog() async {
     final rows = await Future.wait([
       call('products/catalog'),
       call('products'),
@@ -99,6 +108,7 @@ class Account extends ChangeNotifier {
         'favorite': !favorites.contains(key),
       });
       favorites = Set<String>.from(r['productIds']);
+      changeCount++;
       notifyListeners();
     } finally {
       saving = false;

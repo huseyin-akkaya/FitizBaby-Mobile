@@ -5,6 +5,7 @@ import 'product_detail_screen.dart';
 import 'meals.dart';
 import '../models/product.dart';
 import '../widgets/product_card.dart';
+import '../widgets/turkish_input.dart';
 
 class ProductsScreen extends StatefulWidget {
   final Account account;
@@ -15,7 +16,6 @@ class ProductsScreen extends StatefulWidget {
 }
 
 class _ProductsScreenState extends State<ProductsScreen> {
-  String searchText = '';
   String selectedCategory = 'Tümü';
 
   Account get account => widget.account;
@@ -25,14 +25,14 @@ class _ProductsScreenState extends State<ProductsScreen> {
   String mode = 'Katalog', brand = 'Tümü';
   bool highProteinOnly = false;
   final search = TextEditingController();
+  final searchFocus = FocusNode();
   @override
   void dispose() {
+    searchFocus.dispose();
     search.dispose();
     super.dispose();
   }
 
-  String normalize(String s) =>
-      s.replaceAll('İ', 'i').replaceAll('I', 'ı').toLowerCase();
   List<String> get categories => [
     'Tümü',
     ...{...products.map((item) => item.category)},
@@ -45,8 +45,8 @@ class _ProductsScreenState extends State<ProductsScreen> {
       }
       if (brand != 'Tümü' && product.brand != brand) return false;
       if (highProteinOnly && (product.protein ?? 0) < 10) return false;
-      final text = normalize('${product.name} ${product.brand}');
-      final matchesSearch = text.contains(normalize(searchText));
+      final text = searchKey('${product.name} ${product.brand}');
+      final matchesSearch = text.contains(searchKey(search.text));
       final matchesCategory =
           selectedCategory == 'Tümü' || product.category == selectedCategory;
       return matchesSearch && matchesCategory;
@@ -57,19 +57,19 @@ class _ProductsScreenState extends State<ProductsScreen> {
       Navigator.push(context, MaterialPageRoute(builder: (_) => page));
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-    listenable: account,
+    listenable: Listenable.merge([account, search]),
     builder: (context, _) {
       final results = filteredProducts;
       return Scaffold(
         appBar: AppBar(
-          automaticallyImplyLeading: false,
+          automaticallyImplyLeading: true,
           title: Text(mode, maxLines: 1, overflow: TextOverflow.ellipsis),
           actions: [
             PopupMenuButton<String>(
               tooltip: 'Hesap ve sayfalar',
               onSelected: (value) {
                 if (value == 'Çıkış') {
-                  Navigator.pop(context);
+                  Navigator.popUntil(context, (route) => route.isFirst);
                   return;
                 }
                 if (value == 'Öğünler') {
@@ -79,7 +79,6 @@ class _ProductsScreenState extends State<ProductsScreen> {
                 setState(() {
                   mode = value;
                   search.clear();
-                  searchText = '';
                   brand = selectedCategory = 'Tümü';
                   highProteinOnly = false;
                 });
@@ -97,127 +96,148 @@ class _ProductsScreenState extends State<ProductsScreen> {
             ),
           ],
         ),
-        body: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-              child: TextField(
-                controller: search,
-                onChanged: (value) => setState(() => searchText = value),
-                decoration: InputDecoration(
-                  hintText: mode == 'Beslenme asistanı'
-                      ? 'Anahtar kelime'
-                      : 'Ürün veya marka ara...',
-                  prefixIcon: const Icon(Icons.search_rounded),
-                  filled: true,
-                  fillColor: Colors.white,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16),
-                    borderSide: BorderSide.none,
+        body: LayoutBuilder(
+          builder: (context, bounds) {
+            final compact = bounds.maxHeight < 330;
+            return Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+                  child: TextField(
+                    controller: search,
+                    focusNode: searchFocus,
+                    decoration: InputDecoration(
+                      hintText: mode == 'Beslenme asistanı'
+                          ? 'Anahtar kelime'
+                          : 'Ürün veya marka ara...',
+                      prefixIcon: const Icon(Icons.search_rounded),
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(16),
+                        borderSide: BorderSide.none,
+                      ),
+                    ),
                   ),
                 ),
-              ),
-            ),
-            SizedBox(
-              height: 64,
-              child: ListView.separated(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 5,
-                ),
-                scrollDirection: Axis.horizontal,
-                itemCount: categories.length + 2,
-                separatorBuilder: (_, _) => const SizedBox(width: 8),
-                itemBuilder: (context, index) {
-                  if (index == 0) {
-                    return PopupMenuButton<String>(
-                      onSelected: (v) => setState(() => brand = v),
-                      itemBuilder: (_) => [
-                        for (final b in {
-                          'Tümü',
-                          ...products.map((p) => p.brand),
-                        })
-                          PopupMenuItem(value: b, child: Text(b)),
-                      ],
-                      child: Chip(label: Text('Marka · $brand')),
-                    );
-                  }
-                  if (index == 1) {
-                    return FilterChip(
-                      label: const Text('Protein ≥ 10 g'),
-                      selected: highProteinOnly,
-                      onSelected: (v) => setState(() => highProteinOnly = v),
-                    );
-                  }
-                  final category = categories[index - 2];
-                  return ChoiceChip(
-                    label: Text(category),
-                    selected: selectedCategory == category,
-                    onSelected: (_) =>
-                        setState(() => selectedCategory = category),
-                  );
-                },
-              ),
-            ),
-            if (selected.isNotEmpty)
-              FilledButton(
-                onPressed: selected.length < 2
-                    ? null
-                    : () => open(
-                        Comparison(account, List.unmodifiable(selected)),
+                if (bounds.maxHeight > 165)
+                  ListenableBuilder(
+                    listenable: searchFocus,
+                    builder: (_, _) => searchFocus.hasFocus
+                        ? TurkishKeys(controller: search)
+                        : const SizedBox.shrink(),
+                  ),
+                if (!compact)
+                  SizedBox(
+                    height: 64,
+                    child: ListView.separated(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 5,
                       ),
-                child: Text('Karşılaştır (${selected.length}/4)'),
-              ),
-            Expanded(
-              child: results.isEmpty
-                  ? const Center(child: Text('Aramana uygun ürün bulunamadı.'))
-                  : LayoutBuilder(
-                      builder: (context, constraints) {
-                        const horizontalPadding = 16.0;
-                        const gap = 12.0;
-                        final minCardWidth = MediaQuery.textScalerOf(
-                          context,
-                        ).scale(140);
-                        final columns =
-                            constraints.maxWidth >=
-                                horizontalPadding * 2 + gap + minCardWidth * 2
-                            ? 2
-                            : 1;
-
-                        return ListView.separated(
-                          padding: const EdgeInsets.all(horizontalPadding),
-                          itemCount: (results.length + columns - 1) ~/ columns,
-                          separatorBuilder: (_, _) =>
-                              const SizedBox(height: gap),
-                          itemBuilder: (context, row) {
-                            final start = row * columns;
-                            return IntrinsicHeight(
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  for (
-                                    var column = 0;
-                                    column < columns;
-                                    column++
-                                  ) ...[
-                                    if (column != 0) const SizedBox(width: gap),
-                                    Expanded(
-                                      child: start + column < results.length
-                                          ? _productCard(
-                                              results[start + column],
-                                            )
-                                          : const SizedBox.shrink(),
-                                    ),
-                                  ],
-                                ],
-                              ),
-                            );
-                          },
+                      scrollDirection: Axis.horizontal,
+                      itemCount: categories.length + 2,
+                      separatorBuilder: (_, _) => const SizedBox(width: 8),
+                      itemBuilder: (context, index) {
+                        if (index == 0) {
+                          return PopupMenuButton<String>(
+                            onSelected: (v) => setState(() => brand = v),
+                            itemBuilder: (_) => [
+                              for (final b in {
+                                'Tümü',
+                                ...products.map((p) => p.brand),
+                              })
+                                PopupMenuItem(value: b, child: Text(b)),
+                            ],
+                            child: Chip(label: Text('Marka · $brand')),
+                          );
+                        }
+                        if (index == 1) {
+                          return FilterChip(
+                            label: const Text('Protein ≥ 10 g'),
+                            selected: highProteinOnly,
+                            onSelected: (v) =>
+                                setState(() => highProteinOnly = v),
+                          );
+                        }
+                        final category = categories[index - 2];
+                        return ChoiceChip(
+                          label: Text(category),
+                          selected: selectedCategory == category,
+                          onSelected: (_) =>
+                              setState(() => selectedCategory = category),
                         );
                       },
                     ),
-            ),
-          ],
+                  ),
+                if (!compact && selected.isNotEmpty)
+                  FilledButton(
+                    onPressed: selected.length < 2
+                        ? null
+                        : () => open(
+                            Comparison(account, List.unmodifiable(selected)),
+                          ),
+                    child: Text('Karşılaştır (${selected.length}/4)'),
+                  ),
+                Expanded(
+                  child: results.isEmpty
+                      ? const Center(
+                          child: Text('Aramana uygun ürün bulunamadı.'),
+                        )
+                      : LayoutBuilder(
+                          builder: (context, constraints) {
+                            const horizontalPadding = 16.0;
+                            const gap = 12.0;
+                            final minCardWidth = MediaQuery.textScalerOf(
+                              context,
+                            ).scale(140);
+                            final columns =
+                                constraints.maxWidth >=
+                                    horizontalPadding * 2 +
+                                        gap +
+                                        minCardWidth * 2
+                                ? 2
+                                : 1;
+
+                            return ListView.separated(
+                              padding: const EdgeInsets.all(horizontalPadding),
+                              itemCount:
+                                  (results.length + columns - 1) ~/ columns,
+                              separatorBuilder: (_, _) =>
+                                  const SizedBox(height: gap),
+                              itemBuilder: (context, row) {
+                                final start = row * columns;
+                                return IntrinsicHeight(
+                                  child: Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children: [
+                                      for (
+                                        var column = 0;
+                                        column < columns;
+                                        column++
+                                      ) ...[
+                                        if (column != 0)
+                                          const SizedBox(width: gap),
+                                        Expanded(
+                                          child: start + column < results.length
+                                              ? _productCard(
+                                                  results[start + column],
+                                                )
+                                              : const SizedBox.shrink(),
+                                        ),
+                                      ],
+                                    ],
+                                  ),
+                                );
+                              },
+                            );
+                          },
+                        ),
+                ),
+              ],
+            );
+          },
         ),
       );
     },
@@ -228,6 +248,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
       Expanded(
         child: ProductCard(
           product: product,
+          account: account,
           isFavorite: favoriteIds.contains(product.id),
           onFavoritePressed: () => favorite(context, account, product),
           onTap: () => open(ProductDetailScreen(account, product.id)),

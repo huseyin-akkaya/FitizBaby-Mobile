@@ -78,6 +78,7 @@ class _MealsState extends State<Meals> {
         'PUT',
       ))['document'];
       if (p != null && mounted) {
+        widget.account.changeCount++;
         ScaffoldMessenger.of(
           context,
         ).showSnackBar(const SnackBar(content: Text('Öğüne eklendi')));
