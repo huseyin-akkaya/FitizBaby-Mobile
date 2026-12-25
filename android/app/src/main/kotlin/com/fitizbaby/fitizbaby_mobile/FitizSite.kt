@@ -89,7 +89,7 @@ private class FitizSite(context: Context, messenger: BinaryMessenger, id: Int, p
                         session = token
                         cookies.setCookie(origin, "$session; Secure; HttpOnly; Path=/; SameSite=Lax") { ok ->
                             if (!disposed && ok) {
-                                browser.loadUrl("$origin/products")
+                                browser.loadUrl("$origin/")
                                 handler.postDelayed(checkSession, 2000)
                             } else if (!disposed) channel.invokeMethod("error", null)
                         }

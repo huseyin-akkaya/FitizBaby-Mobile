@@ -21,7 +21,7 @@ Uygulama varsayılan olarak yayındaki demo sunucusuna bağlanır. Bilgisayarda 
 
 ## Deneme akışı
 
-Girişte web sürümünün ürünler sayfası açılır. Ders kapsamındaki Flutter ekranlarını denemek için alttaki **Mobil katalog** düğmesine dokunun. Geri tuşuyla web ekranına dönebilirsiniz.
+Girişte FitizBaby ana sayfası açılır. Web menüsünden **Ürünler** sayfasına geçebilirsiniz. Ders kapsamındaki Flutter ekranlarını denemek için alttaki **Mobil katalog** düğmesine dokunun. Geri tuşuyla web ekranına dönebilirsiniz.
 
 - Ürün adıyla arayın. Kategori, marka ve protein filtrelerini deneyin.
 - **Kıyasla** ile 2–4 ürün seçip her birinin 100 g veya 100 ml başına değerlerini inceleyin.
