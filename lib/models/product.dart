@@ -1,4 +1,10 @@
+import 'label_review.dart';
+
 class Product {
+  final List<String> ingredients;
+  final LabelReview? review;
+  final bool userProvided;
+  final String source;
   final String id;
   final String name;
   final String brand;
@@ -13,6 +19,10 @@ class Product {
   final num? fat;
 
   const Product({
+    this.ingredients = const [],
+    this.review,
+    this.userProvided = false,
+    this.source = '',
     required this.id,
     required this.name,
     required this.brand,
@@ -30,6 +40,17 @@ class Product {
 
   factory Product.fromJson(Map<String, dynamic> json) => Product(
     id: json['id'].toString(),
+    review: json['labelReview'] == null
+        ? null
+        : LabelReview.fromJson(json['labelReview']),
+    ingredients: List<String>.from(
+      json['ingredients'] ??
+          (json['ingredientsText'] as String?)?.split('\n') ??
+          const [],
+    ),
+    source: json['ingredientSource']?['label'] ?? '',
+    userProvided:
+        json['ingredientsText'] != null || json['userProvided'] == true,
     serving: json['serving'] ?? '100 g',
     name: json['name'],
     brand: json['brand'],

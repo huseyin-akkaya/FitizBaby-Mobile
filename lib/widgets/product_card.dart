@@ -100,6 +100,16 @@ class ProductCard extends StatelessWidget {
                 style: const TextStyle(fontSize: 12, color: Color(0xFF71717A)),
               ),
               const SizedBox(height: 8),
+              if (product.review case final review?)
+                Text(
+                  review.summary,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w600,
+                    color: review.declared
+                        ? const Color(0xff92400e)
+                        : const Color(0xff52525b),
+                  ),
+                ),
               const Spacer(),
               Row(
                 children: [

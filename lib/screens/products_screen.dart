@@ -24,6 +24,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
   final selected = <String>{};
   String mode = 'Katalog', brand = 'Tümü';
   bool highProteinOnly = false;
+  bool fewestFirst = false;
   final search = TextEditingController();
   final searchFocus = FocusNode();
   @override
@@ -39,7 +40,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
   ];
 
   List<Product> get filteredProducts {
-    return products.where((product) {
+    final filtered = products.where((product) {
       if (mode == 'Favoriler' && !favoriteIds.contains(product.id)) {
         return false;
       }
@@ -51,6 +52,18 @@ class _ProductsScreenState extends State<ProductsScreen> {
           selectedCategory == 'Tümü' || product.category == selectedCategory;
       return matchesSearch && matchesCategory;
     }).toList();
+    if (fewestFirst) {
+      filtered.sort((a, b) {
+        final x = a.review, y = b.review;
+        if (x == null || !x.rankable) return y?.rankable == true ? 1 : 0;
+        if (y == null || !y.rankable) return -1;
+        final byCount = x.items.length.compareTo(y.items.length);
+        return byCount != 0
+            ? byCount
+            : x.preservatives.length.compareTo(y.preservatives.length);
+      });
+    }
+    return filtered;
   }
 
   void open(Widget page) =>
@@ -81,6 +94,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
                   search.clear();
                   brand = selectedCategory = 'Tümü';
                   highProteinOnly = false;
+                  fewestFirst = false;
                 });
               },
               itemBuilder: (_) => [
@@ -111,6 +125,28 @@ class _ProductsScreenState extends State<ProductsScreen> {
                           ? 'Anahtar kelime'
                           : 'Ürün veya marka ara...',
                       prefixIcon: const Icon(Icons.search_rounded),
+                      suffixIcon: PopupMenuButton<bool>(
+                        tooltip: 'Sıralama',
+                        initialValue: fewestFirst,
+                        icon: Icon(
+                          Icons.sort,
+                          color: fewestFirst ? Colors.green : null,
+                        ),
+                        onSelected: (value) =>
+                            setState(() => fewestFirst = value),
+                        itemBuilder: (_) => [
+                          CheckedPopupMenuItem(
+                            value: false,
+                            checked: !fewestFirst,
+                            child: const Text('Katalog sırası'),
+                          ),
+                          CheckedPopupMenuItem(
+                            value: true,
+                            checked: fewestFirst,
+                            child: const Text('En az katkı eşleşmesi'),
+                          ),
+                        ],
+                      ),
                       filled: true,
                       fillColor: Colors.white,
                       border: OutlineInputBorder(

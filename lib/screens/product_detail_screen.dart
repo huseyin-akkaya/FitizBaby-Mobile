@@ -3,6 +3,7 @@ import '../account.dart';
 import '../models/product.dart';
 import 'meals.dart';
 import '../widgets/product_card.dart';
+import '../widgets/label_panel.dart';
 
 Future<void> favorite(BuildContext context, Account account, Product p) async {
   try {
@@ -53,27 +54,36 @@ class Comparison extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Karşılaştır')),
       body: SingleChildScrollView(
-        child: SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Table(
-            defaultColumnWidth: const FixedColumnWidth(145),
-            border: TableBorder.all(color: Colors.black12),
-            children: [
-              for (int i = 0; i < labels.length; i++)
-                TableRow(
-                  children: [
-                    for (final value in [
-                      labels[i],
-                      for (final column in columns) column[i],
-                    ])
-                      Padding(
-                        padding: const EdgeInsets.all(10),
-                        child: Text(value),
-                      ),
-                  ],
-                ),
-            ],
-          ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: LabelPanel(items),
+            ),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Table(
+                defaultColumnWidth: const FixedColumnWidth(145),
+                border: TableBorder.all(color: Colors.black12),
+                children: [
+                  for (int i = 0; i < labels.length; i++)
+                    TableRow(
+                      children: [
+                        for (final value in [
+                          labels[i],
+                          for (final column in columns) column[i],
+                        ])
+                          Padding(
+                            padding: const EdgeInsets.all(10),
+                            child: Text(value),
+                          ),
+                      ],
+                    ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -97,6 +107,7 @@ class ProductDetailScreen extends StatelessWidget {
           Text(p.name, style: Theme.of(context).textTheme.headlineSmall),
           Text('${p.brand} · ${p.category}'),
           Text(p.description),
+          LabelPanel([p]),
           for (int i = 2; i < labels.length; i++)
             ListTile(title: Text(labels[i]), subtitle: Text(values(p)[i])),
           ListenableBuilder(
