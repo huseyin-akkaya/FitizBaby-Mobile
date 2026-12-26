@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import '../models/product.dart';
 
 String labelVerdict(List<Product> products) {
-  if (products.any((p) => p.review?.rankable != true)) {
+  if (products.any((p) => !p.canRank)) {
     return 'Eksik veya doğrulanmamış etiketler için sıralama yapılmadı.';
   }
-  if (products.any((p) => p.category != products.first.category)) {
-    return 'Farklı kategorileri ayrı ayrı inceleyebilirsin.';
+  if (products.any((p) => !p.sameType(products.first))) {
+    return 'Sıralama için aynı türde ürünler seç.';
   }
   final min = products
       .map((p) => p.review!.items.length)
@@ -46,6 +46,10 @@ class LabelPanel extends StatelessWidget {
                   color: Color(0xff166534),
                 ),
               ),
+            if (products.any((p) => p.serving != products.first.serving))
+              const Text(
+                'Referans ölçüleri farklı. Katkı sayıları etikete aittir. Besin değerlerini doğrudan karşılaştırma.',
+              ),
             for (final product in products) _ReviewCard(product, compare),
             const Text(
               'Tanınan katkılar ad veya E koduna göre bir kez sayılır. Eşleşme olmaması katkısızlığı kanıtlamaz. Sayı, miktarı veya ürünün ne kadar sağlıklı olduğunu göstermez.',
@@ -78,6 +82,11 @@ class _ReviewCard extends StatelessWidget {
                 '${product.brand} · ${product.name}',
                 style: const TextStyle(fontWeight: FontWeight.bold),
               ),
+            if (product.family.isNotEmpty)
+              Text(
+                '${product.family} · ${product.serving}',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
             if (product.userProvided)
               const Text('Kullanıcı beyanı · Doğrulanmadı'),
             if (review == null)
@@ -105,6 +114,45 @@ class _ReviewCard extends StatelessWidget {
                 const Text('Koruyucu eşleşmesi yok.'),
               if (review.unknown.isNotEmpty)
                 Text('Kontrol et · ${review.unknown.join(", ")}'),
+              if (review.signals.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                const Text(
+                  'Etikette öne çıkanlar',
+                  style: TextStyle(fontWeight: FontWeight.w600),
+                ),
+                const SizedBox(height: 6),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: [
+                    for (final signal in review.signals)
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: const Color(0xfffff4d6),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
+                          ),
+                          child: Text(
+                            signal,
+                            style: const TextStyle(
+                              fontSize: 13,
+                              color: Color(0xff78350f),
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  'Bu işaretler katkı sayısından ayrı gösterilir.',
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ],
             ],
             if (product.ingredients.isNotEmpty)
               ExpansionTile(

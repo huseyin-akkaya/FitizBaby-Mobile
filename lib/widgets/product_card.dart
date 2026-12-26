@@ -100,7 +100,7 @@ class ProductCard extends StatelessWidget {
                 style: const TextStyle(fontSize: 12, color: Color(0xFF71717A)),
               ),
               const SizedBox(height: 8),
-              if (product.review case final review?)
+              if (product.review case final review?) ...[
                 Text(
                   review.summary,
                   style: TextStyle(
@@ -110,6 +110,21 @@ class ProductCard extends StatelessWidget {
                         : const Color(0xff52525b),
                   ),
                 ),
+                if (review.signals.isNotEmpty)
+                  Text(
+                    [
+                      ...review.signals.take(2),
+                      if (review.signals.length > 2)
+                        '+${review.signals.length - 2}',
+                    ].join(' · '),
+                    semanticsLabel: review.signals.join(', '),
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: Color(0xff92400e),
+                    ),
+                  ),
+                const SizedBox(height: 6),
+              ],
               const Spacer(),
               Row(
                 children: [

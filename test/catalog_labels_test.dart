@@ -1,0 +1,156 @@
+import 'package:fitizbaby_mobile/account.dart';
+import 'package:fitizbaby_mobile/models/product.dart';
+import 'package:fitizbaby_mobile/screens/product_detail_screen.dart';
+import 'package:fitizbaby_mobile/screens/products_screen.dart';
+import 'package:fitizbaby_mobile/widgets/label_panel.dart';
+import 'package:fitizbaby_mobile/widgets/product_card.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/testing.dart';
+
+const signals = ['Tatlandırıcı', 'Kafein', 'Şeker veya şurup'];
+
+Product example(
+  String brand, {
+  String family = 'Kola',
+  String serving = '100 ml',
+  bool rankable = true,
+  bool notices = false,
+}) => Product.fromJson({
+  'id': brand,
+  'name': 'Klasik',
+  'brand': brand,
+  'family': family,
+  'category': 'İçecekler',
+  'serving': serving,
+  'ingredients': ['Su', if (notices) 'Sukraloz'],
+  'labelReview': {
+    'signals': notices ? signals : [],
+    'rankable': rankable,
+    'declared': false,
+    'unknown': [],
+    'items': [
+      if (notices) {'name': 'Sukraloz', 'group': 'Tatlandırıcı'},
+    ],
+    'preservatives': [],
+  },
+});
+
+void main() {
+  final mainProduct = example('A', notices: true);
+  final otherType = example('B', family: 'Gazoz');
+  final others = [
+    for (final brand in ['C', 'D', 'E', 'F', 'G']) example(brand),
+  ];
+  final dry = example('H', serving: '100 g');
+
+  late Account account;
+  setUp(() {
+    account = Account(
+      MockClient((_) async => fail('Unexpected request')),
+      () {},
+    );
+  });
+  tearDown(() {
+    account.client.close();
+    account.dispose();
+  });
+
+  test('Benzer listesi aynı türde farklı ürünleri ve eşitleri korur', () {
+    final all = [mainProduct, ...others, others.first, dry, otherType];
+    expect(mainProduct.alternatives(all), unorderedEquals(others));
+    expect(
+      mainProduct.alternatives(all.where((p) => p.id != 'C')),
+      contains(dry),
+    );
+    expect(labelVerdict([others.first, dry]), contains('aynı'));
+    expect(labelVerdict([mainProduct, otherType]), contains('aynı türde'));
+  });
+
+  Future<void> tap(WidgetTester tester, Finder finder) async {
+    await tester.ensureVisible(finder);
+    await tester.pumpAndSettle();
+    await tester.tap(finder);
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets(
+    'Katalog türle aranır. Etiket filtresi belirsiz ürünleri de gizler',
+    (tester) async {
+      account.products = [
+        mainProduct,
+        others.first,
+        otherType,
+        example('I', rankable: false),
+      ];
+      await tester.pumpWidget(
+        MaterialApp(home: ProductsScreen(account: account)),
+      );
+      await tester.enterText(find.byType(TextField), 'kola');
+      await tester.pumpAndSettle();
+      expect(find.text('Tatlandırıcı · Kafein · +1'), findsOneWidget);
+      expect(find.textContaining('B · 100 ml'), findsNothing);
+      await tap(tester, find.byTooltip('Etiket filtresi'));
+      await tap(tester, find.text('Tatlandırıcı'));
+      await tap(tester, find.text('Uygula'));
+      expect(find.byType(ProductCard), findsOneWidget);
+      expect(find.text('C · 100 ml'), findsOneWidget);
+      await tap(tester, find.byTooltip('Etiket filtresi'));
+      await tap(tester, find.text('Seçimleri temizle'));
+      await tap(tester, find.text('Uygula'));
+      expect(find.text('A · 100 ml'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    '320 dp · Beş alternatiften en fazla üçü seçilip karşılaştırılır',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(320, 568);
+      tester.platformDispatcher.textScaleFactorTestValue = 1.6;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      account.products = [mainProduct, ...others, otherType, dry];
+      await tester.pumpWidget(
+        MaterialApp(home: ProductDetailScreen(account, mainProduct.id)),
+      );
+      await tap(tester, find.text('Benzerleri karşılaştır (5)'));
+      final choices = find.byType(CheckboxListTile);
+      Future<void> reveal(String title) async {
+        await tester.dragUntilVisible(
+          find.text(title),
+          find.byKey(const ValueKey('catalog-options')),
+          const Offset(0, -100),
+        );
+        await tester.pumpAndSettle();
+      }
+
+      expect(find.text('B · Klasik'), findsNothing);
+      for (final title in ['C · Klasik', 'D · Klasik', 'E · Klasik']) {
+        await reveal(title);
+        await tap(tester, find.text(title));
+      }
+      await reveal('F · Klasik');
+      expect(
+        tester
+            .widget<CheckboxListTile>(
+              find.ancestor(of: find.text('F · Klasik'), matching: choices),
+            )
+            .onChanged,
+        isNull,
+      );
+      await tap(tester, find.text('Etiketleri karşılaştır'));
+      expect(tester.widget<Comparison>(find.byType(Comparison)).productIds, [
+        'A',
+        'C',
+        'D',
+        'E',
+      ]);
+      expect(find.text('Tatlandırıcı'), findsOneWidget);
+      expect(find.text('Kafein'), findsOneWidget);
+      expect(find.text('Şeker veya şurup'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+}

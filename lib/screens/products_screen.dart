@@ -4,6 +4,7 @@ import '../account.dart';
 import 'product_detail_screen.dart';
 import 'meals.dart';
 import '../models/product.dart';
+import '../widgets/catalog_picker.dart';
 import '../widgets/product_card.dart';
 import '../widgets/turkish_input.dart';
 
@@ -25,6 +26,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
   String mode = 'Katalog', brand = 'Tümü';
   bool highProteinOnly = false;
   bool fewestFirst = false;
+  Set<String> hiddenSignals = {};
   final search = TextEditingController();
   final searchFocus = FocusNode();
   @override
@@ -40,30 +42,53 @@ class _ProductsScreenState extends State<ProductsScreen> {
   ];
 
   List<Product> get filteredProducts {
+    final query = searchKey(search.text);
     final filtered = products.where((product) {
       if (mode == 'Favoriler' && !favoriteIds.contains(product.id)) {
         return false;
       }
       if (brand != 'Tümü' && product.brand != brand) return false;
       if (highProteinOnly && (product.protein ?? 0) < 10) return false;
-      final text = searchKey('${product.name} ${product.brand}');
-      final matchesSearch = text.contains(searchKey(search.text));
+      if (hiddenSignals.isNotEmpty) {
+        final label = product.review;
+        if (!product.canRank ||
+            label == null ||
+            (hiddenSignals.contains('Koruyucu') && label.declared) ||
+            label.signals.any(hiddenSignals.contains)) {
+          return false;
+        }
+      }
+      final text = searchKey(
+        '${product.name} ${product.brand} ${product.family}',
+      );
+      final matchesSearch = text.contains(query);
       final matchesCategory =
           selectedCategory == 'Tümü' || product.category == selectedCategory;
       return matchesSearch && matchesCategory;
     }).toList();
-    if (fewestFirst) {
-      filtered.sort((a, b) {
-        final x = a.review, y = b.review;
-        if (x == null || !x.rankable) return y?.rankable == true ? 1 : 0;
-        if (y == null || !y.rankable) return -1;
-        final byCount = x.items.length.compareTo(y.items.length);
-        return byCount != 0
-            ? byCount
-            : x.preservatives.length.compareTo(y.preservatives.length);
-      });
-    }
+    if (fewestFirst) filtered.sort(Product.compareAdditives);
     return filtered;
+  }
+
+  Future<void> filterLabels() async {
+    searchFocus.unfocus();
+    final options = {
+      'Koruyucu',
+      for (final product in products) ...?product.review?.signals,
+    };
+    final next = await showCatalogPicker(
+      context,
+      title: 'Etiket filtresi',
+      note:
+          'Seçtiğin ifadelerle eşleşen ürünler ve doğrulanmamış etiketler gizlenir. Güncel ambalajı da kontrol et.',
+      options: [
+        for (final signal in options)
+          (id: signal, title: signal, description: null),
+      ],
+      initial: hiddenSignals,
+      action: 'Uygula',
+    );
+    if (mounted && next != null) setState(() => hiddenSignals = next);
   }
 
   void open(Widget page) =>
@@ -78,6 +103,16 @@ class _ProductsScreenState extends State<ProductsScreen> {
           automaticallyImplyLeading: true,
           title: Text(mode, maxLines: 1, overflow: TextOverflow.ellipsis),
           actions: [
+            if (products.any((p) => p.canRank))
+              IconButton(
+                tooltip: 'Etiket filtresi',
+                onPressed: filterLabels,
+                icon: Badge.count(
+                  count: hiddenSignals.length,
+                  isLabelVisible: hiddenSignals.isNotEmpty,
+                  child: const Icon(Icons.tune),
+                ),
+              ),
             PopupMenuButton<String>(
               tooltip: 'Hesap ve sayfalar',
               onSelected: (value) {
@@ -95,6 +130,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
                   brand = selectedCategory = 'Tümü';
                   highProteinOnly = false;
                   fewestFirst = false;
+                  hiddenSignals = {};
                 });
               },
               itemBuilder: (_) => [

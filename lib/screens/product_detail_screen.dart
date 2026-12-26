@@ -4,6 +4,7 @@ import '../models/product.dart';
 import 'meals.dart';
 import '../widgets/product_card.dart';
 import '../widgets/label_panel.dart';
+import '../widgets/catalog_picker.dart';
 
 Future<void> favorite(BuildContext context, Account account, Product p) async {
   try {
@@ -97,6 +98,7 @@ class ProductDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = account.products.firstWhere((p) => p.id == id);
+    final alternatives = p.alternatives(account.products);
     return Scaffold(
       appBar: AppBar(title: const Text('Ürün detayı')),
       body: ListView(
@@ -107,6 +109,44 @@ class ProductDetailScreen extends StatelessWidget {
           Text(p.name, style: Theme.of(context).textTheme.headlineSmall),
           Text('${p.brand} · ${p.category}'),
           Text(p.description),
+          if (alternatives.isNotEmpty)
+            OutlinedButton(
+              onPressed: () async {
+                final selected = await showCatalogPicker(
+                  context,
+                  title: p.family,
+                  note:
+                      '${p.brand} ${p.name} (${p.serving}) ile karşılaştırmak için en fazla üç ürün seç. En az katkı eşleşenler önce gösterilir.',
+                  options: [
+                    for (final other in alternatives)
+                      (
+                        id: other.id,
+                        title: '${other.brand} · ${other.name}',
+                        description: [
+                          other.serving,
+                          other.review?.summary ??
+                              'Etiket analizi mevcut değil',
+                          ...?other.review?.signals,
+                        ].join(' · '),
+                      ),
+                  ],
+                  limit: 3,
+                  action: 'Etiketleri karşılaştır',
+                );
+                if (context.mounted && selected != null) {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => Comparison(account, [p.id, ...selected]),
+                    ),
+                  );
+                }
+              },
+              child: Text(
+                'Benzerleri karşılaştır (${alternatives.length})',
+                textAlign: TextAlign.center,
+              ),
+            ),
           LabelPanel([p]),
           for (int i = 2; i < labels.length; i++)
             ListTile(title: Text(labels[i]), subtitle: Text(values(p)[i])),

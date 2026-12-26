@@ -2,12 +2,14 @@ class LabelReview {
   final List<String> preservatives;
   final List<String> unknown;
   final List<String> items;
+  final List<String> signals;
   final bool declared;
   final bool rankable;
 
   LabelReview.fromJson(Map<String, dynamic> json)
     : preservatives = List<String>.from(json['preservatives']),
       unknown = List<String>.from(json['unknown']),
+      signals = List<String>.from(json['signals'] ?? const []),
       items = [
         for (final item in json['items']) "${item['group']} · ${item['name']}",
       ],

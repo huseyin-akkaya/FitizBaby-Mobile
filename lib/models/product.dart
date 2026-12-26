@@ -9,6 +9,7 @@ class Product {
   final String name;
   final String brand;
   final String category;
+  final String family;
   final String emoji, serving;
   final String image;
   final String description;
@@ -27,6 +28,7 @@ class Product {
     required this.name,
     required this.brand,
     required this.category,
+    this.family = '',
     required this.emoji,
     this.image = '',
     this.serving = '100 g',
@@ -55,6 +57,7 @@ class Product {
     name: json['name'],
     brand: json['brand'],
     category: json['category'],
+    family: (json['family'] as String?)?.trim() ?? '',
     emoji: json['emoji'] ?? '🍽️',
     image: json['image'] ?? '',
     description: json['description'] ?? '',
@@ -71,6 +74,7 @@ class Product {
     'name': name,
     'brand': brand,
     'category': category,
+    if (family.isNotEmpty) 'family': family,
     'emoji': emoji,
     'image': image,
     'description': description,
@@ -80,4 +84,36 @@ class Product {
     'sugar': sugar,
     'fat': fat,
   };
+
+  bool sameType(Product other) {
+    if (family.isNotEmpty || other.family.isNotEmpty) {
+      return family == other.family;
+    }
+    // Older catalog responses have no family. Only identical names can match.
+    return category == other.category && name.isNotEmpty && name == other.name;
+  }
+
+  bool get canRank => !userProvided && review?.rankable == true;
+
+  List<Product> alternatives(Iterable<Product> catalog) {
+    if (family.isEmpty || userProvided) return const [];
+    final seen = {id};
+    final sameUnit = <Product>[], otherUnits = <Product>[];
+    for (final p in catalog) {
+      if (p.userProvided || !sameType(p) || !seen.add(p.id)) continue;
+      (serving == p.serving ? sameUnit : otherUnits).add(p);
+    }
+    if (sameUnit.length < 5) sameUnit.addAll(otherUnits);
+    return sameUnit..sort(compareAdditives);
+  }
+
+  static int compareAdditives(Product a, Product b) {
+    if (!a.canRank) return b.canRank ? 1 : 0;
+    if (!b.canRank) return -1;
+    final x = a.review!, y = b.review!;
+    final byCount = x.items.length.compareTo(y.items.length);
+    return byCount != 0
+        ? byCount
+        : x.preservatives.length.compareTo(y.preservatives.length);
+  }
 }
