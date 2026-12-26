@@ -1,19 +1,21 @@
 # FitizBaby uygulama planı
 
-[SPEC 1.0](SPEC.md) işlevleri ve kabul ölçütlerini tanımlar. Bu plan, kodun nasıl çalıştığını ve demoda hangi davranışların sınanacağını açıklar.
+[SPEC 1.8](SPEC.md) işlevleri ve kabul ölçütlerini tanımlar. Bu plan, kodun nasıl çalıştığını ve demoda hangi davranışların sınanacağını açıklar.
 
 ## 1. Giriş ve hesap sınırı
 
-- [main.dart](lib/main.dart) giriş ekranını açar. [login.dart](lib/screens/login.dart) e-posta ve parolayı alır. Giriş ve ilk katalog yüklemesi başarılı olunca katalog açılır.
-- [Kaydol](lib/registration.dart) web sitesinin kayıt adresini Android tarayıcısına gönderir. Adrese e-posta, parola veya oturum bilgisi eklenmez. Kullanıcı kayıt sonrası uygulamaya dönerek giriş yapar.
+- [main.dart](lib/main.dart) Türkçe giriş ekranını açar. [login.dart](lib/screens/login.dart) e-posta ve parolayı alır. [Türkçe tuşlar](lib/widgets/turkish_input.dart) imleç konumuna karakter ekler.
+- [Kaydol](lib/registration.dart) yalnızca kayıt sayfasının adresini Android tarayıcısına gönderir. Sunucu, e-postanın başındaki ve sonundaki boşlukları kaldırır ve adresi küçük harfe çevirir. Kayıtlı adreslerde kod göndermeden uyarı verir. Yeni hesap için Neon Auth kodu doğrulanır. Kullanıcı uygulamaya dönerek giriş yapar.
+- [WebHome](lib/screens/web_home.dart) başarılı Android girişinde [FitizSite](android/app/src/main/kotlin/com/fitizbaby/fitizbaby_mobile/FitizSite.kt) üzerinden oturumu WebView’a aktarır. Site kök adresinde üye ana sayfası açılır. **Mobil katalog** düğmesi ürün ve favorileri yükleyip Flutter ekranına geçer. Yerel API denemesinde web adresi boşsa doğrudan Flutter kataloğu açılır.
 - [account.dart](lib/account.dart) HTTP isteklerini yönetir. Giriş yanıtındaki oturum çerezi bellekte kalır. İsteklerdeki hesap kimliği, sunucunun oturumla ilişkili kullanıcıyı kontrol etmesini sağlar. Yetki süresi dolarsa giriş ekranına dönülür.
-- Çıkışta sunucudan oturumun sonlandırılması istenir. Parola veya çerez dosyaya kaydedilmez.
+- Çıkışta sunucudan oturumun sonlandırılması istenir. Flutter parolayı kalıcı olarak saklamaz. WebView kapatıldığında oturum çerezi temizlenir.
 
 ## 2. Katalog ve ekran geçişleri
 
 - Genel ve kişisel ürünler ayrı isteklerle alınır. [Product](lib/models/product.dart) sayısal ve kişisel ürün kimliklerini metin olarak temsil eder. Eksik besin değeri çizgiyle gösterilir.
 - [Katalog](lib/screens/products_screen.dart) arama, kategori, marka ve protein koşullarını birlikte uygular. Protein filtresi referans miktar başına en az 10 g eşiğini kullanır. Asistan aynı katalogda anahtar kelime arar.
 - [Detay ve karşılaştırma](lib/screens/product_detail_screen.dart) ürünleri kimliklerinden bulur. Seçim kümesi yinelenen kimlikleri önler. İki seçimden önce düğme etkinleşmez. Dört seçimden sonra yeni seçim engellenir. Karşılaştırma her sütunda ürünün kendi referans birimini gösterir.
+- Flutter karşılaştırma tablosu yatay kaydırılabilir. Web karşılaştırmasında dar ekranlarda iki ürün yan yana, üç veya dört ürün besin başlığı altında alt alta yer alır. Ana sayfadaki görseller açıklama metniyle birlikte kayar.
 
 ## 3. Hesap verileri
 
@@ -21,10 +23,19 @@
 - [Öğünler](lib/screens/meals.dart) seçilen günün kaydını getirir. Aynı öğündeki aynı ürünün miktarı, birimler uyuşuyorsa artırılır. Kayıtla birlikte günün sürümü gönderilir. Çakışma halinde kullanıcı güncel veriyi yeniden yükleyebilir.
 - Her besin için etiket değeri tüketilen miktarla çarpılıp 100’e bölünür. Örneğin 100 gramda 13 g protein içeren bir ürünün 50 gramı toplama 6,5 g protein ekler. Önceki öğünler kaydedildikleri andaki etiketleri kullanır.
 
-## 4. Doğrulama sırası
+## 4. Doğrulama planı
 
-1. Flutter analizini ve tüm testleri çalıştır. [Ekran testleri](test/widget_test.dart) giriş, K2 ve küçük ekranları kapsar. [Kabul testleri](test/spec_test.dart) K1 ve K3–K8 için örnek HTTP yanıtları kullanır.
-2. [Demo yönergesini](DEMO.md) izleyerek deneme hesabıyla aynı favori ve tarihi iki tarafta karşılaştır.
-3. Emülatörde ve gerçek Android telefonda metni büyüt. Arama klavyesi açıkken ve karşılaştırma seçiliyken taşma olmadığını kontrol et. Kayıtları webden doğrula.
+26.12.2026 tarihinde `flutter analyze --no-pub` sorun bildirmedi. `flutter test --no-pub` ile 15 test geçti. Small Phone kontrolleri 320 ve 360 dp genişlikleri ile 320 dp’de 1,6 kat metin boyutunu kapsıyor.
 
-Son iki adım canlı ortam doğrulaması gerektirir.
+| Ölçüt | Nasıl kontrol edilir? | Mevcut kayıt |
+| --- | --- | --- |
+| K1–K8 | [Kabul testleri](test/spec_test.dart) ve [ekran testleri](test/widget_test.dart) ile örnek HTTP yanıtları kullanılır. | Katalog, filtre, detay, karşılaştırma, favori, öğün, asistan ve hatalı giriş denendi. K1’in gerçek oturumla ana sayfadan başlayan akışı ayrıca sınanmalı. |
+| K9–K10 | Web deposunda kayıt, doğrulama ve eşzamanlı istek testleri çalıştırılır. | Geçici PostgreSQL’de doğrulama senaryoları denendi. Canlı API kodsuz, hatalı kodlu ve yinelenen kayıtları reddetti. |
+| K11 | Flutter testinde e-posta alanında imlecin bulunduğu yere @ eklenir. Türkçe harfler yazılır. | Giriş ve dar ekran testleri geçti. |
+| K12 | 320 ve 360 piksel genişlikte ana sayfa, besin değerleri, içerik ve alerjenler incelenir. | Örnek verilerle iki ve dört ürün görsel olarak kontrol edildi. Web derlemesi ve 26 test geçti. |
+
+**Cihazda son kontrol** · [Demo yönergesini](DEMO.md) izleyerek aynı hesabın favorisini ve aynı günün öğününü web ile mobilde karşılaştır. Gerçek Android telefonda metni büyüt ve klavye açıkken taşma olup olmadığını dene.
+
+## 5. Sürüm takibi
+
+Sonraki işlev değişikliğinde [SPEC’in 9. bölümüne](SPEC.md#9-değişiklik-günlüğü) sürüm, tarih, değişiklik ve gerekçeyi ekle. İlgili ekranı, kabul ölçütünü ve bu plandaki doğrulama kaydını güncelle. Mobil ve web kodu farklı depolardaysa ilgili Git bağlantılarını ayrı göster. PDF’yi güncel SPEC’ten yeniden oluştur ve README’deki sürüm ile PDF bağlantısını kontrol et. Android paket numarasını yalnızca yeni mobil derlemede artır.

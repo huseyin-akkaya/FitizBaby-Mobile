@@ -1,61 +1,107 @@
-# FitizBaby — SPEC 1.0
+# FitizBaby — SPEC 1.8
 
-BLP211 Mobil Programlama · 10.12.2026
+BLP211 Mobil Programlama · İlk sürüm 10.12.2026 · Son işlev değişikliği 25.12.2026
 
 ## 1. Uygulamanın özeti
 
-FitizBaby ile paketli gıdaların besin değerlerini inceleyebilir, aynı ölçü üzerinden ürünleri karşılaştırabilir ve öğünlerimi kaydedebilirim. Uygulama spor yapanlara ve günlük beslenmesini takip edenlere yöneliktir.
+FitizBaby, spor yapanların ve günlük beslenmesini takip edenlerin paketli gıdaları karşılaştırabildiği bir Android uygulamasıdır. Kullanıcı web hesabıyla giriş yapar, ürünlerin besin değerlerini inceler ve tükettiği miktarı öğünlerine kaydeder.
 
 ## 2. Kapsam
 
-Zorunlu özellikler aşağıdaki ekranlarda ve kabul ölçütlerinde tanımlanmıştır. Vakit kalırsa asistana doğal dilde soru yanıtlama desteği eklenebilir. Sipariş, ödeme, teslimat, barkod veya etiket tarama, akıllı saat ve sağlık uygulaması entegrasyonları kapsam dışıdır.
+### 2.1 Zorunlu özellikler
+
+- Ürün adına göre arama ve kategori, marka veya protein miktarına göre filtreleme.
+- Ürün detayında 100 g veya 100 ml başına besin değerlerini görme ve 2–4 ürünü karşılaştırma.
+- Favorilere ürün ekleme, favori listesini görüntüleme ve ürünü listeden çıkarma.
+- Öğünlere miktar girme, günlük kalori ve makroları görme, asistanda anahtar kelimeyle ürün arama.
+- Web hesabıyla giriş yapma, kayıtlı favorilere ve öğünlere erişme. Yeni hesap için e-posta kodunu doğrulama.
+
+### 2.2 Vakit kalırsa
+
+Asistanın doğal dilde soruları yanıtlaması için yapay zekâ desteği eklenebilir. Mevcut asistan katalogda anahtar kelime arar.
+
+### 2.3 Kapsam dışı
+
+Sipariş, ödeme, teslimat, barkod tarama, fotoğraftan otomatik etiket okuma ve harici sağlık uygulamalarından veya akıllı saatlerden veri aktarma kapsam dışıdır. Ürüne ambalaj fotoğrafı eklemek, etiketi otomatik okumaz.
 
 ## 3. Ekranlar ve akış
 
-| Ekran | Kullanıcının yapabildikleri |
-| --- | --- |
-| Giriş | Web hesabının e-postası ve parolasıyla giriş yapar. Başarılıysa katalog açılır. Hata varsa mesajı görür. |
-| Katalog | Adla arar, kategori, marka ve besin değerine göre filtreler. Detaya, karşılaştırmaya, favorilere, öğünlere ve asistana erişir. |
-| Ürün detayı | Adı, markayı, referans miktarı ve besin değerlerini görür. Ürünü favorilere veya öğüne ekler. |
-| Karşılaştırma | 2–4 ürünü referans birimleriyle yan yana görür ve kataloğa döner. |
-| Favoriler | Kaydedilen ürünleri görür, detay açar veya ürünü çıkarır. |
-| Öğünler | Tarihi, öğün türünü, ürünü, miktarı ve günlük toplamları görür. Ürün seçmek için kataloğa döner. |
-| Beslenme asistanı | Anahtar kelimeyle katalogda arama yapar ve sonuçtan detaya geçer. |
+| Ekran | Üzerinde ne var? | Buradan nereye gidilir? |
+| --- | --- | --- |
+| Giriş | E-posta, parola, Türkçe tuşlar, Giriş yap, Kaydol ve hata mesajları | Başarılı girişte ana sayfa. Kaydol ile tarayıcı. |
+| Kayıt | Ad, e-posta, parola, parola tekrarı ve altı haneli kod | Doğrulamadan sonra uygulamaya dönülür ve giriş yapılır. |
+| Ana sayfa | Web menüsü, tanıtım bölümleri ve altta Mobil katalog düğmesi | Web sayfaları veya Flutter kataloğu. |
+| Mobil katalog | Arama, filtreler, ürünler ve karşılaştırma seçimi | Detay, karşılaştırma, favoriler, öğünler ve asistan. Geri ile web ekranı. |
+| Ürün detayı | Ad, marka, görsel, referans miktarı ve besin değerleri | Favorilere ekle, öğüne ekle veya kataloğa dön. |
+| Karşılaştırma | Seçilen 2–4 ürünün değerleri ve birimleri | Kataloğa dön. |
+| Favoriler | Kaydedilen ürünler ve listeden çıkarma işlemi | Ürün detayı veya katalog. |
+| Öğünler | Tarih, öğün türü, ürün, miktar ve günlük toplamlar | Ürün seçmek için katalog. |
+| Beslenme asistanı | Anahtar kelime ve eşleşen ürünler | Ürün detayı veya katalog. |
 
-Katalogdan detaya ürünün kimliği, karşılaştırmaya seçilen ürünlerin kimlikleri aktarılır.
+**Temel akış** · Giriş → Ana sayfa → Mobil katalog → Ürün detayı → Öğünler. Detaya ürün kimliği, karşılaştırmaya seçilen ürünlerin kimlikleri aktarılır.
 
 ## 4. Kullanıcı senaryoları
 
-Web hesabımla giriş yapıp bir ürün ararım. Kategori seçerek sonuçları daraltırım. Etiketi inceler, iki ürünü karşılaştırırım. Birini favorilerime kaydeder veya listeden çıkarırım. Yediğim miktarı öğünüme ekleyip günün toplamını kontrol ederim. Asistandan da ürün adına göre arama yapabilirim.
+1. Kullanıcı mevcut hesabıyla giriş yapar. Hesabı yoksa Kaydol ile tarayıcıyı açar, e-posta koduyla kaydını tamamlar ve uygulamaya döner.
+2. Ana sayfadan Mobil katalog seçeneğini açar. Bir ürün adı yazar ve kategori seçerek sonuçları daraltır.
+3. Ürünün detayını açar ve besin değerlerinin hangi miktar için verildiğini kontrol eder.
+4. Katalogdan iki ürün seçer. Karşılaştırma ekranında her iki ürünün değerlerini ve birimlerini yan yana görür.
+5. Ürünü favorilerine ekler. Favoriler listesini açarak kaydı kontrol eder ve isterse çıkarır.
+6. Öğün türünü ve miktarı seçip ürünü kaydeder. Aynı tarihin kalori ve makro toplamlarını kontrol eder.
+7. Beslenme asistanına ürün adını yazar ve bulduğu ürünün detayını açar.
 
 ## 5. Veri
 
-- Ürün bilgileri kimlik, ad, marka, kategori, referans miktar ve birim, kalori, protein, karbonhidrat ve yağdır.
-- Hesap kullanıcı kimliği ve e-postayla tanımlanır. Favori, kullanıcı ve ürün kimliklerini ilişkilendirir.
-- Öğün kaydında kayıt, kullanıcı ve ürün kimlikleri, tarih, öğün türü, miktar ve birim bulunur.
-- Katalog, favoriler ve öğünler FitizBaby API’sinden gelir. Favoriler ve öğünler web hesabına bağlı olarak sunucuda saklanır.
+| Bilgi | Alanları |
+| --- | --- |
+| Ürün | Kimlik, ad, marka, kategori, görsel, referans miktar ve birim, kalori, protein, karbonhidrat, şeker ve yağ |
+| Hesap | Kullanıcı kimliği, ad, e-posta ve doğrulama durumu |
+| Favori | Kullanıcı kimliği ve ürün kimliği |
+| Öğün kaydı | Kayıt ve kullanıcı kimliği, tarih, öğün türü, ürün kimliği, miktar, birim ve kayıt anındaki etiket değerleri |
+
+Katalog, favoriler ve öğünler FitizBaby API’sinden gelir. Favoriler ve öğünler kullanıcı hesabına bağlı olarak sunucuda saklanır. Web tarayıcısındaki misafir kayıtları hesap verilerinden ayrıdır.
 
 ## 6. Kısıtlar ve kurallar
 
-Uygulama Flutter ile geliştirilir ve Android emülatör ile gerçek Android telefonda çalışır. API iletişimi için ek paket olarak yalnızca http kullanılır. Uygulama giriş ekranıyla açılır. Diğer ekranlar web hesabıyla giriş gerektirir. Değişken ve sınıf adları İngilizcedir.
+- Uygulama Flutter ile geliştirilir. Hedef cihazlar Android emülatörü ve gerçek Android telefondur.
+- Flutter tarafında API iletişimi için http, Türkçe arayüz için Flutter SDK içindeki flutter_localizations kullanılır. Android WebView oturum açılmış siteyi gösterir.
+- Uygulama giriş ekranıyla başlar. Kayıt tarayıcıda yapılır. Hesap ekranları için geçerli oturum gerekir.
+- Değişken ve sınıf adları İngilizcedir. Ürünlerin ölçüleri korunur. Gram ile mililitre birbirine dönüştürülmez.
 
 ## 7. Kabul ölçütleri
 
-| No | Deneme ve beklenen sonuç |
-| --- | --- |
-| K1 | Webde favorisi ve öğünü olan hesapla giriş yapılınca katalog açılır. Favori ve doğru tarihteki öğün görünür. |
-| K2 | Yanlış parolada hata gösterilir ve katalog açılmaz. |
-| K3 | Ürün adı ve kategori birlikte seçilince yalnızca ikisine de uyan ürünler görünür. |
-| K4 | Seçilen ürünün adı ve 100 g veya 100 ml başına değerleri detayda görünür. |
-| K5 | Tek ürünle karşılaştırma açılmaz. İki ürünle açılır ve her ürün kendi birimiyle görünür. |
-| K6 | Eklenen favori listede görünür, çıkarılınca kaybolur. |
-| K7 | 100 g referanslı üründen 100 g eklenince günlük kalori ve makrolar etiketteki değerler kadar artar. |
-| K8 | Asistanda ürün adı aranınca eşleşen ürün bulunur ve doğru detay açılır. |
+| No | Özellik | Adım | Beklenen sonuç |
+| --- | --- | --- | --- |
+| K1 | Hesap ve sunucu | Kayıtlı favorisi ve öğünü olan hesapla giriş yap. Mobil katalogdan Favoriler ve Öğünler ekranlarını aç. | Önce ana sayfa açılır. Webdeki favori ve seçilen tarihteki öğün ilgili ekranlarda görünür. |
+| K2 | Giriş kontrolü | Uygulamayı aç ve yanlış parola gir. | Hata görünür. Ana sayfa ve katalog açılmaz. |
+| K3 | Arama ve filtre | Ürün adını ara ve kategorisini seç. | Sonuçlar hem ada hem kategoriye uyar. |
+| K4 | Ürün detayı | Katalogda bir ürüne dokun. | Doğru ürünün adı, 100 g veya 100 ml referansı ve besin değerleri görünür. |
+| K5 | Karşılaştırma | Mobil katalogda önce tek ürünle dene. İkinci ürünü ekleyip karşılaştır. | Tek ürünle karşılaştırma açılmaz. İki ürün kendi birimleriyle yan yana görünür. En çok dört ürün seçilebilir. |
+| K6 | Favoriler | Bir ürünü favorilere ekle, listeyi aç ve ürünü çıkar. | Ürün önce listede görünür, çıkarılınca kaybolur. |
+| K7 | Öğün takibi | 100 g referanslı üründen 100 g kaydet. | Günün kalori, protein, karbonhidrat ve yağ toplamları etiketteki değerler kadar artar. |
+| K8 | Asistan | Bir ürün adını yaz ve çıkan sonuca dokun. | Eşleşen ürünün detayı açılır. |
+| K9 | Yeni hesap | Kaydol ile yeni adres gir. Önce hatalı, sonra geçerli kodla dene. | Geçerli kod olmadan hesap açılmaz. Doğrulamadan sonra aynı bilgilerle giriş yapılır. |
+| K10 | Tekil kayıt | Kayıtlı adresi büyük harflerle ve çevresinde boşluklarla tekrar dene. | Kayıtlı adres uyarısı çıkar. Yeni kod gönderilmez ve ikinci hesap açılmaz. |
+| K11 | Türkçe giriş | E-postada imlecin bulunduğu yere @ ekle. Parolada ğ ve İ yaz. | İşaret doğru yere eklenir. Türkçe harfler korunur ve küçük ekranda alanlara erişilir. |
+| K12 | Dar ekran | Ana sayfayı kaydır. Web karşılaştırmasında iki, sonra dört ürün seç. | Görseller yazıyı örtmez. İki ürün yan yana, dört ürün alt alta okunur. İçerik ve alerjenler ekrana sığar. |
 
 ## 8. Açık sorular ve varsayımlar
 
-Emülatör ve telefon için API adresleri demo ortamına göre belirlenir. Demo için mevcut web hesabı ve erişilebilir API gerekir.
+- Android uygulaması web ve API için aynı HTTPS adresini kullanır. Demo için internet ve yeni kayıtta erişilebilir bir e-posta kutusu gerekir. Ücretsiz sunucunun ilk açılışı gecikebilir.
+- Gerçek Android telefonda büyütülmüş yazıyla giriş, katalog ve aynı hesabın web verileriyle eşleşmesi ayrıca kontrol edilecektir.
 
 ## 9. Değişiklik günlüğü
 
-1.0 · 10.12.2026 · İlk sürüm.
+Tarih sütunu ilgili değişikliğin tarihini gösterir. Sürüm numaraları, mobil uygulamayı ve kullandığı web hizmetini birlikte kapsar. Bağlantılar ilgili kod değişikliğini açar.
+
+| Sürüm | Tarih | Ne değişti? | Neden? |
+| --- | --- | --- | --- |
+| 1.0 | 10.12.2026 | İlk sürümde beş zorunlu özellik, yedi kullanıcı senaryosu ve K1–K8 kabul ölçütleri tanımlandı. | Mobil uygulamanın kapsamı ve teslimde sınanacak davranışlar belirlensin. |
+| 1.1 | 24.12.2026 | Web sitesi, kayıt sayfası ve katalog API’si aynı HTTPS adresinde yayımlandı. Render ve Neon bağlandı. [Web · 6a8d572](https://github.com/huseyin-akkaya/FitizBaby/commit/6a8d572733da474c5d0db1cdf6b14383e7da63d0) | Dersi değerlendiren kişi kendi bilgisayarında sunucu veya veritabanı kurmadan demoyu açabilsin. |
+| 1.2 | 24.12.2026 | Android’de web hesabıyla giriş ve tarayıcıda kayıt eklendi. Flutter kataloğu, filtreler, detay, karşılaştırma, favoriler, öğünler ve asistan K1–K8 ile eşleştirildi. Small Phone düzeni korundu. [Mobil · dc75d60](https://github.com/huseyin-akkaya/FitizBaby-Mobile/commit/dc75d60667888eb052bf6ad04049fec99d20a69b) | Aynı hesabın webdeki verilerine telefondan erişilsin. Ders kapsamındaki ekranlar küçük telefonda da kullanılabilsin. |
+| 1.3 | 25.12.2026 | Yeni kayıtlarda Neon Auth ile altı haneli kod zorunlu oldu. Web formuna @ ve Türkçe harf tuşları, aramaya Türkçe karakter desteği eklendi. [Web · 41c6061](https://github.com/huseyin-akkaya/FitizBaby/commit/41c60613bb00566285d4be593ceae14ca4f1d19d) | E-posta kutusuna erişim doğrulansın. Klavye düzeni kayıt ve aramayı engellemesin. |
+| 1.4 | 25.12.2026 | FitizBaby demo adresi Neon’da tanımlandı. Sunucu doğrulama isteklerine sitenin Origin bilgisini ekledi. [Web · 06ee5bd](https://github.com/huseyin-akkaya/FitizBaby/commit/06ee5bdcb990ab6ebf678ef95665650c2744fdef) | Neon, kaynak adresi eksik olan kod isteklerini reddediyordu. |
+| 1.5 | 25.12.2026 | Android giriş ekranı, logo ve Türkçe tuşlar yenilendi. Web arayüzü aynı oturumla açıldı. Mobil katalog geçişi, ürün görselleri ve fotoğraf seçici eklendi. [Mobil · 0f95ca9](https://github.com/huseyin-akkaya/FitizBaby-Mobile/commit/0f95ca93a553df461e4376d96f9d8eff06ea7cfb) | Giriş görseli kesilmesin. Kullanıcı web özelliklerine ve Flutter ekranlarına tekrar giriş yapmadan ulaşabilsin. |
+| 1.6 | 25.12.2026 | Kayıtlı e-posta kontrolü kod isteme ve kayıt adımlarına eklendi. Eşzamanlı isteklerde tek kayıt korunuyor. [Web · 8e49ed4](https://github.com/huseyin-akkaya/FitizBaby/commit/8e49ed4ff8ffa2202442e73da0222677bd673450) | Mevcut kullanıcıya gereksiz kod gönderilmesin. Aynı adresle ikinci bir hesap açılmasın. |
+| 1.7 | 25.12.2026 | Android’de girişten sonra ürün listesi yerine üye ana sayfası açılmaya başladı. K1 ve uygulama akışı bu geçişi kapsıyor. [Mobil · 5b4e7e6](https://github.com/huseyin-akkaya/FitizBaby-Mobile/commit/5b4e7e6a45c8ab470aa5cd785600883ab8af9ee3) | Kullanıcı önce ana menüyü görsün ve gitmek istediği bölümü seçsin. |
+| 1.8 | 25.12.2026 | Dar ekranda ana sayfa görselleri ve Filiz içerikle kayıyor. Web karşılaştırmasında iki ürün yan yana, üç veya dört ürün alt alta gösteriliyor. İçerik ve alerjen satırları da düzenlendi. [Web · b7fb942](https://github.com/huseyin-akkaya/FitizBaby/commit/b7fb942bdbed7d9db96aeffa9c63db2d9587a6a8) | Sabit panel metni örtmesin. Ürün adları, değerleri ve birimleri yatay kaydırma gerektirmeden okunabilsin. |
