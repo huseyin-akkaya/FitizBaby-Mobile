@@ -1,10 +1,10 @@
-# FitizBaby — SPEC 1.8
+# FitizBaby — SPEC 1.9
 
-BLP211 Mobil Programlama · İlk sürüm 10.12.2026 · Son işlev değişikliği 25.12.2026
+BLP211 Mobil Programlama · İlk sürüm 10.12.2026 · Son işlev değişikliği 26.12.2026
 
 ## 1. Uygulamanın özeti
 
-FitizBaby, spor yapanların ve günlük beslenmesini takip edenlerin paketli gıdaları karşılaştırabildiği bir Android uygulamasıdır. Kullanıcı web hesabıyla giriş yapar, ürünlerin besin değerlerini inceler ve tükettiği miktarı öğünlerine kaydeder.
+FitizBaby, benzer ürünlerin içeriklerini ve besin değerlerini karşılaştıran bir Android uygulamasıdır. Kullanıcı etikette beyan edilen koruyucuları görür, daha az katkı eşleşen ürünü bulur ve günlük öğünlerini takip eder.
 
 ## 2. Kapsam
 
@@ -15,6 +15,7 @@ FitizBaby, spor yapanların ve günlük beslenmesini takip edenlerin paketli gı
 - Favorilere ürün ekleme, favori listesini görüntüleme ve ürünü listeden çıkarma.
 - Öğünlere miktar girme, günlük kalori ve makroları görme, asistanda anahtar kelimeyle ürün arama.
 - Web hesabıyla giriş yapma, kayıtlı favorilere ve öğünlere erişme. Yeni hesap için e-posta kodunu doğrulama.
+- Koruyucuları ad ve E koduyla görme, ürünleri farklı katkı sayısına göre sıralama ve karşılaştırma.
 
 ### 2.2 Vakit kalırsa
 
@@ -31,9 +32,9 @@ Sipariş, ödeme, teslimat, barkod tarama, fotoğraftan otomatik etiket okuma ve
 | Giriş | E-posta, parola, Türkçe tuşlar, Giriş yap, Kaydol ve hata mesajları | Başarılı girişte ana sayfa. Kaydol ile tarayıcı. |
 | Kayıt | Ad, e-posta, parola, parola tekrarı ve altı haneli kod | Doğrulamadan sonra uygulamaya dönülür ve giriş yapılır. |
 | Ana sayfa | Web menüsü, tanıtım bölümleri ve altta Mobil katalog düğmesi | Web sayfaları veya Flutter kataloğu. |
-| Mobil katalog | Arama, filtreler, ürünler ve karşılaştırma seçimi | Detay, karşılaştırma, favoriler, öğünler ve asistan. Geri ile web ekranı. |
-| Ürün detayı | Ad, marka, görsel, referans miktarı ve besin değerleri | Favorilere ekle, öğüne ekle veya kataloğa dön. |
-| Karşılaştırma | Seçilen 2–4 ürünün değerleri ve birimleri | Kataloğa dön. |
+| Mobil katalog | Arama, filtreler, katkı sıralaması ve koruyucu uyarıları | Detay, karşılaştırma, favoriler, öğünler ve asistan. Geri ile web ekranı. |
+| Ürün detayı | Etiket analizi, içindekiler, referans miktarı ve besin değerleri | Favorilere ekle, öğüne ekle veya kataloğa dön. |
+| Karşılaştırma | 2–4 ürünün katkıları, koruyucuları ve besin değerleri | Kataloğa dön. |
 | Favoriler | Kaydedilen ürünler ve listeden çıkarma işlemi | Ürün detayı veya katalog. |
 | Öğünler | Tarih, öğün türü, ürün, miktar ve günlük toplamlar | Ürün seçmek için katalog. |
 | Beslenme asistanı | Anahtar kelime ve eşleşen ürünler | Ürün detayı veya katalog. |
@@ -49,12 +50,14 @@ Sipariş, ödeme, teslimat, barkod tarama, fotoğraftan otomatik etiket okuma ve
 5. Ürünü favorilerine ekler. Favoriler listesini açarak kaydı kontrol eder ve isterse çıkarır.
 6. Öğün türünü ve miktarı seçip ürünü kaydeder. Aynı tarihin kalori ve makro toplamlarını kontrol eder.
 7. Beslenme asistanına ürün adını yazar ve bulduğu ürünün detayını açar.
+8. Kullanıcı lavaş arar. İki markanın içerik listelerini açar, koruyucuları ve eşleşen katkı sayılarını karşılaştırır.
 
 ## 5. Veri
 
 | Bilgi | Alanları |
 | --- | --- |
 | Ürün | Kimlik, ad, marka, kategori, görsel, referans miktar ve birim, kalori, protein, karbonhidrat, şeker ve yağ |
+| Etiket | İçindekiler, kaynak, tanınan maddeler, işlevleri, E kodları, koruyucu uyarısı ve sıralamaya uygunluk |
 | Hesap | Kullanıcı kimliği, ad, e-posta ve doğrulama durumu |
 | Favori | Kullanıcı kimliği ve ürün kimliği |
 | Öğün kaydı | Kayıt ve kullanıcı kimliği, tarih, öğün türü, ürün kimliği, miktar, birim ve kayıt anındaki etiket değerleri |
@@ -67,6 +70,7 @@ Katalog, favoriler ve öğünler FitizBaby API’sinden gelir. Favoriler ve öğ
 - Flutter tarafında API iletişimi için http, Türkçe arayüz için Flutter SDK içindeki flutter_localizations kullanılır. Android WebView oturum açılmış siteyi gösterir.
 - Uygulama giriş ekranıyla başlar. Kayıt tarayıcıda yapılır. Hesap ekranları için geçerli oturum gerekir.
 - Değişken ve sınıf adları İngilizcedir. Ürünlerin ölçüleri korunur. Gram ile mililitre birbirine dönüştürülmez.
+- Aynı katkının adı ve kodu tek eşleşmedir. Eşleşme sayısından miktar, doğallık veya sağlık puanı çıkarılmaz.
 
 ## 7. Kabul ölçütleri
 
@@ -84,6 +88,9 @@ Katalog, favoriler ve öğünler FitizBaby API’sinden gelir. Favoriler ve öğ
 | K10 | Tekil kayıt | Kayıtlı adresi büyük harflerle ve çevresinde boşluklarla tekrar dene. | Kayıtlı adres uyarısı çıkar. Yeni kod gönderilmez ve ikinci hesap açılmaz. |
 | K11 | Türkçe giriş | E-postada imlecin bulunduğu yere @ ekle. Parolada ğ ve İ yaz. | İşaret doğru yere eklenir. Türkçe harfler korunur ve küçük ekranda alanlara erişilir. |
 | K12 | Dar ekran | Ana sayfayı kaydır. Web karşılaştırmasında iki, sonra dört ürün seç. | Görseller yazıyı örtmez. İki ürün yan yana, dört ürün alt alta okunur. İçerik ve alerjenler ekrana sığar. |
+| K13 | Koruyucu | Potasyum sorbat ve E202 yazan bir etiketi aç. | Madde bir kez görünür. “Koruyucu içermez” beyanı uyarı üretmez. |
+| K14 | Katkı farkı | Lavaş ara, en az katkı eşleşmesine göre sırala. İki ürünü karşılaştır. | Epmek önce gelir. UNO’da iki koruyucu görünür. Epmek’in eksik besin değerleri sıfır sayılmaz. |
+| K15 | Eksik etiket | Kaynaksız veya kişisel bir ürünle karşılaştır. | Mevcut eşleşmeler gösterilir. Eksik veriden üstünlük sonucu çıkarılmaz. |
 
 ## 8. Açık sorular ve varsayımlar
 
@@ -105,3 +112,4 @@ Tarih sütunu ilgili değişikliğin tarihini gösterir. Sürüm numaraları, mo
 | 1.6 | 25.12.2026 | Kayıtlı e-posta kontrolü kod isteme ve kayıt adımlarına eklendi. Eşzamanlı isteklerde tek kayıt korunuyor. [Web · 8e49ed4](https://github.com/huseyin-akkaya/FitizBaby/commit/8e49ed4ff8ffa2202442e73da0222677bd673450) | Mevcut kullanıcıya gereksiz kod gönderilmesin. Aynı adresle ikinci bir hesap açılmasın. |
 | 1.7 | 25.12.2026 | Android’de girişten sonra ürün listesi yerine üye ana sayfası açılmaya başladı. K1 ve uygulama akışı bu geçişi kapsıyor. [Mobil · 5b4e7e6](https://github.com/huseyin-akkaya/FitizBaby-Mobile/commit/5b4e7e6a45c8ab470aa5cd785600883ab8af9ee3) | Kullanıcı önce ana menüyü görsün ve gitmek istediği bölümü seçsin. |
 | 1.8 | 25.12.2026 | Dar ekranda ana sayfa görselleri ve Filiz içerikle kayıyor. Web karşılaştırmasında iki ürün yan yana, üç veya dört ürün alt alta gösteriliyor. İçerik ve alerjen satırları da düzenlendi. [Web · b7fb942](https://github.com/huseyin-akkaya/FitizBaby/commit/b7fb942bdbed7d9db96aeffa9c63db2d9587a6a8) | Sabit panel metni örtmesin. Ürün adları, değerleri ve birimleri yatay kaydırma gerektirmeden okunabilsin. |
+| 1.9 | 26.12.2026 | Web ve Flutter’a etiket analizi, koruyucu uyarısı ve katkı sıralaması eklendi. K13–K15 iki lavaş örneğini ve eksik verileri kapsar. [Web · 25f5a6d](https://github.com/huseyin-akkaya/FitizBaby/commit/25f5a6df5ef2f089d0561cf3bc06407abd8c1e09) [Mobil · 16b348b](https://github.com/huseyin-akkaya/FitizBaby-Mobile/commit/16b348b2ae7f366a81c25998ef738d3262f53cfb) | Kullanıcı benzer ürünlerde hangi katkıların bildirildiğini görsün ve daha az katkı eşleşen seçeneği bulabilsin. |

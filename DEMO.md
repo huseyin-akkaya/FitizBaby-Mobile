@@ -10,6 +10,13 @@ Android uygulaması web ve API için aynı HTTPS adresini kullanır. Normal çal
 4. Webde bir favori ve bir öğün kaydedin. Alttaki **Mobil katalog** düğmesine dokunun. Sağ üst menüden Favoriler ve Öğünler ekranlarını açın. Aynı ürün ve tarihi karşılaştırın. Misafir modunda tarayıcıya kaydedilen veriler ayrı tutulur.
 5. Flutter kataloğundan geri dönün. Gerekirse alttaki **Yenile** düğmesine dokunun. Çıkış yaptıktan sonra giriş ekranının açıldığını kontrol edin.
 
+## İki lavaşın etiketini karşılaştırma
+
+1. Ürünler ekranında **lavaş** arayın ve **En az katkı eşleşmesi** seçeneğini açın.
+2. UNO Geleneksel Lavaş detayında koruyucu uyarısında kalsiyum propiyonat (E282) ve potasyum sorbat (E202) görünür. **İki etiketi karşılaştır** düğmesine dokunun.
+3. [UNO](https://www.migros.com.tr/uno-geleneksel-lavas-25-cm-6li-390-g-p-4d2d67) için 11 farklı katkı eşleşir. [Epmek Fırını](https://epmekfirini.com/products/lavas) listesinde eşleşme yoktur. Epmek’in enerji değeri bilinmiyor olarak kalır. Bunlar 26.12.2026 tarihli katalog verileridir.
+4. **Mobil katalog** içinde aynı aramayı yapın. Arama alanının sağından sıralamayı seçin ve iki üründe **Kıyasla** düğmesine dokunun. Karşılaştırmada **İçindekiler** alanını genişletin.
+
 ## Yerel sunucuyla geliştirme
 
 Bu bölüm yalnızca kendi web sunucunuzu kullanmak içindir. Web projesinde PostgreSQL kurulumunu tamamladıktan sonra ayrı terminallerde `npm run dev:server` ve `npm run dev` çalıştırın. API için `/api/v1/products/catalog` rotasını içeren sürüm gerekir.

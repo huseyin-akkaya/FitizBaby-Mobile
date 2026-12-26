@@ -1,6 +1,6 @@
 # FitizBaby uygulama planı
 
-[SPEC 1.8](SPEC.md) işlevleri ve kabul ölçütlerini tanımlar. Bu plan, kodun nasıl çalıştığını ve demoda hangi davranışların sınanacağını açıklar.
+[SPEC 1.9](SPEC.md) işlevleri ve kabul ölçütlerini tanımlar. Bu plan, kodun nasıl çalıştığını ve demoda hangi davranışların sınanacağını açıklar.
 
 ## 1. Giriş ve hesap sınırı
 
@@ -17,6 +17,12 @@
 - [Detay ve karşılaştırma](lib/screens/product_detail_screen.dart) ürünleri kimliklerinden bulur. Seçim kümesi yinelenen kimlikleri önler. İki seçimden önce düğme etkinleşmez. Dört seçimden sonra yeni seçim engellenir. Karşılaştırma her sütunda ürünün kendi referans birimini gösterir.
 - Flutter karşılaştırma tablosu yatay kaydırılabilir. Web karşılaştırmasında dar ekranlarda iki ürün yan yana, üç veya dört ürün besin başlığı altında alt alta yer alır. Ana sayfadaki görseller açıklama metniyle birlikte kayar.
 
+### Etiket analizi
+
+[Ortak analiz](https://github.com/huseyin-akkaya/FitizBaby/blob/25f5a6df5ef2f089d0561cf3bc06407abd8c1e09/src/utils/labelReview.js) yalnızca içindekiler metnini tarar. API, ürünle birlikte labelReview alanını döndürür. Flutter [etiket kartı](lib/widgets/label_panel.dart) bu sonuçları gösterir. Eski bir API sonuç göndermediğinde analiz mevcut değil uyarısı çıkar.
+
+Aynı ad ve kod bir kez sayılır. Sayılar eşitse karşılaştırma eşitlik bildirir. Sıralamada ikinci ölçüt koruyucu sayısıdır. Kişisel, kaynaksız ve çözülemeyen kod içeren kayıtlar sona bırakılır. Web detayında aynı tür ve referans ölçüde daha az katkı eşleşen, koruyucu sayısı daha yüksek olmayan bir ürün varsa doğrudan karşılaştırma açılabilir.
+
 ## 3. Hesap verileri
 
 - Favori değişikliğinde sunucudan dönen kimlik listesi kullanılır. Dinleyen ekranlar liste değişince yeniden çizilir.
@@ -25,7 +31,7 @@
 
 ## 4. Doğrulama planı
 
-26.12.2026 tarihinde `flutter analyze --no-pub` sorun bildirmedi. `flutter test --no-pub` ile 15 test geçti. Small Phone kontrolleri 320 ve 360 dp genişlikleri ile 320 dp’de 1,6 kat metin boyutunu kapsıyor.
+26.12.2026 tarihinde `flutter analyze --no-pub` sorun bildirmedi. `flutter test --no-pub` ile 17 test geçti. Small Phone kontrolleri 320 ve 360 dp genişlikleri ile 320 dp’de 1,6 kat metin boyutunu kapsıyor.
 
 | Ölçüt | Nasıl kontrol edilir? | Mevcut kayıt |
 | --- | --- | --- |
@@ -33,6 +39,7 @@
 | K9–K10 | Web deposunda kayıt, doğrulama ve eşzamanlı istek testleri çalıştırılır. | Geçici PostgreSQL’de doğrulama senaryoları denendi. Canlı API kodsuz, hatalı kodlu ve yinelenen kayıtları reddetti. |
 | K11 | Flutter testinde e-posta alanında imlecin bulunduğu yere @ eklenir. Türkçe harfler yazılır. | Giriş ve dar ekran testleri geçti. |
 | K12 | 320 ve 360 piksel genişlikte ana sayfa, besin değerleri, içerik ve alerjenler incelenir. | Örnek verilerle iki ve dört ürün görsel olarak kontrol edildi. Web derlemesi ve 26 test geçti. |
+| K13–K15 | [Flutter etiket testleri](test/label_review_test.dart) ve web deposundaki label-review.test.js ile adı, kodu ve eksik etiketleri dene. | Webde 28 içerik testi ve sunucu testi geçti. Katalog, detay ve karşılaştırma 320, 360 ve 1280 pikselde kontrol edildi. Android deneme paketi derlendi. |
 
 **Cihazda son kontrol** · [Demo yönergesini](DEMO.md) izleyerek aynı hesabın favorisini ve aynı günün öğününü web ile mobilde karşılaştır. Gerçek Android telefonda metni büyüt ve klavye açıkken taşma olup olmadığını dene.
 
