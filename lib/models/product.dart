@@ -18,6 +18,12 @@ class Product {
   final num? carbs;
   final num? sugar;
   final num? fat;
+  final num? saturatedFat;
+  final num? salt;
+  final num? fiber;
+  final num? transFat;
+  final String nutritionNote;
+  final String nutritionSource;
 
   const Product({
     this.ingredients = const [],
@@ -38,6 +44,12 @@ class Product {
     required this.carbs,
     required this.sugar,
     required this.fat,
+    this.saturatedFat,
+    this.salt,
+    this.fiber,
+    this.transFat,
+    this.nutritionNote = '',
+    this.nutritionSource = '',
   });
 
   factory Product.fromJson(Map<String, dynamic> json) => Product(
@@ -66,6 +78,12 @@ class Product {
     carbs: json['carbs'],
     sugar: json['sugar'],
     fat: json['fat'],
+    saturatedFat: json['saturatedFat'],
+    salt: json['salt'],
+    fiber: json['fiber'],
+    transFat: json['transFat'],
+    nutritionNote: json['nutritionNote'] ?? '',
+    nutritionSource: json['nutritionSource']?['label'] ?? '',
   );
 
   Map<String, dynamic> toJson() => {
@@ -83,6 +101,13 @@ class Product {
     'carbs': carbs,
     'sugar': sugar,
     'fat': fat,
+    'saturatedFat': saturatedFat,
+    'salt': salt,
+    if (fiber != null) 'fiber': fiber,
+    if (transFat != null) 'transFat': transFat,
+    if (nutritionNote.isNotEmpty) 'nutritionNote': nutritionNote,
+    if (nutritionSource.isNotEmpty)
+      'nutritionSource': {'label': nutritionSource},
   };
 
   bool sameType(Product other) {

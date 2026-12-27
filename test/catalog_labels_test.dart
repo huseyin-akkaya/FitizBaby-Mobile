@@ -74,6 +74,44 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  test('K19 · Yedi temel değer, sıfır tuz ve ek etiket alanları', () {
+    final product = Product.fromJson({
+      ...mainProduct.toJson(),
+      'calories': 59,
+      'protein': 2.9,
+      'carbs': 9.5,
+      'sugar': 8,
+      'fat': 1,
+      'saturatedFat': 0.6,
+      'salt': 0,
+      'fiber': 1.2,
+    });
+    final label = values(Product.fromJson(product.toJson()));
+    expect(label.length, 11);
+    expect(label['Enerji'], '59 kcal');
+    expect(label['Doymuş yağ'], '0.6 g');
+    expect(label['Tuz'], '0 g');
+    expect(label['Lif'], '1.2 g');
+    expect(label.containsKey('Trans yağ'), isFalse);
+  });
+
+  testWidgets('K20 · Kısmi ek bilgiler yalnızca ilgili ürünle gösterilir', (
+    tester,
+  ) async {
+    final first = Product.fromJson({
+      ...mainProduct.toJson(),
+      'fiber': 3,
+      'transFat': 0,
+    });
+    account.products = [first, others.first];
+    await tester.pumpWidget(
+      MaterialApp(home: Comparison(account, [first.id, others.first.id])),
+    );
+    expect(find.text('Lif · 3 g / 100 ml'), findsOneWidget);
+    expect(find.text('Trans yağ · 0 g / 100 ml'), findsOneWidget);
+    expect(find.textContaining('—'), findsNothing);
+  });
+
   testWidgets(
     'Katalog türle aranır. Etiket filtresi belirsiz ürünleri de gizler',
     (tester) async {

@@ -18,26 +18,22 @@ Future<void> favorite(BuildContext context, Account account, Product p) async {
   }
 }
 
-List<String> values(Product p) => [
-  p.name,
-  p.brand,
-  p.serving,
-  '${p.calories ?? '—'} kcal',
-  '${p.protein ?? '—'} g',
-  '${p.carbs ?? '—'} g',
-  '${p.fat ?? '—'} g',
-  '${p.sugar ?? '—'} g',
-];
-const labels = [
-  'Ürün',
-  'Marka',
-  'Referans',
-  'Enerji',
-  'Protein',
-  'Karbonhidrat',
-  'Yağ',
-  'Şeker',
-];
+// Keep zeroes from the label. Absent fields do not get a placeholder or an
+// invented quantity. Older personal entries can have a partial table.
+Map<String, String> values(Product p) => {
+  'Ürün': p.name,
+  'Marka': p.brand,
+  'Referans': p.serving,
+  if (p.calories != null) 'Enerji': '${p.calories} kcal',
+  if (p.protein != null) 'Protein': '${p.protein} g',
+  if (p.carbs != null) 'Karbonhidrat': '${p.carbs} g',
+  if (p.fat != null) 'Yağ': '${p.fat} g',
+  if (p.sugar != null) 'Şeker': '${p.sugar} g',
+  if (p.saturatedFat != null) 'Doymuş yağ': '${p.saturatedFat} g',
+  if (p.salt != null) 'Tuz': '${p.salt} g',
+  if (p.fiber != null) 'Lif': '${p.fiber} g',
+  if (p.transFat != null) 'Trans yağ': '${p.transFat} g',
+};
 
 class Comparison extends StatelessWidget {
   const Comparison(this.account, this.productIds, {super.key})
@@ -51,7 +47,11 @@ class Comparison extends StatelessWidget {
   ];
   @override
   Widget build(BuildContext context) {
-    final columns = items.map(values).toList();
+    final products = items;
+    final columns = products.map(values).toList();
+    final shared = columns.first.keys
+        .where((label) => columns.every((column) => column.containsKey(label)))
+        .toSet();
     return Scaffold(
       appBar: AppBar(title: const Text('Karşılaştır')),
       body: SingleChildScrollView(
@@ -68,12 +68,12 @@ class Comparison extends StatelessWidget {
                 defaultColumnWidth: const FixedColumnWidth(145),
                 border: TableBorder.all(color: Colors.black12),
                 children: [
-                  for (int i = 0; i < labels.length; i++)
+                  for (final label in shared)
                     TableRow(
                       children: [
                         for (final value in [
-                          labels[i],
-                          for (final column in columns) column[i],
+                          label,
+                          for (final column in columns) column[label]!,
                         ])
                           Padding(
                             padding: const EdgeInsets.all(10),
@@ -84,6 +84,17 @@ class Comparison extends StatelessWidget {
                 ],
               ),
             ),
+            for (final (index, column) in columns.indexed)
+              for (final entry in column.entries)
+                if (!shared.contains(entry.key))
+                  ListTile(
+                    title: Text(
+                      '${products[index].brand} · ${products[index].name}',
+                    ),
+                    subtitle: Text(
+                      '${entry.key} · ${entry.value} / ${products[index].serving}',
+                    ),
+                  ),
           ],
         ),
       ),
@@ -148,8 +159,18 @@ class ProductDetailScreen extends StatelessWidget {
               ),
             ),
           LabelPanel([p]),
-          for (int i = 2; i < labels.length; i++)
-            ListTile(title: Text(labels[i]), subtitle: Text(values(p)[i])),
+          for (final entry in values(p).entries.skip(2))
+            ListTile(title: Text(entry.key), subtitle: Text(entry.value)),
+          if (p.nutritionSource.isNotEmpty)
+            ListTile(
+              title: const Text('Besin değerlerinin kaynağı'),
+              subtitle: Text(
+                [
+                  p.nutritionSource,
+                  if (p.nutritionNote.isNotEmpty) p.nutritionNote,
+                ].join('\n'),
+              ),
+            ),
           ListenableBuilder(
             listenable: account,
             builder: (_, _) => OutlinedButton(
