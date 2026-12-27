@@ -10,7 +10,12 @@ import '../widgets/turkish_input.dart';
 
 class ProductsScreen extends StatefulWidget {
   final Account account;
-  const ProductsScreen({super.key, required this.account});
+  final bool allowWebEntry;
+  const ProductsScreen({
+    super.key,
+    required this.account,
+    this.allowWebEntry = false,
+  });
 
   @override
   State<ProductsScreen> createState() => _ProductsScreenState();
@@ -116,6 +121,10 @@ class _ProductsScreenState extends State<ProductsScreen> {
             PopupMenuButton<String>(
               tooltip: 'Hesap ve sayfalar',
               onSelected: (value) {
+                if (value == 'Ürün ekle') {
+                  Navigator.pop(context, true);
+                  return;
+                }
                 if (value == 'Çıkış') {
                   Navigator.popUntil(context, (route) => route.isFirst);
                   return;
@@ -136,6 +145,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
               itemBuilder: (_) => [
                 for (final label in [
                   'Katalog',
+                  if (widget.allowWebEntry) 'Ürün ekle',
                   'Favoriler',
                   'Öğünler',
                   'Beslenme asistanı',
@@ -253,8 +263,33 @@ class _ProductsScreenState extends State<ProductsScreen> {
                   ),
                 Expanded(
                   child: results.isEmpty
-                      ? const Center(
-                          child: Text('Aramana uygun ürün bulunamadı.'),
+                      ? Center(
+                          child: SingleChildScrollView(
+                            padding: const EdgeInsets.all(12),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Text(
+                                  'Aramana uygun ürün bulunamadı.',
+                                  textAlign: TextAlign.center,
+                                ),
+                                if (widget.allowWebEntry &&
+                                    mode != 'Favoriler') ...[
+                                  const SizedBox(height: 8),
+                                  OutlinedButton.icon(
+                                    onPressed: () =>
+                                        Navigator.pop(context, true),
+                                    icon: const Icon(Icons.add),
+                                    label: const Text('Ürün ekle'),
+                                  ),
+                                  const Text(
+                                    'Ambalajdaki bilgileri gir. Ürün yalnızca hesabına eklenir.',
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ],
+                              ],
+                            ),
+                          ),
                         )
                       : LayoutBuilder(
                           builder: (context, constraints) {

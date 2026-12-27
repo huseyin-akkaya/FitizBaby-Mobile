@@ -96,6 +96,10 @@ private class FitizSite(context: Context, messenger: BinaryMessenger, id: Int, p
                     }
                     result.success(null)
                 }
+                "addProduct" -> {
+                    if (started && !disposed) browser.loadUrl("$origin/products?add=1")
+                    result.success(null)
+                }
                 "back" -> {
                     val back = browser.canGoBack()
                     if (back) browser.goBack()

@@ -78,6 +78,42 @@ void main() {
     account.dispose();
   });
 
+  testWidgets('K32 · bulunmayan ürün için kişisel kayıt formuna dönülür', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 568);
+    addTearDown(tester.view.reset);
+    bool? requested;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (context) => Scaffold(
+            body: TextButton(
+              onPressed: () async {
+                requested = await Navigator.push<bool>(
+                  context,
+                  MaterialPageRoute<bool>(
+                    builder: (_) =>
+                        ProductsScreen(account: account, allowWebEntry: true),
+                  ),
+                );
+              },
+              child: const Text('Kataloğu aç'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Kataloğu aç'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Ürün ekle'));
+    await tester.tap(find.text('Ürün ekle'));
+    await tester.pumpAndSettle();
+    expect(requested, isTrue);
+    expect(tester.takeException(), isNull);
+  });
+
   test('Benzer listesi aynı türde farklı ürünleri ve eşitleri korur', () {
     final all = [mainProduct, ...others, others.first, dry, otherType];
     expect(mainProduct.alternatives(all), unorderedEquals(others));

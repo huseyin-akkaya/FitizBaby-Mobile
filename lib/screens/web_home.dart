@@ -57,13 +57,17 @@ class _WebHomeState extends State<WebHome> {
       await widget.account.refreshCatalog();
       if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
       final current = widget.account.changeCount;
-      await Navigator.push(
+      final addProduct = await Navigator.push<bool>(
         context,
-        MaterialPageRoute(
-          builder: (_) => ProductsScreen(account: widget.account),
+        MaterialPageRoute<bool>(
+          builder: (_) =>
+              ProductsScreen(account: widget.account, allowWebEntry: true),
         ),
       );
-      if (mounted && current != widget.account.changeCount) {
+      if (!mounted) return;
+      if (addProduct == true) {
+        await channel?.invokeMethod<void>('addProduct');
+      } else if (current != widget.account.changeCount) {
         await channel?.invokeMethod<void>('reload');
       }
     } catch (e) {
