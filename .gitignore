@@ -33,6 +33,9 @@ migrate_working_dir/
 /build/
 /coverage/
 
+# Local course submission with student details
+/output/teslim/
+
 # Symbolication related
 app.*.symbols
 
