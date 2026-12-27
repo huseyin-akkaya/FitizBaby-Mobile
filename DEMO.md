@@ -17,6 +17,13 @@ Android uygulaması web ve API için aynı HTTPS adresini kullanır. Normal çal
 3. [UNO](https://www.migros.com.tr/uno-geleneksel-lavas-25-cm-6li-390-g-p-4d2d67) için 11 farklı katkı eşleşir. [Epmek Fırını](https://epmekfirini.com/products/lavas) listesinde eşleşme yoktur. Epmek’in enerji değeri bilinmiyor olarak kalır. Bunlar 26.12.2026 tarihli katalog verileridir.
 4. **Mobil katalog** içinde aynı aramayı yapın. Arama alanının sağından sıralamayı seçin ve iki üründe **Kıyasla** düğmesine dokunun. Karşılaştırmada **İçindekiler** alanını genişletin.
 
+## Benzer ürün ve içerik tercihleri
+
+1. Webde **Ürün grubu** listesinden **Ketçap** seçin. Calve ürününü açın. **Benzer ürünler (6)** bölümünde Heinz ile karşılaştırın.
+2. Listeye dönün. **Filtreler ve etiket tercihleri** içinde **Koruyucu** seçin. Koruyucu beyanlı ürünler ve belirsiz etiketler gizlenir.
+3. Flutter’da **Mobil katalog** içinde ketçap arayın. Ürünü açıp **Benzerleri karşılaştır** ile en fazla üç alternatif seçin. **Etiketleri karşılaştır** düğmesine dokunun.
+4. Kolada tatlandırıcı ve kafein, şarküteri ürünlerinde nitrit veya nitrat, kuru kayısıda sülfit örneklerini kontrol edin. Etiketler değişebilir. Kaynak bağlantıları webde ürün detayındadır.
+
 ## Yerel sunucuyla geliştirme
 
 Bu bölüm yalnızca kendi web sunucunuzu kullanmak içindir. Web projesinde PostgreSQL kurulumunu tamamladıktan sonra ayrı terminallerde `npm run dev:server` ve `npm run dev` çalıştırın. API için `/api/v1/products/catalog` rotasını içeren sürüm gerekir.

@@ -1,6 +1,6 @@
 # FitizBaby uygulama planı
 
-[SPEC 1.9](SPEC.md) işlevleri ve kabul ölçütlerini tanımlar. Bu plan, kodun nasıl çalıştığını ve demoda hangi davranışların sınanacağını açıklar.
+[SPEC 1.10](SPEC.md) işlevleri ve kabul ölçütlerini tanımlar. Bu plan, kodun nasıl çalıştığını ve demoda hangi davranışların sınanacağını açıklar.
 
 ## 1. Giriş ve hesap sınırı
 
@@ -17,11 +17,15 @@
 - [Detay ve karşılaştırma](lib/screens/product_detail_screen.dart) ürünleri kimliklerinden bulur. Seçim kümesi yinelenen kimlikleri önler. İki seçimden önce düğme etkinleşmez. Dört seçimden sonra yeni seçim engellenir. Karşılaştırma her sütunda ürünün kendi referans birimini gösterir.
 - Flutter karşılaştırma tablosu yatay kaydırılabilir. Web karşılaştırmasında dar ekranlarda iki ürün yan yana, üç veya dört ürün besin başlığı altında alt alta yer alır. Ana sayfadaki görseller açıklama metniyle birlikte kayar.
 
+### Benzer ürünler
+
+API her hazır ürün için family alanını gönderir. Mobil katalog grup, ürün ve marka adını tarar. [Seçim paneli](lib/widgets/catalog_picker.dart) mevcut ürüne en fazla üç alternatif ekler. Aynı referanstaki ürünler tercih edilir. Beşten az seçenek varsa gruptaki diğer ölçüler de görünür. Katkı ve uyarı filtreleri kişisel veya eksik etiketleri uygun kabul etmez.
+
 ### Etiket analizi
 
-[Ortak analiz](https://github.com/huseyin-akkaya/FitizBaby/blob/25f5a6df5ef2f089d0561cf3bc06407abd8c1e09/src/utils/labelReview.js) yalnızca içindekiler metnini tarar. API, ürünle birlikte labelReview alanını döndürür. Flutter [etiket kartı](lib/widgets/label_panel.dart) bu sonuçları gösterir. Eski bir API sonuç göndermediğinde analiz mevcut değil uyarısı çıkar.
+[Ortak analiz](https://github.com/huseyin-akkaya/FitizBaby/blob/fd64e6010b399a19664e76ecc2acfc0ba105f250/src/utils/labelReview.js) yalnızca içindekiler metnini tarar. API, ürünle birlikte labelReview alanını döndürür. Flutter [etiket kartı](lib/widgets/label_panel.dart) bu sonuçları gösterir. Eski bir API sonuç göndermediğinde analiz mevcut değil uyarısı çıkar.
 
-Aynı ad ve kod bir kez sayılır. Sayılar eşitse karşılaştırma eşitlik bildirir. Sıralamada ikinci ölçüt koruyucu sayısıdır. Kişisel, kaynaksız ve çözülemeyen kod içeren kayıtlar sona bırakılır. Web detayında aynı tür ve referans ölçüde daha az katkı eşleşen, koruyucu sayısı daha yüksek olmayan bir ürün varsa doğrudan karşılaştırma açılabilir.
+Aynı ad ve kod bir kez sayılır. Sayılar eşitse karşılaştırma eşitlik bildirir. Sıralamada ikinci ölçüt koruyucu sayısıdır. Kişisel, kaynaksız ve çözülemeyen kod içeren kayıtlar sona bırakılır. Web detayında aynı türde daha az katkı eşleşen, koruyucu sayısı daha yüksek olmayan bir ürün varsa doğrudan karşılaştırma açılabilir.
 
 ## 3. Hesap verileri
 
@@ -40,6 +44,7 @@ Aynı ad ve kod bir kez sayılır. Sayılar eşitse karşılaştırma eşitlik b
 | K11 | Flutter testinde e-posta alanında imlecin bulunduğu yere @ eklenir. Türkçe harfler yazılır. | Giriş ve dar ekran testleri geçti. |
 | K12 | 320 ve 360 piksel genişlikte ana sayfa, besin değerleri, içerik ve alerjenler incelenir. | Örnek verilerle iki ve dört ürün görsel olarak kontrol edildi. Web derlemesi ve 26 test geçti. |
 | K13–K15 | [Flutter etiket testleri](test/label_review_test.dart) ve web deposundaki label-review.test.js ile adı, kodu ve eksik etiketleri dene. | Webde 28 içerik testi ve sunucu testi geçti. Katalog, detay ve karşılaştırma 320, 360 ve 1280 pikselde kontrol edildi. Android deneme paketi derlendi. |
+| K16–K18 | [Grup, filtre ve seçim testleri](test/catalog_labels_test.dart) ve web katalog denetimi. | 500 ürünün her biri için en az beş farklı alternatif bulundu. 20 Flutter ve 33 web testi geçti. Gerçek PostgreSQL gerektiren iki test atlandı. Webde 320, 360 ve 1280 pikselde taşma görülmedi. |
 
 **Cihazda son kontrol** · [Demo yönergesini](DEMO.md) izleyerek aynı hesabın favorisini ve aynı günün öğününü web ile mobilde karşılaştır. Gerçek Android telefonda metni büyüt ve klavye açıkken taşma olup olmadığını dene.
 
