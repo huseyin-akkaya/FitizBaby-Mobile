@@ -1,6 +1,6 @@
 # FitizBaby Mobil
 
-**SPEC 1.13** · [Değişiklik günlüğü](SPEC.md#9-değişiklik-günlüğü) · [Kabul ölçütleri](SPEC.md#7-kabul-ölçütleri) · [PDF](output/pdf/FitizBaby-SPEC-1.13.pdf)
+**SPEC 1.14** · [Değişiklik günlüğü](SPEC.md#9-değişiklik-günlüğü) · [Kabul ölçütleri](SPEC.md#7-kabul-ölçütleri) · [PDF](output/pdf/FitizBaby-SPEC-1.14.pdf)
 
 FitizBaby, paketli gıdaların besin değerlerini incelemek, ürün karşılaştırmak ve günlük öğünleri takip etmek için geliştirilen bir Flutter uygulamasıdır. Android uygulaması ve web sitesi aynı demo hesabını kullanır.
 
@@ -17,7 +17,7 @@ Uygulama varsayılan olarak yayındaki demo sunucusuna bağlanır. Bilgisayarda 
 
 ## İlk kullanım
 
-**Kaydol** düğmesi web kayıt formunu tarayıcıda açar. Erişebildiğiniz bir e-posta adresi ve başka yerde kullanmadığınız en az 15 karakterlik bir parola seçin. **Doğrulama kodu gönder** düğmesine basın. Neon Auth üzerinden gelen altı haneli kodu girip kaydı tamamlayın. Uygulamaya dönüp aynı bilgilerle **Giriş yap** düğmesini kullanın. Mevcut hesaplarla doğrudan giriş yapabilirsiniz.
+**Kaydol** düğmesi web kayıt formunu tarayıcıda açar. Erişebildiğiniz bir e-posta adresi ve başka yerde kullanmadığınız en az 8 karakterlik bir parola seçin. **Doğrulama kodu gönder** düğmesine basın. Neon Auth üzerinden gelen altı haneli kodu girip kaydı tamamlayın. Uygulamaya dönüp aynı bilgilerle **Giriş yap** düğmesini kullanın. Mevcut hesaplarla doğrudan giriş yapabilirsiniz.
 
 Ücretsiz sunucu bir süre kullanılmadığında uykuya geçebilir. İlk bağlantı yaklaşık bir dakika sürebilir. Demoda parola kurtarma kapalıdır. Gerçek sağlık verileri girmeyin.
 
@@ -31,6 +31,10 @@ Girişte FitizBaby ana sayfası açılır. Web menüsünden **Ürünler** sayfas
 - Sağ üst menüden **Favoriler**, **Öğünler** ve **Beslenme asistanı** sayfalarını açın.
 - Webde aynı hesapla kayıtlı bir öğünü görmek için mobilde aynı tarihi seçin. Webde sonradan değişen favorileri yeniden giriş yaparak güncelleyebilirsiniz.
 
+## Kişisel ürün ekleme
+
+**Mobil katalog** menüsünden veya sonuç vermeyen aramadan **Ürün ekle** seçeneğini açın. Uygulama içindeki web formunda etiketteki değerleri girin. **Bilgileri kontrol et** ile özeti açın, gerekirse düzeltin ve **Ürünü kaydet** düğmesine dokunun. **Ürünü aç** bağlantısına dokunun veya mobil kataloğa yeniden geçin. Kayıt yalnızca kendi hesabınıza eklenir. Ortak katalogda yayımlanmaz.
+
 ## Etiket analizi
 
 **Lavaş** arayın. **En az katkı eşleşmesi** ile sıralayın. UNO’nun detayında **İki etiketi karşılaştır** ile Aly Tam Buğdaylı lavaşın listesini açın. Flutter’da sıralama arama alanının sağındaki menüdedir.
@@ -41,7 +45,7 @@ Her hazır üründe kalori, protein, karbonhidrat, şeker, yağ, doymuş yağ ve
 
 **Ketçap** arayın. Ürün detayında **Benzerleri karşılaştır** ile en fazla üç alternatif seçin. Etiket filtresinde koruyucu, tatlandırıcı veya palm yağı gibi seçenekleri işaretleyin. Filtre seçildiğinde eksik ve doğrulanmamış etiketler de gizlenir.
 
-Android 1.2.2+5 ve web aynı katkı sözlüğünü kullanır. Eşleşen ad ve E kodu bir kez sayılır. Tanınmayan içerikler olabilir. Sayı, katkı miktarını, doğallığı veya sağlık riskini ölçmez. Alerjenler için güncel ambalajı kontrol edin.
+Android 1.2.3+6 ve web aynı katkı sözlüğünü kullanır. Eşleşen ad ve E kodu bir kez sayılır. Tanınmayan içerikler olabilir. Sayı, katkı miktarını, doğallığı veya sağlık riskini ölçmez. Alerjenler için güncel ambalajı kontrol edin.
 
 ## Geliştirme
 

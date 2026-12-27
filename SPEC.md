@@ -7,7 +7,7 @@
 | Ad Soyad | Teslim nüshasında |
 | Öğrenci No | Teslim nüshasında |
 | Uygulamanın adı | FitizBaby |
-| Sürüm | 1.13 |
+| Sürüm | 1.14 |
 | Tarih | 27.12.2026 |
 
 ## 1. Uygulamanın özeti
@@ -29,7 +29,7 @@ Markette iki lavaş paketini elime aldığımda hangisinde daha az katkı maddes
 - Hesabı olmayan kullanıcı “Kaydol” ile tarayıcıda kayıt sayfasını açar. E-postasına gelen altı haneli kodu doğruladıktan sonra uygulamaya dönüp giriş yapar.
 - Kullanıcı ürün fotoğrafını ve içindekiler listesini görür. Koruyucuları adları ve E kodlarıyla inceler, ürünleri farklı katkı sayısına göre sıralar ve istemediği içerikleri filtreler.
 - Her hazır ürünün aynı grupta en az beş alternatifi vardır. Kullanıcı bu seçeneklerden en fazla üçünü ilk ürünle karşılaştırır.
-- Kullanıcı web ekranında kendi ürününü eklerken yedi temel besin değerini girer. İsterse ambalajın fotoğrafını da ekler.
+- Kullanıcı bulamadığı ürünü mobil katalogdan veya webden ekler. Yedi besin değerini ve içindekileri girer, isterse fotoğraf ekler. Özeti kontrol edip ürünü kendi hesabına kaydeder.
 
 ### 2.2 Vakit kalırsa
 
@@ -51,7 +51,7 @@ Markette iki lavaş paketini elime aldığımda hangisinde daha az katkı maddes
 | Kayıt | Ad, e-posta, parola, parola tekrarı ve e-posta doğrulama kodu | Kayıt tamamlanınca kullanıcı uygulamaya döner ve giriş yapar. |
 | Ana sayfa | Web menüsü, tanıtım, “Ürünleri keşfet” bağlantısı ve altta “Mobil katalog”, “Yenile”, “Çıkış” | Web sayfalarına veya mobil kataloğa geçilir. Çıkışta giriş ekranı açılır. |
 | Web ürünleri | Ürün kartları, grup seçimi, etiket tercihleri ve ürün ekleme düğmesi | Seçilen ürünün detayı, karşılaştırma veya kişisel ürün formu açılır. |
-| Ürün ekleme | Ad, marka, kategori, ölçü, besin tablosu ve isteğe bağlı fotoğraf | Kayıt tamamlanınca ürün kullanıcının listesine eklenir. |
+| Ürün ekleme | Ad, marka, kategori, ölçü, besin tablosu, içindekiler ve isteğe bağlı fotoğraf | “Bilgileri kontrol et” ile özet açılır. Kullanıcı düzeltebilir veya kaydedebilir. |
 | Mobil katalog | Arama, kategori, marka, protein ve etiket filtreleri, sıralama, fotoğraflı kartlar, kalp ve “Kıyasla” | Ürün detayı veya karşılaştırma açılır. Sağ üst menüden favorilere, öğünlere ve asistana geçilir. |
 | Ürün detayı | Fotoğraf, marka, ölçü, besin tablosu, kaynak, içindekiler ve koruyucu uyarıları | “Benzerleri karşılaştır” seçim listesini, “Öğüne ekle” seçilen ürünle öğün ekranını açar. |
 | Benzer ürünler | İlk ürünün adı, aynı gruptaki alternatifler, fotoğraflar ve seçim kutuları | “Etiketleri karşılaştır” ile ilk ürün ve seçilen alternatifler birlikte açılır. |
@@ -63,6 +63,7 @@ Markette iki lavaş paketini elime aldığımda hangisinde daha az katkı maddes
 **Ekranlar arasında hangi bilgi taşınır?**
 
 - Giriş → Ana sayfa → Mobil katalog. Aynı hesapla devam edilir, yeniden parola istenmez.
+- Mobil katalog → Ürün ekle → Etiketle karşılaştır → Ürünü kaydet. Menüden veya sonuçsuz aramadan aynı oturumdaki web formuna geçilir.
 - Katalog → Ürün detayı → Benzer ürünler → Karşılaştırma. Önce seçilen ürünün, ardından karşılaştırılacak ürünlerin kimlikleri taşınır.
 - Ürün detayı → Öğünler → Kaydet. Ürünün adı ve ölçü birimi hazır gelir. Kullanıcı günü, öğün türünü ve miktarı seçer.
 - Katalog → Favoriler veya Beslenme asistanı → Ürün detayı. Dokunulan karttaki ürün açılır.
@@ -98,13 +99,14 @@ Katkı sayısı içindekiler listesinden, günlük toplamlar kaydedilen miktarla
 
 - Uygulama Flutter ile geliştirilir. Hedef cihazlar Android emülatörü ve gerçek Android telefondur. Arayüz Türkçe, değişken ve sınıf adları İngilizcedir.
 - Sunucuyla iletişim için http, Türkçe tarih ve arayüz desteği için flutter_localizations kullanılır. Android’de web sayfası aynı oturumla açılır.
-- Yeni kullanıcı e-postasını doğrular. Adresin başındaki ve sonundaki boşluklar veya harflerin büyüklüğü değişse de aynı adresle ikinci hesap açılamaz.
+- Yeni parola kayıt, değiştirme ve sıfırlama sırasında 8–128 karakter olmalıdır. Yeni kullanıcı e-postasını doğrular. Adresin başındaki ve sonundaki boşluklar veya harflerin büyüklüğü değişse de aynı adresle ikinci hesap açılamaz.
 - Katalogda 18 kategori ve 69 grupta 500 hazır ürün vardır. Bir ürün kendisine alternatif olamaz. Aynı markanın farklı çeşitleri sayılabilir. Kişisel ürünler beş alternatif hesabına girmez.
 - Karşılaştırmada bir ürün yalnızca bir kez seçilebilir. Gram ve mililitre birbirine çevrilmez. Farklı ölçülerdeki değerler için üstünlük belirtilmez.
 - “Protein ≥ 10 g” filtresi her ürünün kendi 100 g veya 100 ml ölçüsüne uygulanır. Birden fazla filtre açıksa ürünün hepsine uyması gerekir.
 - Bir katkının adı ve E kodu birlikte yazılmışsa tek madde sayılır. Eşitlikte daha az koruyucu eşleşen ürün önce gelir. Eksik veya doğrulanmamış etiketler sıralamada sona bırakılır.
 - İçerik filtresi, seçilen uyarıyı taşıyan ürünlerle birlikte etiketi değerlendirilemeyenleri de gizler. Bir maddenin bulunamaması, üründe kesinlikle olmadığı anlamına gelmez.
 - Hazır ürünlerde ve yeni kişisel ürünlerde yedi temel besin değeri zorunludur. Şeker karbonhidratı, doymuş yağ toplam yağı aşamaz. Lif ve trans yağ yalnızca kaynakta yazıyorsa gösterilir.
+- Aynı ad ve markada ürün varsa kullanıcı uyarılır. Kişisel kayıtlar doğrulanmamış olarak gösterilir ve ortak kataloğa eklenmez. Tutarlılık kontrolleri etiketin doğruluğunu garanti etmez.
 - Öğün türü kahvaltı, öğle, akşam veya ara öğündür. Mobilde girilen miktar sıfırdan büyük ve en fazla 100.000 g veya ml olmalıdır.
 - Kullanıcının tükettiği miktar 100’e bölünür ve her etiket değeri bu oranla çarpılır. Aynı ürün aynı gün ve öğüne aynı birimle tekrar eklenirse miktarlar toplanır.
 - Yeni bir özellik eklendiğinde ilgili ekran, senaryo ve kabul ölçütü güncellenir. Değişiklik ve gerekçesi 9. bölüme yazılır.
@@ -145,6 +147,10 @@ Denemelerde aksi belirtilmedikçe mobil katalog kullanılır. Arama denemelerine
 | K28 | Boş sonuç | Katalogda “zzzyok123” ara, sonra metni sil. | “Aramana uygun ürün bulunamadı.” görünür. Metin silinince ürünler yeniden listelenir. |
 | K29 | Ölçü farkı | Mobil katalogda Teksüt Lor ve Pepsi Kola 1 L’yi seçip karşılaştır. | Lor için 100 g, kola için 100 ml gösterilir. Ölçülerin farklı olduğu belirtilir. |
 | K30 | Çıkış | Ana sayfanın altındaki “Çıkış”a dokun ve aynı hesapla yeniden giriş yap. | Giriş ekranına dönülür. Yeniden girişte kayıtlı favoriler ve öğünler korunur. |
+| K31 | Parola sınırı | Kayıt formunda aynı parolayı iki kutuya önce 7, sonra 8 karakter olarak gir. | 7 karakterde kod istenemez. 8 karakterde diğer bilgiler geçerliyse kod adımına geçilir. |
+| K32 | Kişisel ürün | Mobil katalogda olmayan bir ürünü ara. “Ürün ekle”ye dokun. | Uygulama içinde aynı hesapla ürün formu açılır. Menüde de aynı seçenek bulunur. |
+| K33 | Etiket kontrolü | Karbonhidratı 5 g, şekeri 9 g gir. Uyarıdan sonra şekeri 3 g yap ve özeti aç. | Hatalı değer kaydedilmez. Özette 3 g görünür. “Bilgileri düzelt” alanları korur. |
+| K34 | Aynı ürün | Marka ve ad olarak Teksüt ve Lor Peyniri girip özeti aç. | Eşleşme uyarısı görünür. Kullanıcı kaydetmeden geri dönebilir. |
 
 K19 ve K22’de örnek ürünler elle kontrol edilir. Tüm katalog denetiminde 500 ürünün her birinde yedi temel değer, kaynak, fotoğraf, küçük önizleme ve en az beş alternatif bulunmalıdır.
 
@@ -175,3 +181,4 @@ Sürüm numarası bu belgeyi ve kapsadığı özellikleri izler. Web ve mobil ba
 | 1.11 | 27.12.2026 | 83 besin tablosu tamamlandı. 27 ürün tam etiketli başka ürünlerle değiştirildi (2, 5, 6 ve K19–K21). [Web · bb784b8](https://github.com/huseyin-akkaya/FitizBaby/commit/bb784b85f32358bf920cc830d1aa3dd0133bfb7f) [Mobil · 093f1f0](https://github.com/huseyin-akkaya/FitizBaby-Mobile/commit/093f1f0f8c783859c2736e8d469fa99b2ea8ce25) | Yedi değeri karşılaştırmak ve beyan edilmeyen lif veya trans yağı sıfır saymamak. |
 | 1.12 | 27.12.2026 | 477 çizim yerine ürün fotoğrafları ve 500 mobil önizleme eklendi (2, 3, 5 ve K22). [Web · df2c497](https://github.com/huseyin-akkaya/FitizBaby/commit/df2c4975ef76ed644eb064f37e1f0b1504a3fa2d) [Mobil · 6434fe4](https://github.com/huseyin-akkaya/FitizBaby-Mobile/commit/6434fe4a5bb4a0249abf8d0e9f5ab1f77add83f7) | Benzer ambalajları ayırt etmek ve listeyi daha hızlı göstermek. |
 | 1.13 | 27.12.2026 | Belgenin dokuz bölümü yeniden düzenlendi. Ekran geçişleri ve örnekler ayrıntılandırıldı. K23–K30 mevcut davranışları kapsıyor. | Demoda her işlemi somut bir sonuçla sınayabilmek. Uygulama davranışı değişmedi. |
+| 1.14 | 27.12.2026 | Parola alt sınırı 8 oldu. Mobil katalogdan kişisel ürün ekleme, etiket özeti ve aynı ürün uyarısı eklendi (K31–K34). [Web · 7e1eae8](https://github.com/huseyin-akkaya/FitizBaby/commit/7e1eae87842fccbd26f22aea8711f86c0d712129) [Mobil · 3047c0a](https://github.com/huseyin-akkaya/FitizBaby-Mobile/commit/3047c0afe280b42cf61208919c20e9d1ef20aa36) | Kayıt işlemini kolaylaştırmak ve kişisel ürünlerde veri giriş hatalarını azaltmak. |

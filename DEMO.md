@@ -4,11 +4,18 @@
 
 Android uygulaması web ve API için aynı HTTPS adresini kullanır. Normal çalıştırmada ek parametre gerekmez. **Kaydol** düğmesi web sitesinin kayıt sayfasını açar. Tarayıcıda zaten oturum varsa site günlük takip ekranına yönlendirebilir. Yeni bir hesap için önce web oturumundan çıkın.
 
-1. Yeni hesap için erişebildiğiniz bir adres ve en az 15 karakterlik parola girin. Altı haneli kodu web formunda doğrulayın. Mevcut hesap için doğrudan uygulamadan giriş yapın.
+1. Yeni hesap için erişebildiğiniz bir adres ve en az 8 karakterlik parola girin. Altı haneli kodu web formunda doğrulayın. Mevcut hesap için doğrudan uygulamadan giriş yapın.
 2. Girişten sonra üye ana sayfası açılır. Sayfayı kaydırın ve görsellerin açıklamaları örtmediğini kontrol edin.
 3. Web menüsünden iki ürünü karşılaştırın. Dört ürüne çıkınca dar ekranda her besin başlığı altında ürünlerin alt alta yer aldığını kontrol edin.
 4. Webde bir favori ve bir öğün kaydedin. Alttaki **Mobil katalog** düğmesine dokunun. Sağ üst menüden Favoriler ve Öğünler ekranlarını açın. Aynı ürün ve tarihi karşılaştırın. Misafir modunda tarayıcıya kaydedilen veriler ayrı tutulur.
 5. Flutter kataloğundan geri dönün. Gerekirse alttaki **Yenile** düğmesine dokunun. Çıkış yaptıktan sonra giriş ekranının açıldığını kontrol edin.
+
+## Kişisel ürün ekleme
+
+1. Mobil katalogda “zzzyok123” arayın ve **Ürün ekle** düğmesine dokunun.
+2. Marka ve ürün adını, etiketteki 100 g veya 100 ml değerlerini ve içindekileri girin. Şekeri karbonhidrattan yüksek girerek uyarıyı kontrol edin.
+3. Değeri düzeltip **Bilgileri kontrol et** ile özeti açın. Miktarları ambalajla karşılaştırın. **Ürünü kaydet** ve **Ürünü aç** düğmelerine dokunun.
+4. Mobil kataloğa yeniden geçip ürünü arayın. Kişisel ürünler ortak katalogda yayımlanmaz.
 
 ## İki lavaşın etiketini karşılaştırma
 
