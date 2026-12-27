@@ -54,7 +54,8 @@ private class FitizSite(context: Context, messenger: BinaryMessenger, id: Int, p
                 view: WebView, callback: ValueCallback<Array<Uri>>, params: FileChooserParams
             ): Boolean {
                 if (disposed || !started || view.url?.startsWith("$origin/") != true) return false
-                return activity.pickPhoto(callback)
+                val capture = params.isCaptureEnabled && Uri.parse(view.url).path == "/etiket"
+                return activity.pickPhoto(callback, capture)
             }
         }
         browser.webViewClient = object : WebViewClient() {
@@ -94,6 +95,10 @@ private class FitizSite(context: Context, messenger: BinaryMessenger, id: Int, p
                             } else if (!disposed) channel.invokeMethod("error", null)
                         }
                     }
+                    result.success(null)
+                }
+                "scanLabel" -> {
+                    if (started && !disposed) browser.loadUrl("$origin/etiket")
                     result.success(null)
                 }
                 "addProduct" -> {

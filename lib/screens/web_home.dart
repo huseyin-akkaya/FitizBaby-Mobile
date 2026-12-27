@@ -161,6 +161,13 @@ class _WebHomeState extends State<WebHome> {
                 ),
               ),
               IconButton(
+                tooltip: 'Etiketi tara',
+                onPressed: loading || switching || failed
+                    ? null
+                    : () => channel?.invokeMethod<void>('scanLabel'),
+                icon: const Icon(Icons.document_scanner_outlined),
+              ),
+              IconButton(
                 tooltip: 'Yenile',
                 onPressed: failed
                     ? retry
