@@ -3,6 +3,7 @@ import 'package:fitizbaby_mobile/models/product.dart';
 import 'package:fitizbaby_mobile/screens/product_detail_screen.dart';
 import 'package:fitizbaby_mobile/screens/products_screen.dart';
 import 'package:fitizbaby_mobile/widgets/label_panel.dart';
+import 'package:fitizbaby_mobile/widgets/quick_comparison.dart';
 import 'package:fitizbaby_mobile/widgets/product_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -153,6 +154,38 @@ void main() {
     expect(label.containsKey('Trans yağ'), isFalse);
   });
 
+  testWidgets('K38 · Kazanan, gerekçe ve dar ekranda açılan ayrıntılar', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 568);
+    addTearDown(tester.view.reset);
+    account.products = [mainProduct, others.first];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MediaQuery(
+          data: const MediaQueryData(textScaler: TextScaler.linear(1.6)),
+          child: Comparison(account, ['A', 'C']),
+        ),
+      ),
+    );
+    expect(find.text('Kazanan ürün'), findsOneWidget);
+    expect(find.text('1 daha az katkı · Koruyucu sayısı aynı'), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.text('C · Klasik')).dy,
+      lessThan(tester.getTopLeft(find.text('A · Klasik')).dy),
+    );
+    expect(find.byType(LabelPanel), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  test('K39 · Eşit, doğrulanmamış ve farklı gruptaki ürünler', () {
+    expect(compareLabels([others.first, others.last]).leaders, hasLength(2));
+    for (final p in [dry, otherType, example('Q', rankable: false)]) {
+      expect(compareLabels([mainProduct, p]).leaders, isEmpty);
+    }
+  });
+
   testWidgets('K20 · Kısmi ek bilgiler yalnızca ilgili ürünle gösterilir', (
     tester,
   ) async {
@@ -165,6 +198,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(home: Comparison(account, [first.id, others.first.id])),
     );
+    await tap(tester, find.text('Besin değerleri'));
     expect(find.text('Lif · 3 g / 100 ml'), findsOneWidget);
     expect(find.text('Trans yağ · 0 g / 100 ml'), findsOneWidget);
     expect(find.textContaining('—'), findsNothing);
@@ -243,6 +277,9 @@ void main() {
         'D',
         'E',
       ]);
+      expect(find.text('Berabere'), findsOneWidget);
+      await tester.ensureVisible(find.text('Katkılar ve içindekiler'));
+      await tap(tester, find.text('Katkılar ve içindekiler'));
       expect(find.text('Tatlandırıcı'), findsOneWidget);
       expect(find.text('Kafein'), findsOneWidget);
       expect(find.text('Şeker veya şurup'), findsOneWidget);

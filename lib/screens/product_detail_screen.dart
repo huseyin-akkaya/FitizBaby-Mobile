@@ -4,6 +4,7 @@ import '../models/product.dart';
 import 'meals.dart';
 import '../widgets/product_card.dart';
 import '../widgets/label_panel.dart';
+import '../widgets/quick_comparison.dart';
 import '../widgets/catalog_picker.dart';
 
 Future<void> favorite(BuildContext context, Account account, Product p) async {
@@ -58,43 +59,82 @@ class Comparison extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: LabelPanel(items),
-            ),
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Table(
-                defaultColumnWidth: const FixedColumnWidth(145),
-                border: TableBorder.all(color: Colors.black12),
-                children: [
-                  for (final label in shared)
-                    TableRow(
-                      children: [
-                        for (final value in [
-                          label,
-                          for (final column in columns) column[label]!,
-                        ])
-                          Padding(
-                            padding: const EdgeInsets.all(10),
-                            child: Text(value),
-                          ),
-                      ],
-                    ),
-                ],
+            QuickComparison(
+              products,
+              account,
+              (p) => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => ProductDetailScreen(account, p.id),
+                ),
               ),
             ),
-            for (final (index, column) in columns.indexed)
-              for (final entry in column.entries)
-                if (!shared.contains(entry.key))
-                  ListTile(
-                    title: Text(
-                      '${products[index].brand} · ${products[index].name}',
+            ExpansionTile(
+              title: const Text('Katkılar ve içindekiler'),
+              childrenPadding: const EdgeInsets.symmetric(horizontal: 8),
+              children: [LabelPanel(products)],
+            ),
+            ExpansionTile(
+              title: const Text('Besin değerleri'),
+              children: [
+                for (final label in shared.difference({
+                  'Ürün',
+                  'Marka',
+                  'Referans',
+                })) ...[
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
                     ),
-                    subtitle: Text(
-                      '${entry.key} · ${entry.value} / ${products[index].serving}',
+                    color: const Color(0xfff0f6f1),
+                    child: Text(
+                      label,
+                      style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
                   ),
+                  for (final (index, p) in products.indexed)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 8,
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text('${p.brand} · ${p.name}\n${p.serving}'),
+                          ),
+                          const SizedBox(width: 8),
+                          Flexible(
+                            child: Align(
+                              alignment: Alignment.centerRight,
+                              child: Text(
+                                columns[index][label]!,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
+                for (final (index, column) in columns.indexed)
+                  for (final entry in column.entries)
+                    if (!shared.contains(entry.key))
+                      ListTile(
+                        title: Text(
+                          '${products[index].brand} · ${products[index].name}',
+                        ),
+                        subtitle: Text(
+                          '${entry.key} · ${entry.value} / ${products[index].serving}',
+                        ),
+                      ),
+              ],
+            ),
           ],
         ),
       ),
