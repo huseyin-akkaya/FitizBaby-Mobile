@@ -24,6 +24,13 @@ Android uygulaması web ve API için aynı HTTPS adresini kullanır. Normal çal
 3. [UNO](https://www.migros.com.tr/uno-geleneksel-lavas-25-cm-6li-390-g-p-4d2d67) için 11 farklı katkı eşleşir. [Aly Tam Buğdaylı](https://www.migros.com.tr/aly-lavas-tortilla-tam-bugdayli-6li-390-g-p-4d2731) için 8 farklı katkı eşleşir. Her ikisinde de iki koruyucu görünür.
 4. **Mobil katalog** içinde aynı aramayı yapın. Arama alanının sağından sıralamayı seçin ve iki üründe **Kıyasla** düğmesine dokunun. Karşılaştırmada **İçindekiler** alanını genişletin.
 
+## Etiketi tara
+
+1. Android’de girişten sonra alt çubuktaki tarama simgesine dokunun. Webde Ürünler sayfasında **Etiketi tara** seçeneğini açın.
+2. Ambalajın içindekiler bölümünü aydınlıkta, yazılar yatay olacak şekilde çekin veya galeriden seçin. Yazıyı büyütüp metni kontrol edin. Fotoğraf sisteme ürün eklemez.
+3. Örnek deneme için “Domates, şeker, sirke, tuz, koruyucu (E211)” yazılı bir görsel kullanın. **Ketçap** seçip kontrol kutusunu işaretleyin ve **İçeriği incele** düğmesine dokunun.
+4. Sodyum benzoat ve önerilerdeki sayı farklarını kontrol edin. Metne E999 ekleyin. Önceki sonuç ve onay silinmeli, yeniden incelemede öneri çıkmamalı.
+
 ## Ürün fotoğraflarını kontrol etme
 
 Webde ve **Mobil katalog** bölümünde lavaş arayın. UNO ve Aly paketlerini listede bulun. UNO detayını açın ve benzer ürünler arasından Aly Tam Buğdaylı’yı seçin. Karşılaştırmada her iki ürünün fotoğrafını kontrol edin. Üreticiler ambalajları değiştirebilir.
