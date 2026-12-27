@@ -1,6 +1,6 @@
-# FitizBaby — SPEC 1.10
+# FitizBaby — SPEC 1.11
 
-BLP211 Mobil Programlama · İlk sürüm 10.12.2026 · Son işlev değişikliği 26.12.2026
+BLP211 Mobil Programlama · İlk sürüm 10.12.2026 · Son işlev değişikliği 27.12.2026
 
 ## 1. Uygulamanın özeti
 
@@ -11,7 +11,8 @@ FitizBaby, benzer ürünlerin içeriklerini ve besin değerlerini karşılaştı
 ### 2.1 Zorunlu özellikler
 
 - Ürün adına göre arama ve kategori, marka veya protein miktarına göre filtreleme.
-- Ürün detayında 100 g veya 100 ml başına besin değerlerini görme ve 2–4 ürünü karşılaştırma.
+- 100 g veya 100 ml için yedi temel besin değerini görme ve 2–4 ürünü karşılaştırma.
+- Kişisel ürün eklerken yedi değeri de girme. Lif ve trans yağı yalnızca etikette belirtilmişse gösterme.
 - Favorilere ürün ekleme, favori listesini görüntüleme ve ürünü listeden çıkarma.
 - Öğünlere miktar girme, günlük kalori ve makroları görme, asistanda anahtar kelimeyle ürün arama.
 - Web hesabıyla giriş yapma, kayıtlı favorilere ve öğünlere erişme. Yeni hesap için e-posta kodunu doğrulama.
@@ -58,7 +59,7 @@ Alkol ve tütün ürünleri kataloğa alınmaz. Sipariş, ödeme, teslimat, bark
 
 | Bilgi | Alanları |
 | --- | --- |
-| Ürün | Kimlik, ad, marka, kategori, ürün grubu, görsel, referans miktar ve birim, kalori, protein, karbonhidrat, şeker ve yağ |
+| Ürün | Kimlik, ad, marka, kategori, ürün grubu, görsel, referans miktar ve birim, kalori, protein, karbonhidrat, şeker, yağ, doymuş yağ ve tuz. Varsa lif ve trans yağ. |
 | Etiket | İçindekiler, kaynak, tanınan maddeler, işlevleri, E kodları, içerik uyarıları ve sıralamaya uygunluk |
 | Hesap | Kullanıcı kimliği, ad, e-posta ve doğrulama durumu |
 | Favori | Kullanıcı kimliği ve ürün kimliği |
@@ -92,11 +93,14 @@ Katalog, favoriler ve öğünler FitizBaby API’sinden gelir. Favoriler ve öğ
 | K11 | Türkçe giriş | E-postada imlecin bulunduğu yere @ ekle. Parolada ğ ve İ yaz. | İşaret doğru yere eklenir. Türkçe harfler korunur ve küçük ekranda alanlara erişilir. |
 | K12 | Dar ekran | Ana sayfayı kaydır. Web karşılaştırmasında iki, sonra dört ürün seç. | Görseller yazıyı örtmez. İki ürün yan yana, dört ürün alt alta okunur. İçerik ve alerjenler ekrana sığar. |
 | K13 | Koruyucu | Potasyum sorbat ve E202 yazan bir etiketi aç. | Madde bir kez görünür. “Koruyucu içermez” beyanı uyarı üretmez. |
-| K14 | Katkı farkı | Lavaş ara, en az katkı eşleşmesine göre sırala. İki ürünü karşılaştır. | Epmek önce gelir. UNO’da iki koruyucu görünür. Epmek’in eksik besin değerleri sıfır sayılmaz. |
+| K14 | Katkı farkı | UNO Geleneksel ile Aly Tam Buğdaylı lavaşı karşılaştır. | UNO’da 11, Aly’de 8 farklı katkı eşleşir. İkisinde de iki koruyucu görünür. |
 | K15 | Eksik etiket | Kaynaksız veya kişisel bir ürünle karşılaştır. | Mevcut eşleşmeler gösterilir. Eksik veriden üstünlük sonucu çıkarılmaz. |
 | K16 | Benzer ürünler | Ketçap detayını aç. Katalogdaki tüm grupların kimliklerini denetle. | Her ürüne aynı gruptan en az beş farklı alternatif çıkar. Ürün kendini önermez. |
 | K17 | Etiket uyarıları | Kafein, tatlandırıcı ve un işlem maddesi olarak sülfit içeren örnekleri incele. | İlgili işaretler görünür. Un işlem maddesi koruyucu sayılmaz. |
 | K18 | Filtre ve seçim | Koruyucu filtresini aç. Flutter’da detaydan üç alternatif seç. | Koruyucu beyanlı ve belirsiz etiketler sonuçtan çıkar. İlk ürünle birlikte en çok dört ürün karşılaştırılır. |
+| K19 | Tam tablo | Katalogdaki her ürünün miktarını, değerlerini ve kaynağını denetle. | 500 ürünün her birinde yedi değer ve besin kaynağı vardır. |
+| K20 | Sıfır ve eksik | Doritos Nacho ile Teksüt Lor’un değerlerini incele. | Cipste trans yağ 0 g görünür. Beyan olmayan lora sıfır atanmaz. |
+| K21 | Ürün ekleme | Yeni üründe tuzu boş bırak. Ardından etiketteki değeri gir. | Eksik ürün kaydedilmez. Etiketteki sıfır kabul edilir. |
 
 ## 8. Açık sorular ve varsayımlar
 
@@ -120,3 +124,4 @@ Tarih sütunu ilgili değişikliğin tarihini gösterir. Sürüm numaraları, mo
 | 1.8 | 25.12.2026 | Dar ekranda ana sayfa görselleri ve Filiz içerikle kayıyor. Web karşılaştırmasında iki ürün yan yana, üç veya dört ürün alt alta gösteriliyor. İçerik ve alerjen satırları da düzenlendi. [Web · b7fb942](https://github.com/huseyin-akkaya/FitizBaby/commit/b7fb942bdbed7d9db96aeffa9c63db2d9587a6a8) | Sabit panel metni örtmesin. Ürün adları, değerleri ve birimleri yatay kaydırma gerektirmeden okunabilsin. |
 | 1.9 | 26.12.2026 | Web ve Flutter’a etiket analizi, koruyucu uyarısı ve katkı sıralaması eklendi. K13–K15 iki lavaş örneğini ve eksik verileri kapsar. [Web · 25f5a6d](https://github.com/huseyin-akkaya/FitizBaby/commit/25f5a6df5ef2f089d0561cf3bc06407abd8c1e09) [Mobil · 16b348b](https://github.com/huseyin-akkaya/FitizBaby-Mobile/commit/16b348b2ae7f366a81c25998ef738d3262f53cfb) | Kullanıcı benzer ürünlerde hangi katkıların bildirildiğini görsün ve daha az katkı eşleşen seçeneği bulabilsin. |
 | 1.10 | 26.12.2026 | 500 ürün ve 69 grup için benzer ürünler, etiket filtreleri ve hızlı karşılaştırma eklendi. K16–K18 tanımlandı. [Web · fd64e60](https://github.com/huseyin-akkaya/FitizBaby/commit/fd64e6010b399a19664e76ecc2acfc0ba105f250) [Mobil · 4b5de0e](https://github.com/huseyin-akkaya/FitizBaby-Mobile/commit/4b5de0ee620362c3871b57533d2b0c2f9c9f7903) | Her üründe en az beş alternatife ulaşmak ve içerik tercihine göre seçim yapmak. |
+| 1.11 | 27.12.2026 | 83 üründe besin tablosu tamamlandı. 27 ürün yerine tam etiketli 27 ürün eklendi. K19–K21 tanımlandı. [Web · bb784b8](https://github.com/huseyin-akkaya/FitizBaby/commit/bb784b85f32358bf920cc830d1aa3dd0133bfb7f) [Mobil · 093f1f0](https://github.com/huseyin-akkaya/FitizBaby-Mobile/commit/093f1f0f8c783859c2736e8d469fa99b2ea8ce25) | Yedi değeri eksiksiz karşılaştırmak ve beyan edilmeyen lif ya da trans yağı sıfır saymamak. |

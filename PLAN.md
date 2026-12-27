@@ -1,6 +1,6 @@
 # FitizBaby uygulama planı
 
-[SPEC 1.10](SPEC.md) işlevleri ve kabul ölçütlerini tanımlar. Bu plan, kodun nasıl çalıştığını ve demoda hangi davranışların sınanacağını açıklar.
+[SPEC 1.11](SPEC.md) işlevleri ve kabul ölçütlerini tanımlar. Bu plan, kodun nasıl çalıştığını ve demoda hangi davranışların sınanacağını açıklar.
 
 ## 1. Giriş ve hesap sınırı
 
@@ -12,7 +12,7 @@
 
 ## 2. Katalog ve ekran geçişleri
 
-- Genel ve kişisel ürünler ayrı isteklerle alınır. [Product](lib/models/product.dart) sayısal ve kişisel ürün kimliklerini metin olarak temsil eder. Eksik besin değeri çizgiyle gösterilir.
+- Genel ve kişisel ürünler ayrı isteklerle alınır. [Product](lib/models/product.dart) sayısal ve kişisel ürün kimliklerini metin olarak temsil eder. Hazır katalogda yedi temel değer ve kaynak zorunludur. Lif ve trans yağ yalnızca beyan edilmişse görünür. Eski kişisel kayıtlar korunur.
 - [Katalog](lib/screens/products_screen.dart) arama, kategori, marka ve protein koşullarını birlikte uygular. Protein filtresi referans miktar başına en az 10 g eşiğini kullanır. Asistan aynı katalogda anahtar kelime arar.
 - [Detay ve karşılaştırma](lib/screens/product_detail_screen.dart) ürünleri kimliklerinden bulur. Seçim kümesi yinelenen kimlikleri önler. İki seçimden önce düğme etkinleşmez. Dört seçimden sonra yeni seçim engellenir. Karşılaştırma her sütunda ürünün kendi referans birimini gösterir.
 - Flutter karşılaştırma tablosu yatay kaydırılabilir. Web karşılaştırmasında dar ekranlarda iki ürün yan yana, üç veya dört ürün besin başlığı altında alt alta yer alır. Ana sayfadaki görseller açıklama metniyle birlikte kayar.
@@ -45,6 +45,7 @@ Aynı ad ve kod bir kez sayılır. Sayılar eşitse karşılaştırma eşitlik b
 | K12 | 320 ve 360 piksel genişlikte ana sayfa, besin değerleri, içerik ve alerjenler incelenir. | Örnek verilerle iki ve dört ürün görsel olarak kontrol edildi. Web derlemesi ve 26 test geçti. |
 | K13–K15 | [Flutter etiket testleri](test/label_review_test.dart) ve web deposundaki label-review.test.js ile adı, kodu ve eksik etiketleri dene. | Webde 28 içerik testi ve sunucu testi geçti. Katalog, detay ve karşılaştırma 320, 360 ve 1280 pikselde kontrol edildi. Android deneme paketi derlendi. |
 | K16–K18 | [Grup, filtre ve seçim testleri](test/catalog_labels_test.dart) ve web katalog denetimi. | 500 ürünün her biri için en az beş farklı alternatif bulundu. 20 Flutter ve 33 web testi geçti. Gerçek PostgreSQL gerektiren iki test atlandı. Webde 320, 360 ve 1280 pikselde taşma görülmedi. |
+| K19–K21 | [Katalog denetimi](BESIN-DENETIMI.md), besin alanları, gerçek sıfır, eksik kayıt ve karşılaştırma kontrolleri. | 500 ürün geçti. 22 Flutter testi, 36 web ve sunucu testi ile bir yayın testi geçti. PostgreSQL gerektiren beş test atlandı. 320, 360 ve 1280 pikselde karşılaştırmalar kontrol edildi. Android deneme paketi derlendi. |
 
 **Cihazda son kontrol** · [Demo yönergesini](DEMO.md) izleyerek aynı hesabın favorisini ve aynı günün öğününü web ile mobilde karşılaştır. Gerçek Android telefonda metni büyüt ve klavye açıkken taşma olup olmadığını dene.
 

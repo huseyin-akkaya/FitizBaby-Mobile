@@ -14,12 +14,18 @@ Android uygulaması web ve API için aynı HTTPS adresini kullanır. Normal çal
 
 1. Ürünler ekranında **lavaş** arayın ve **En az katkı eşleşmesi** seçeneğini açın.
 2. UNO Geleneksel Lavaş detayında koruyucu uyarısında kalsiyum propiyonat (E282) ve potasyum sorbat (E202) görünür. **İki etiketi karşılaştır** düğmesine dokunun.
-3. [UNO](https://www.migros.com.tr/uno-geleneksel-lavas-25-cm-6li-390-g-p-4d2d67) için 11 farklı katkı eşleşir. [Epmek Fırını](https://epmekfirini.com/products/lavas) listesinde eşleşme yoktur. Epmek’in enerji değeri bilinmiyor olarak kalır. Bunlar 26.12.2026 tarihli katalog verileridir.
+3. [UNO](https://www.migros.com.tr/uno-geleneksel-lavas-25-cm-6li-390-g-p-4d2d67) için 11 farklı katkı eşleşir. [Aly Tam Buğdaylı](https://www.migros.com.tr/aly-lavas-tortilla-tam-bugdayli-6li-390-g-p-4d2731) için 8 farklı katkı eşleşir. Her ikisinde de iki koruyucu görünür.
 4. **Mobil katalog** içinde aynı aramayı yapın. Arama alanının sağından sıralamayı seçin ve iki üründe **Kıyasla** düğmesine dokunun. Karşılaştırmada **İçindekiler** alanını genişletin.
+
+## Besin değerlerini kontrol etme
+
+1. **Teksüt Lor Peyniri** detayını açın. Yedi temel değeri ve 100 g için 0,4 g doymuş yağ ile 1,5 g tuzu kontrol edin.
+2. **Doritos Nacho** detayında lif ve 0 g trans yağ beyanı görünür. Lor için bu iki satır yer almaz.
+3. Webde ürün ekleme formunda tuzu boş bırakın. Formun kaydı engellediğini kontrol edin. Etikette açıkça sıfır yazıyorsa sıfır girilebilir.
 
 ## Benzer ürün ve içerik tercihleri
 
-1. Webde **Ürün grubu** listesinden **Ketçap** seçin. Calve ürününü açın. **Benzer ürünler (6)** bölümünde Heinz ile karşılaştırın.
+1. Webde **Ürün grubu** listesinden **Ketçap** seçin. Calve ürününü açın. **Benzer ürünler (5)** bölümünde Heinz ile karşılaştırın.
 2. Listeye dönün. **Filtreler ve etiket tercihleri** içinde **Koruyucu** seçin. Koruyucu beyanlı ürünler ve belirsiz etiketler gizlenir.
 3. Flutter’da **Mobil katalog** içinde ketçap arayın. Ürünü açıp **Benzerleri karşılaştır** ile en fazla üç alternatif seçin. **Etiketleri karşılaştır** düğmesine dokunun.
 4. Kolada tatlandırıcı ve kafein, şarküteri ürünlerinde nitrit veya nitrat, kuru kayısıda sülfit örneklerini kontrol edin. Etiketler değişebilir. Kaynak bağlantıları webde ürün detayındadır.
