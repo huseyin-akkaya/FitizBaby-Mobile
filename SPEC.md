@@ -7,7 +7,7 @@
 | Ad Soyad | Teslim nüshasında |
 | Öğrenci No | Teslim nüshasında |
 | Uygulamanın adı | FitizBaby |
-| Sürüm | 1.15 |
+| Sürüm | 1.16 |
 | Tarih | 27.12.2026 |
 
 ## 1. Uygulamanın özeti
@@ -57,7 +57,7 @@ Markette iki lavaş paketini elime aldığımda hangisinde daha az katkı maddes
 | Mobil katalog | Arama, kategori, marka, protein ve etiket filtreleri, sıralama, fotoğraflı kartlar, kalp ve “Kıyasla” | Ürün detayı veya karşılaştırma açılır. Sağ üst menüden favorilere, öğünlere ve asistana geçilir. |
 | Ürün detayı | Fotoğraf, marka, ölçü, besin tablosu, kaynak, içindekiler ve koruyucu uyarıları | “Benzerleri karşılaştır” seçim listesini, “Öğüne ekle” seçilen ürünle öğün ekranını açar. |
 | Benzer ürünler | İlk ürünün adı, aynı gruptaki alternatifler, fotoğraflar ve seçim kutuları | “Etiketleri karşılaştır” ile ilk ürün ve seçilen alternatifler birlikte açılır. |
-| Karşılaştırma | Ürün adları, fotoğraflar, katkılar, koruyucular, içerikler, miktarlar ve birimler | Geri tuşuyla seçimin yapıldığı ekrana dönülür. |
+| Karşılaştırma | Üstte sonuç ve kısa gerekçe, altında ürün fotoğrafları ve sayılar | Ürüne dokununca detayı açılır. İçerikler ve besin değerleri başlığa dokununca görünür. |
 | Favoriler | Kullanıcının kalple işaretlediği ürünler ve listeden çıkarma seçeneği | Ürüne dokununca detay açılır. Menüden kataloğa dönülür. |
 | Öğünler | Tarih, öğün türü, ürün, miktar, “Kaydet”, günlük toplamlar ve kayıtlar | Seçilen günün kayıtları görülür. Ürün seçmek için kataloğa dönülür. |
 | Beslenme asistanı | Arama kutusu ve yazılan sözcükle eşleşen ürünler | Sonuca dokununca o ürünün detayı açılır. |
@@ -104,7 +104,7 @@ Katkı sayısı içindekiler listesinden, günlük toplamlar kaydedilen miktarla
 - Yeni parola kayıt, değiştirme ve sıfırlama sırasında 8–128 karakter olmalıdır. Yeni kullanıcı e-postasını doğrular. Adresin başındaki ve sonundaki boşluklar veya harflerin büyüklüğü değişse de aynı adresle ikinci hesap açılamaz.
 - Türkçe etiket cihazda okunur. Tarama fotoğrafı ve metni sunucuya gönderilmez. Tarama kataloğa kaydedilmez. Kullanıcı metni doğrular. Önerilerde aynı gruptan kaynaklı ürünler arasından katkı ve koruyucu sayıları karşılaştırılır. En az biri düşmeli, diğeri artmamalıdır.
 - Katalogda 18 kategori ve 69 grupta 500 hazır ürün vardır. Bir ürün kendisine alternatif olamaz. Aynı markanın farklı çeşitleri sayılabilir. Kişisel ürünler beş alternatif hesabına girmez.
-- Karşılaştırmada bir ürün yalnızca bir kez seçilebilir. Gram ve mililitre birbirine çevrilmez. Farklı ölçülerdeki değerler için üstünlük belirtilmez.
+- Her ürün bir kez seçilir. Etiketi doğrulanmış, grubu ve ölçüsü aynı ürünler arasında hem katkı hem koruyucu sayısında en düşük değeri sağlayan kazanır. Eşitlikte beraberlik gösterilir. Ölçütler çelişirse kazanan seçilmez.
 - “Protein ≥ 10 g” filtresi her ürünün kendi 100 g veya 100 ml ölçüsüne uygulanır. Birden fazla filtre açıksa ürünün hepsine uyması gerekir.
 - Bir katkının adı ve E kodu birlikte yazılmışsa tek madde sayılır. Eşitlikte daha az koruyucu eşleşen ürün önce gelir. Eksik veya doğrulanmamış etiketler sıralamada sona bırakılır.
 - İçerik filtresi, seçilen uyarıyı taşıyan ürünlerle birlikte etiketi değerlendirilemeyenleri de gizler. Bir maddenin bulunamaması, üründe kesinlikle olmadığı anlamına gelmez.
@@ -131,7 +131,7 @@ Denemelerde aksi belirtilmedikçe mobil katalog kullanılır. Arama denemelerine
 | K9 | Yeni hesap | “Kaydol”a dokun. Yeni adresle önce hatalı, sonra geçerli doğrulama kodu gir. | Tarayıcıda kayıt açılır. Yanlış kodla hesap açılmaz. Doğrulamadan sonra telefondan giriş yapılır. |
 | K10 | Tekil kayıt | Kayıtlı e-postayı büyük harflerle ve çevresinde boşluklarla tekrar kullan. | Kayıtlı adres uyarısı görünür. Yeni kod gönderilmez, ikinci hesap açılmaz. |
 | K11 | Türkçe giriş | E-postada imleci iki sözcük arasına getirip @ tuşuna dokun. Parolaya ğ ve İ ekleyip görünürlüğü aç. | @ imlecin olduğu yere eklenir. İki Türkçe harf de doğru görünür. |
-| K12 | Küçük ekran | Small Phone’da ana sayfayı kaydır. Webde iki ve ardından dört ürün karşılaştır. | Görsel metni örtmez. İki ürün yan yana, dört ürün her besin başlığının altında okunur. |
+| K12 | Küçük ekran | Small Phone’da ana sayfayı kaydır. Webde iki ve dört ürün için besin değerlerini aç. | Görsel metni örtmez. İki ürün yan yana, dört ürün her besin başlığının altında okunur. |
 | K13 | Koruyucular | UNO Geleneksel Lavaş’ın içindekiler listesini ve koruyucu uyarısını aç. | Kalsiyum propiyonat (E282) ve potasyum sorbat (E202) birer kez sayılır. |
 | K14 | Katkı farkı | UNO Geleneksel ile Aly Tam Buğdaylı 390 g lavaşı karşılaştır. | UNO’da 11, Aly’de 8 farklı katkı eşleşir. İkisinde de iki koruyucu görünür. |
 | K15 | Eksik etiket | İçindekiler bilgisi eksik kişisel bir ürünü hazır ürünle karşılaştır. | Kişisel ürünün doğrulanmadığı belirtilir. Eksik bilgiye dayanarak daha az katkılı ürün seçilmez. |
@@ -157,6 +157,8 @@ Denemelerde aksi belirtilmedikçe mobil katalog kullanılır. Arama denemelerine
 | K35 | Etiket okuma | Türkçe bir etiketi galeriden seç, büyüt ve bir kelimeyi düzelt. | Metin değişince onay sıfırlanır. Onaysız inceleme yapılamaz. |
 | K36 | Alternatif | Domates, tuz ve E211 içeren bir metinle Ketçap grubunu seç ve onayla. | Sodyum benzoat koruyucu olarak görünür. Uygun en fazla üç ketçap, sayı farklarıyla gösterilir. |
 | K37 | Belirsiz kod | Metne E999 ekle ve tekrar onayla. | Eski sonuç silinir. Kod için uyarı verilir ve öneri gösterilmez. |
+| K38 | Hızlı sonuç | UNO Geleneksel ile Aly Tam Buğdaylı lavaşı karşılaştır. | En üstte Aly ve “3 daha az katkı” görünür. Ayrıntılar kapalıdır. |
+| K39 | Eşitlik | İki eşit etiket seç. Sonra farklı gruptan bir ürün ekle. | Önce beraberlik, ardından kazanan seçilememe nedeni görünür. |
 
 K19 ve K22’de örnek ürünler elle kontrol edilir. Tüm katalog denetiminde 500 ürünün her birinde yedi temel değer, kaynak, fotoğraf, küçük önizleme ve en az beş alternatif bulunmalıdır.
 
@@ -189,3 +191,4 @@ Sürüm numarası bu belgeyi ve kapsadığı özellikleri izler. Web ve mobil ba
 | 1.13 | 27.12.2026 | Belgenin dokuz bölümü yeniden düzenlendi. Ekran geçişleri ve örnekler ayrıntılandırıldı. K23–K30 mevcut davranışları kapsıyor. | Demoda her işlemi somut bir sonuçla sınayabilmek. Uygulama davranışı değişmedi. |
 | 1.14 | 27.12.2026 | Parola alt sınırı 8 oldu. Mobil katalogdan kişisel ürün ekleme, etiket özeti ve aynı ürün uyarısı eklendi (K31–K34). [Web · 7e1eae8](https://github.com/huseyin-akkaya/FitizBaby/commit/7e1eae87842fccbd26f22aea8711f86c0d712129) [Mobil · 3047c0a](https://github.com/huseyin-akkaya/FitizBaby-Mobile/commit/3047c0afe280b42cf61208919c20e9d1ef20aa36) | Kayıt işlemini kolaylaştırmak ve kişisel ürünlerde veri giriş hatalarını azaltmak. |
 | 1.15 | 27.12.2026 | İçindekiler fotoğrafını okuma ve alternatif önerme kapsama alındı (2, 3, 6 ve K35–K37). [Web · 6924270](https://github.com/huseyin-akkaya/FitizBaby/commit/6924270ee6d8f90a792045fc8eb310a8694f53f0) [Mobil · 435c1a0](https://github.com/huseyin-akkaya/FitizBaby-Mobile/commit/435c1a0cd3926f050024c8135c592b651bf50944) | Katalogda olmayan ürünlerin etiketlerini de markette incelemek. |
+| 1.16 | 27.12.2026 | Sonuç ve gerekçe en üste taşındı. Ayrıntılar isteğe bağlı açılır (3, 6 ve K38–K39). [Web · 24054f4](https://github.com/huseyin-akkaya/FitizBaby/commit/24054f429355705736940fe432f87c8f55ba3d6f) [Mobil · fb70fe8](https://github.com/huseyin-akkaya/FitizBaby-Mobile/commit/fb70fe813024b1b5de4027e09309c3638132f367) | Markette karar verirken uzun tabloları kaydırmadan farkı görmek. |

@@ -21,8 +21,8 @@ Android uygulaması web ve API için aynı HTTPS adresini kullanır. Normal çal
 
 1. Ürünler ekranında **lavaş** arayın ve **En az katkı eşleşmesi** seçeneğini açın.
 2. UNO Geleneksel Lavaş detayında koruyucu uyarısında kalsiyum propiyonat (E282) ve potasyum sorbat (E202) görünür. **İki etiketi karşılaştır** düğmesine dokunun.
-3. [UNO](https://www.migros.com.tr/uno-geleneksel-lavas-25-cm-6li-390-g-p-4d2d67) için 11 farklı katkı eşleşir. [Aly Tam Buğdaylı](https://www.migros.com.tr/aly-lavas-tortilla-tam-bugdayli-6li-390-g-p-4d2731) için 8 farklı katkı eşleşir. Her ikisinde de iki koruyucu görünür.
-4. **Mobil katalog** içinde aynı aramayı yapın. Arama alanının sağından sıralamayı seçin ve iki üründe **Kıyasla** düğmesine dokunun. Karşılaştırmada **İçindekiler** alanını genişletin.
+3. Üstte **Kazanan ürün** kartında Aly’yi ve “3 daha az katkı · Koruyucu sayısı aynı” gerekçesini kontrol edin. [UNO](https://www.migros.com.tr/uno-geleneksel-lavas-25-cm-6li-390-g-p-4d2d67) için 11 farklı katkı eşleşir. [Aly Tam Buğdaylı](https://www.migros.com.tr/aly-lavas-tortilla-tam-bugdayli-6li-390-g-p-4d2731) için 8 farklı katkı eşleşir. Her ikisinde de iki koruyucu görünür.
+4. **Mobil katalog** içinde aynı aramayı yapın. Arama alanının sağından sıralamayı seçin ve iki üründe **Kıyasla** düğmesine dokunun. Karşılaştırmada **Katkılar ve içindekiler** bölümünü açın. **Besin değerleri** bölümünde değerlerin yatay kaydırma gerektirmediğini kontrol edin.
 
 ## Etiketi tara
 
