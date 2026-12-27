@@ -1,4 +1,4 @@
-# FitizBaby — SPEC 1.11
+# FitizBaby — SPEC 1.12
 
 BLP211 Mobil Programlama · İlk sürüm 10.12.2026 · Son işlev değişikliği 27.12.2026
 
@@ -10,6 +10,7 @@ FitizBaby, benzer ürünlerin içeriklerini ve besin değerlerini karşılaştı
 
 ### 2.1 Zorunlu özellikler
 
+- Ürün fotoğrafını listede, detayda, benzer seçeneklerde ve karşılaştırmada görme.
 - Ürün adına göre arama ve kategori, marka veya protein miktarına göre filtreleme.
 - 100 g veya 100 ml için yedi temel besin değerini görme ve 2–4 ürünü karşılaştırma.
 - Kişisel ürün eklerken yedi değeri de girme. Lif ve trans yağı yalnızca etikette belirtilmişse gösterme.
@@ -74,7 +75,7 @@ Katalog, favoriler ve öğünler FitizBaby API’sinden gelir. Favoriler ve öğ
 - Uygulama giriş ekranıyla başlar. Kayıt tarayıcıda yapılır. Hesap ekranları için geçerli oturum gerekir.
 - Değişken ve sınıf adları İngilizcedir. Ürünlerin ölçüleri korunur. Gram ile mililitre birbirine dönüştürülmez.
 - Aynı katkının adı ve kodu tek eşleşmedir. Eşleşme sayısından miktar, doğallık veya sağlık puanı çıkarılmaz.
-- Katalogda 18 kategori ve 69 grupta 500 ürün vardır. Benzer sayısına seçili ürün ve kişisel kayıtlar dahil edilmez. Aynı markanın farklı ürünleri grupta yer alabilir. Yeni ürünlerin görselleri temsilidir.
+- Katalogda 18 kategori ve 69 grupta 500 ürün vardır. Benzer sayısına seçili ürün ve kişisel kayıtlar dahil edilmez. Aynı markanın farklı ürünleri grupta yer alabilir. Her hazır ürünün fotoğrafı ve Android paketinde küçük önizlemesi bulunur.
 
 ## 7. Kabul ölçütleri
 
@@ -101,6 +102,7 @@ Katalog, favoriler ve öğünler FitizBaby API’sinden gelir. Favoriler ve öğ
 | K19 | Tam tablo | Katalogdaki her ürünün miktarını, değerlerini ve kaynağını denetle. | 500 ürünün her birinde yedi değer ve besin kaynağı vardır. |
 | K20 | Sıfır ve eksik | Doritos Nacho ile Teksüt Lor’un değerlerini incele. | Cipste trans yağ 0 g görünür. Beyan olmayan lora sıfır atanmaz. |
 | K21 | Ürün ekleme | Yeni üründe tuzu boş bırak. Ardından etiketteki değeri gir. | Eksik ürün kaydedilmez. Etiketteki sıfır kabul edilir. |
+| K22 | Fotoğraflar | 500 görseli aç. Lavaş ara, detaya gir ve benzer iki ürünü seç. | Her ürünün önizlemesi ve fotoğrafı açılır. Görseller oranını korur. |
 
 ## 8. Açık sorular ve varsayımlar
 
@@ -125,3 +127,4 @@ Tarih sütunu ilgili değişikliğin tarihini gösterir. Sürüm numaraları, mo
 | 1.9 | 26.12.2026 | Web ve Flutter’a etiket analizi, koruyucu uyarısı ve katkı sıralaması eklendi. K13–K15 iki lavaş örneğini ve eksik verileri kapsar. [Web · 25f5a6d](https://github.com/huseyin-akkaya/FitizBaby/commit/25f5a6df5ef2f089d0561cf3bc06407abd8c1e09) [Mobil · 16b348b](https://github.com/huseyin-akkaya/FitizBaby-Mobile/commit/16b348b2ae7f366a81c25998ef738d3262f53cfb) | Kullanıcı benzer ürünlerde hangi katkıların bildirildiğini görsün ve daha az katkı eşleşen seçeneği bulabilsin. |
 | 1.10 | 26.12.2026 | 500 ürün ve 69 grup için benzer ürünler, etiket filtreleri ve hızlı karşılaştırma eklendi. K16–K18 tanımlandı. [Web · fd64e60](https://github.com/huseyin-akkaya/FitizBaby/commit/fd64e6010b399a19664e76ecc2acfc0ba105f250) [Mobil · 4b5de0e](https://github.com/huseyin-akkaya/FitizBaby-Mobile/commit/4b5de0ee620362c3871b57533d2b0c2f9c9f7903) | Her üründe en az beş alternatife ulaşmak ve içerik tercihine göre seçim yapmak. |
 | 1.11 | 27.12.2026 | 83 üründe besin tablosu tamamlandı. 27 ürün yerine tam etiketli 27 ürün eklendi. K19–K21 tanımlandı. [Web · bb784b8](https://github.com/huseyin-akkaya/FitizBaby/commit/bb784b85f32358bf920cc830d1aa3dd0133bfb7f) [Mobil · 093f1f0](https://github.com/huseyin-akkaya/FitizBaby-Mobile/commit/093f1f0f8c783859c2736e8d469fa99b2ea8ce25) | Yedi değeri eksiksiz karşılaştırmak ve beyan edilmeyen lif ya da trans yağı sıfır saymamak. |
+| 1.12 | 27.12.2026 | 477 çizim yerini ürün fotoğrafına bıraktı. 500 önizleme Android paketine eklendi. K22 tanımlandı. [Web · df2c497](https://github.com/huseyin-akkaya/FitizBaby/commit/df2c4975ef76ed644eb064f37e1f0b1504a3fa2d) [Mobil · 6434fe4](https://github.com/huseyin-akkaya/FitizBaby-Mobile/commit/6434fe4a5bb4a0249abf8d0e9f5ab1f77add83f7) | Benzer paketleri ayırt etmek ve mobil listede görsel indirme süresini azaltmak. |

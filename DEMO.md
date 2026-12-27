@@ -17,6 +17,10 @@ Android uygulaması web ve API için aynı HTTPS adresini kullanır. Normal çal
 3. [UNO](https://www.migros.com.tr/uno-geleneksel-lavas-25-cm-6li-390-g-p-4d2d67) için 11 farklı katkı eşleşir. [Aly Tam Buğdaylı](https://www.migros.com.tr/aly-lavas-tortilla-tam-bugdayli-6li-390-g-p-4d2731) için 8 farklı katkı eşleşir. Her ikisinde de iki koruyucu görünür.
 4. **Mobil katalog** içinde aynı aramayı yapın. Arama alanının sağından sıralamayı seçin ve iki üründe **Kıyasla** düğmesine dokunun. Karşılaştırmada **İçindekiler** alanını genişletin.
 
+## Ürün fotoğraflarını kontrol etme
+
+Webde ve **Mobil katalog** bölümünde lavaş arayın. UNO ve Aly paketlerini listede bulun. UNO detayını açın ve benzer ürünler arasından Aly Tam Buğdaylı’yı seçin. Karşılaştırmada her iki ürünün fotoğrafını kontrol edin. Üreticiler ambalajları değiştirebilir.
+
 ## Besin değerlerini kontrol etme
 
 1. **Teksüt Lor Peyniri** detayını açın. Yedi temel değeri ve 100 g için 0,4 g doymuş yağ ile 1,5 g tuzu kontrol edin.
