@@ -116,7 +116,10 @@ class ProductDetailScreen extends StatelessWidget {
         padding: const EdgeInsets.all(20),
         children: [
           if (p.image.isNotEmpty)
-            SizedBox(height: 180, child: ProductImage(p, account)),
+            SizedBox(
+              height: 180,
+              child: ProductImage(p, account, detail: true),
+            ),
           Text(p.name, style: Theme.of(context).textTheme.headlineSmall),
           Text('${p.brand} · ${p.category}'),
           Text(p.description),
@@ -126,6 +129,17 @@ class ProductDetailScreen extends StatelessWidget {
                 final selected = await showCatalogPicker(
                   context,
                   title: p.family,
+                  preview: (id) {
+                    final other = alternatives.firstWhere(
+                      (item) => item.id == id,
+                    );
+                    return other.image.isEmpty
+                        ? null
+                        : SizedBox.square(
+                            dimension: 42,
+                            child: ProductImage(other, account),
+                          );
+                  },
                   note:
                       '${p.brand} ${p.name} (${p.serving}) ile karşılaştırmak için en fazla üç ürün seç. En az katkı eşleşenler önce gösterilir.',
                   options: [

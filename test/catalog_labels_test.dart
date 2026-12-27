@@ -5,6 +5,7 @@ import 'package:fitizbaby_mobile/screens/products_screen.dart';
 import 'package:fitizbaby_mobile/widgets/label_panel.dart';
 import 'package:fitizbaby_mobile/widgets/product_card.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
 
@@ -37,6 +38,27 @@ Product example(
 });
 
 void main() {
+  testWidgets('K22 · bundled product photos work without a network request', (
+    tester,
+  ) async {
+    final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+    final pictures = manifest
+        .listAssets()
+        .where((name) => name.startsWith('assets/products/'))
+        .toSet();
+    expect(pictures, hasLength(500));
+    final uno = Product.fromJson({
+      ...example('UNO').toJson(),
+      'id': 25,
+      'image': '/images/products/photos/25.webp',
+    });
+    await tester.pumpWidget(MaterialApp(home: ProductImage(uno, null)));
+    final preview = tester.widget<Image>(find.byType(Image));
+    expect(preview.image, const AssetImage('assets/products/25.webp'));
+    expect(pictures, contains('assets/products/25.webp'));
+    expect(tester.takeException(), isNull);
+  });
+
   final mainProduct = example('A', notices: true);
   final otherType = example('B', family: 'Gazoz');
   final others = [

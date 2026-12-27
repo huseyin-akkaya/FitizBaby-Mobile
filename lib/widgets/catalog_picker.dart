@@ -9,6 +9,7 @@ Future<Set<String>?> showCatalogPicker(
   required String action,
   Set<String> initial = const {},
   int? limit,
+  Widget? Function(String id)? preview,
 }) {
   final selected = {...initial};
   return showModalBottomSheet<Set<String>>(
@@ -46,6 +47,7 @@ Future<Set<String>?> showCatalogPicker(
                     for (final option in options)
                       CheckboxListTile(
                         contentPadding: EdgeInsets.zero,
+                        secondary: preview?.call(option.id),
                         title: Text(option.title),
                         subtitle: option.description == null
                             ? null

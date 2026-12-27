@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/product.dart';
+import 'product_card.dart';
 
 String labelVerdict(List<Product> products) {
   if (products.any((p) => !p.canRank)) {
@@ -77,6 +78,12 @@ class _ReviewCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            if (compare &&
+                !product.userProvided &&
+                product.image.startsWith('/images/products/'))
+              Center(
+                child: SizedBox(height: 88, child: ProductImage(product, null)),
+              ),
             if (compare)
               Text(
                 '${product.brand} · ${product.name}',

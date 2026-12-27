@@ -4,7 +4,13 @@ import '../models/product.dart';
 import '../account.dart';
 
 class ProductImage extends StatelessWidget {
-  const ProductImage(this.product, this.account, {super.key});
+  const ProductImage(
+    this.product,
+    this.account, {
+    this.detail = false,
+    super.key,
+  });
+  final bool detail;
   final Product product;
   final Account? account;
 
@@ -15,14 +21,30 @@ class ProductImage extends StatelessWidget {
     final fallback = Text(product.emoji, style: const TextStyle(fontSize: 44));
     if (!personal && !path.startsWith('/images/products/')) return fallback;
     final origin = personal ? Account.base : Account.origin;
-    return Image.network(
+    final label = '${product.brand} · ${product.name}';
+    final bundled =
+        !personal &&
+        !product.userProvided &&
+        RegExp(r'^[0-9]+$').hasMatch(product.id);
+    Widget remote(Widget backup) => Image.network(
       '$origin$path',
       fit: BoxFit.contain,
+      semanticLabel: label,
       headers: personal && account?.cookie != null
           ? {'Cookie': account!.cookie!}
           : null,
-      errorBuilder: (_, _, _) => fallback,
+      errorBuilder: (_, _, _) => backup,
+      frameBuilder: (_, child, frame, _) => frame == null ? backup : child,
     );
+    if (!bundled) return remote(fallback);
+    // Catalogue IDs are permanent. A newer server item may not yet be bundled.
+    final preview = Image.asset(
+      'assets/products/${product.id}.webp',
+      fit: BoxFit.contain,
+      semanticLabel: label,
+      errorBuilder: (_, _, _) => detail ? fallback : remote(fallback),
+    );
+    return detail ? remote(preview) : preview;
   }
 }
 
@@ -61,7 +83,7 @@ class ProductCard extends StatelessWidget {
                     height: 126,
                     width: double.infinity,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFE8F7ED),
+                      color: Colors.white,
                       borderRadius: BorderRadius.circular(14),
                     ),
                     alignment: Alignment.center,
