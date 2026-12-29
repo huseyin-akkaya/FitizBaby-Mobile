@@ -106,9 +106,37 @@ private class FitizSite(context: Context, messenger: BinaryMessenger, id: Int, p
                     result.success(null)
                 }
                 "back" -> {
-                    val back = browser.canGoBack()
-                    if (back) browser.goBack()
-                    result.success(back)
+                    if (!started || disposed || browser.url?.startsWith("$origin/") != true) {
+                        result.success(true)
+                        return@setMethodCallHandler
+                    }
+                    // Close an open dialog before changing the page or leaving the account.
+                    browser.evaluateJavascript(
+                        """(function() {
+                            const close = document.querySelector('dialog.filiz-panel[open] header button');
+                            if (close) { close.click(); return true; }
+                            const menu = document.querySelector('.member-navbar button[aria-expanded="true"]');
+                            if (menu) { menu.click(); return true; }
+                            return false;
+                        })()"""
+                    ) { handled ->
+                        val current = browser.url
+                        when {
+                            disposed || handled == "true" -> result.success(true)
+                            browser.canGoBack() -> {
+                                browser.goBack()
+                                result.success(true)
+                            }
+                            current == "$origin/" -> result.success(false)
+                            else -> {
+                                // Replace the entry so Back cannot loop between home and the deep link.
+                                if (current?.startsWith("$origin/") == true) {
+                                    browser.evaluateJavascript("window.location.replace('/')", null)
+                                }
+                                result.success(true)
+                            }
+                        }
+                    }
                 }
                 "reload" -> { browser.reload(); result.success(null) }
                 else -> result.notImplemented()

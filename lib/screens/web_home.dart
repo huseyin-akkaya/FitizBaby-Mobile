@@ -96,15 +96,23 @@ class _WebHomeState extends State<WebHome> {
       if (!back &&
           context.mounted &&
           ModalRoute.of(context)?.isCurrent == true) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: const Text('Ana ekrandasın.'),
-            action: SnackBarAction(
-              label: 'Çıkış',
-              onPressed: () => Navigator.pop(context),
-            ),
+        final leave = await showDialog<bool>(
+          context: context,
+          builder: (dialog) => AlertDialog(
+            title: const Text('Hesabından çıkmak istiyor musun?'),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialog, false),
+                child: const Text('Vazgeç'),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(dialog, true),
+                child: const Text('Çıkış yap'),
+              ),
+            ],
           ),
         );
+        if (leave == true && context.mounted) Navigator.pop(context);
       }
     },
     child: Scaffold(
