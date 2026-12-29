@@ -7,8 +7,8 @@
 | Ad Soyad | Teslim nüshasında |
 | Öğrenci No | Teslim nüshasında |
 | Uygulamanın adı | FitizBaby |
-| Sürüm | 1.16 |
-| Tarih | 27.12.2026 |
+| Sürüm | 1.17 |
+| Tarih | 29.12.2026 |
 
 ## 1. Uygulamanın özeti
 
@@ -192,3 +192,4 @@ Sürüm numarası bu belgeyi ve kapsadığı özellikleri izler. Web ve mobil ba
 | 1.14 | 27.12.2026 | Parola alt sınırı 8 oldu. Mobil katalogdan kişisel ürün ekleme, etiket özeti ve aynı ürün uyarısı eklendi (K31–K34). [Web · 7e1eae8](https://github.com/huseyin-akkaya/FitizBaby/commit/7e1eae87842fccbd26f22aea8711f86c0d712129) [Mobil · 3047c0a](https://github.com/huseyin-akkaya/FitizBaby-Mobile/commit/3047c0afe280b42cf61208919c20e9d1ef20aa36) | Kayıt işlemini kolaylaştırmak ve kişisel ürünlerde veri giriş hatalarını azaltmak. |
 | 1.15 | 27.12.2026 | İçindekiler fotoğrafını okuma ve alternatif önerme kapsama alındı (2, 3, 6 ve K35–K37). [Web · 6924270](https://github.com/huseyin-akkaya/FitizBaby/commit/6924270ee6d8f90a792045fc8eb310a8694f53f0) [Mobil · 435c1a0](https://github.com/huseyin-akkaya/FitizBaby-Mobile/commit/435c1a0cd3926f050024c8135c592b651bf50944) | Katalogda olmayan ürünlerin etiketlerini de markette incelemek. |
 | 1.16 | 27.12.2026 | Sonuç ve gerekçe en üste taşındı. Ayrıntılar isteğe bağlı açılır (3, 6 ve K38–K39). [Web · 24054f4](https://github.com/huseyin-akkaya/FitizBaby/commit/24054f429355705736940fe432f87c8f55ba3d6f) [Mobil · fb70fe8](https://github.com/huseyin-akkaya/FitizBaby-Mobile/commit/fb70fe813024b1b5de4027e09309c3638132f367) | Markette karar verirken uzun tabloları kaydırmadan farkı görmek. |
+| 1.17 | 29.12.2026 | Giriş yönü, arama, dört ürün seçimi, miktar ve ölçü uyarıları düzeltildi (K1, K5, K18, K23–K29). [Web · 7c247e2](https://github.com/huseyin-akkaya/FitizBaby/commit/7c247e291603da072ef900df1c043110fed0bf4b) [Mobil · a1cd227](https://github.com/huseyin-akkaya/FitizBaby-Mobile/commit/a1cd2276414d4ace2f4ab1a8cbb0720b85b9c8a5) | Kullanıcı denemelerinde bulunan hataları gidermek ve tekrarını önlemek. |

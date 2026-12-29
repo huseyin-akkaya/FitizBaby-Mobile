@@ -51,6 +51,15 @@ void main() {
       await tester.tap(item);
       await tester.pumpAndSettle();
     }
+    final reveal = find.byTooltip('Parolayı göster');
+    await tester.ensureVisible(reveal);
+    await tester.pumpAndSettle();
+    await tester.tap(reveal);
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<TextField>(find.byType(TextField).last).obscureText,
+      isFalse,
+    );
     expect(
       tester.widget<TextField>(find.byType(TextField).last).controller!.text,
       'ağİ',
