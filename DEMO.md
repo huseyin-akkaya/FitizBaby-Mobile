@@ -10,6 +10,12 @@ Android uygulaması web ve API için aynı HTTPS adresini kullanır. Normal çal
 4. Webde bir favori ve bir öğün kaydedin. Alttaki **Mobil katalog** düğmesine dokunun. Sağ üst menüden Favoriler ve Öğünler ekranlarını açın. Aynı ürün ve tarihi karşılaştırın. Misafir modunda tarayıcıya kaydedilen veriler ayrı tutulur.
 5. Flutter kataloğundan geri dönün. Gerekirse alttaki **Yenile** düğmesine dokunun. Çıkış yaptıktan sonra giriş ekranının açıldığını kontrol edin.
 
+## Telefondan Filiz ve hesap kontrolü
+
+1. Girişten sonra sağ üst menüden **Filiz ayarları** seçeneğini açın. “Filiz aktif” seçimini kaldırıp pencereyi kapatın. Karşılaştırma ekranındaki menüden tekrar açıp Filiz’i etkinleştirin. Seçimler bu cihazda hesap bazında saklanır.
+2. Teksüt Lor Peyniri’ni favorilere ekleyin. Yenilediğinizde “Favorilerimde” yazdığını kontrol edin. “Bugünüm” ve “İlerlemem” sayfalarına geçin. Kayıt olmayan günler de takvimde görünür.
+3. Aly Tortilla Lavaş 390 g, Aly Grilled 520 g ve UNO Tam Buğday Lavaş 325 g ürünlerini karşılaştırın. İki Aly ürününün yanında “Eş lider” görünür. Her birinde 8 katkı ve 2 koruyucu eşleşir.
+
 ## Kişisel ürün ekleme
 
 1. Mobil katalogda “zzzyok123” arayın ve **Ürün ekle** düğmesine dokunun.

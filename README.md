@@ -1,6 +1,6 @@
 # FitizBaby Mobil
 
-**SPEC 1.17** · [Değişiklik günlüğü](SPEC.md#9-değişiklik-günlüğü) · [Kabul ölçütleri](SPEC.md#7-kabul-ölçütleri) · [PDF](output/pdf/FitizBaby-SPEC-1.17.pdf)
+**SPEC 1.18** · [Değişiklik günlüğü](SPEC.md#9-değişiklik-günlüğü) · [Kabul ölçütleri](SPEC.md#7-kabul-ölçütleri) · [PDF](output/pdf/FitizBaby-SPEC-1.18.pdf)
 
 FitizBaby, paketli gıdaların besin değerlerini incelemek, ürün karşılaştırmak ve günlük öğünleri takip etmek için geliştirilen bir Flutter uygulamasıdır. Android uygulaması ve web sitesi aynı demo hesabını kullanır.
 
@@ -49,7 +49,7 @@ Her hazır üründe kalori, protein, karbonhidrat, şeker, yağ, doymuş yağ ve
 
 **Karşılaştır** ekranı önce sonucu ve gerekçesini gösterir. Aynı ürün grubunda ve aynı ölçüde hem katkı hem koruyucu sayısında en düşük değeri sağlayan ürün öne çıkar. İçerik ve besin değerleri ayrı ayrı açılır.
 
-Android 1.2.6+9 ve web aynı katkı sözlüğünü kullanır. Eşleşen ad ve E kodu bir kez sayılır. Tanınmayan içerikler olabilir. Sayı, katkı miktarını, doğallığı veya sağlık riskini ölçmez. Alerjenler için güncel ambalajı kontrol edin.
+Android 1.2.7+10 ve web aynı katkı sözlüğünü kullanır. Eşleşen ad ve E kodu bir kez sayılır. Tanınmayan içerikler olabilir. Sayı, katkı miktarını, doğallığı veya sağlık riskini ölçmez. Alerjenler için güncel ambalajı kontrol edin.
 
 ## Geliştirme
 

@@ -1,6 +1,6 @@
 # FitizBaby uygulama planı
 
-[SPEC 1.17](SPEC.md) işlevleri ve kabul ölçütlerini tanımlar. Bu plan, kodun nasıl çalıştığını ve demoda hangi davranışların sınanacağını açıklar.
+[SPEC 1.18](SPEC.md) işlevleri ve kabul ölçütlerini tanımlar. Bu plan, kodun nasıl çalıştığını ve demoda hangi davranışların sınanacağını açıklar.
 
 ## 1. Giriş ve hesap sınırı
 
@@ -52,6 +52,7 @@ Aynı ad ve kod bir kez sayılır. Sayılar eşitse karşılaştırma eşitlik b
 | K35–K37 | Fotoğrafı cihazda Türkçe oku, metin düzeltmesini ve aynı gruptaki önerileri kontrol et. | 24 Flutter ve 11 web/sunucu testi geçti. Chrome’da örnek ketçap etiketi okundu. 320, 360 ve 1280 pikselde yatay taşma görülmedi. Fiziksel kamerayla çekim ayrıca sınanmalı. |
 | K38–K39 | [Karşılaştırma sonucunu](lib/widgets/quick_comparison.dart) farklı seçim sıraları, beraberlik ve doğrulanmamış etiketlerle sına. | 26 Flutter ve 14 web/sunucu testi geçti. Tarayıcıda 320, 360 ve 1280 pikselde seçim değişikliği ve ayrıntılar kontrol edildi. |
 | K1–K39 | [Kabul testleri raporu](TEST-RAPORU.md) | 29.12.2026 tarihinde Flutter, web, yerel PostgreSQL ve Small Phone başlatma kontrolleri yapıldı. Fiziksel kamera ve gerçek posta teslimi açık kaldı. |
+| K1, K6, K12, K38–K39 | Android’de hesap verilerine erişim, Filiz ayarları ve üç lavaşın karşılaştırması | 320 × 568 pikselde eski tarayıcı koşullarıyla yeniden deneme, favori kaydı, takvim, Filiz tercihleri ve iki eş lider doğrulandı. [1.18 test kaydı](TEST-RAPORU.md) |
 
 **Cihazda son kontrol** · [Demo yönergesini](DEMO.md) izleyerek aynı hesabın favorisini ve aynı günün öğününü web ile mobilde karşılaştır. Gerçek Android telefonda metni büyüt ve klavye açıkken taşma olup olmadığını dene.
 

@@ -1,10 +1,20 @@
 # FitizBaby kabul testleri
 
-29.12.2026 · Android 1.2.6+9 · [SPEC 1.17](SPEC.md)
+29.12.2026 · Android 1.2.7+10 · [SPEC 1.18](SPEC.md)
 
-Test kapsamı SPEC 1.16’daki 39 ölçüttür. 1.17’de aynı ölçütler korundu. Aşağıdaki tablo hangi adımların ekranda, hangilerinin uygulama kodu veya sunucu üzerinden kontrol edildiğini belirtir.
+SPEC 1.18, önceki 39 ölçütü korur. Aşağıdaki tablo hangi adımların ekranda, hangilerinin uygulama kodu veya sunucu üzerinden kontrol edildiğini belirtir.
 
-## Sonuçlar
+## 1.18 telefon kontrolleri
+
+- Eski Android tarayıcısını taklit etmek için önce `AbortSignal.any` kapatıldı. Önceki sürümde ürünler, favoriler ve beslenme kayıtları aynı anda hata verdi. Düzeltmeden sonra hem bu özellik hem de `AbortSignal.timeout` kapalıyken yerel deneme hesabında ürünler, Teksüt Lor detayı, Bugünüm ve İlerlemem açıldı.
+- Favori ve beslenme istekleri özellikle engellendi. Yükleniyor yazısı hatayla birlikte görünmedi. Bağlantı geri geldiğinde yeniden deneme ile kaydedilen favori sayfa yenilendiğinde korundu ve haftalık takvim yüklendi.
+- 320 × 568 pikselde menüden Filiz kapatıldı. Karşılaştırmada tercih korundu ve aynı menüden tekrar etkinleştirildi. Etiket tarama ekranında ve 1280 piksel genişlikte de ayarlar açıldı.
+- Karşılaştırmada Aly 390 g ve Aly Grilled 520 g eş lider oldu. UNO Tam Buğday 325 g için 11 katkı ve 2 koruyucu eşleşti. Açık adla birlikte yazılmayan E500 için otomatik alt tür atanmadı.
+- Flutter’da 30 test, web ve sunucuda 79 test geçti. Ayrı PostgreSQL çalıştırmalarında 97, 7 ve 2 test geçti. Ortak testler nedeniyle bu sayılar toplanmaz. Flutter analizi, web derlemesi ve kod denetimi tamamlandı. Canlı sürümün dosya adı yerel derlemeyle eşleşti, sağlık kontrolü 200 döndürdü.
+- Geçici Small Phone emülatöründe 1.2.6 üzerine 1.2.7 kuruldu. Android soğuk başlatmayı başarılı bildirdi. Uygulamanın çalıştığı ve yüklü sürümün 1.2.7 olduğu doğrulandı.
+- Fiziksel telefonda oturum açılarak geri tuşu ve Filiz etkileşimi denenmedi.
+
+## 1.17 sonuçları
 
 | Ortam | Sonuç |
 | --- | --- |

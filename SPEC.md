@@ -7,7 +7,7 @@
 | Ad Soyad | Teslim nüshasında |
 | Öğrenci No | Teslim nüshasında |
 | Uygulamanın adı | FitizBaby |
-| Sürüm | 1.17 |
+| Sürüm | 1.18 |
 | Tarih | 29.12.2026 |
 
 ## 1. Uygulamanın özeti
@@ -50,7 +50,7 @@ Markette iki lavaş paketini elime aldığımda hangisinde daha az katkı maddes
 | --- | --- | --- |
 | Giriş | FitizBaby görseli, e-posta, parola, Türkçe harfler, @ işareti, “Giriş yap” ve “Kaydol” | Doğru bilgilerle ana sayfa açılır. “Kaydol” tarayıcıyı açar. |
 | Kayıt | Ad, e-posta, parola, parola tekrarı ve e-posta doğrulama kodu | Kayıt tamamlanınca kullanıcı uygulamaya döner ve giriş yapar. |
-| Ana sayfa | Web menüsü, tanıtım, “Ürünleri keşfet” bağlantısı ve altta “Mobil katalog”, “Yenile”, “Çıkış” | Web sayfalarına veya mobil kataloğa geçilir. Çıkışta giriş ekranı açılır. |
+| Ana sayfa | Menüde “Filiz ayarları”, altta “Mobil katalog”, “Etiketi tara”, “Yenile” ve “Çıkış” | Web sayfalarına veya mobil kataloğa geçilir. Çıkışta giriş ekranı açılır. |
 | Web ürünleri | Ürün kartları, grup seçimi, etiket tercihleri ve ürün ekleme düğmesi | Seçilen ürünün detayı, karşılaştırma veya kişisel ürün formu açılır. |
 | Ürün ekleme | Ad, marka, kategori, ölçü, besin tablosu, içindekiler ve isteğe bağlı fotoğraf | “Bilgileri kontrol et” ile özet açılır. Kullanıcı düzeltebilir veya kaydedebilir. |
 | Etiketi tara | Kamera, galeri, büyütme, düzenlenebilir metin, ürün grubu ve onay | Alt çubuktan veya Ürünler sayfasından açılır. Öneriye dokununca ürün detayına geçilir. |
@@ -158,7 +158,7 @@ Denemelerde aksi belirtilmedikçe mobil katalog kullanılır. Arama denemelerine
 | K36 | Alternatif | Domates, tuz ve E211 içeren bir metinle Ketçap grubunu seç ve onayla. | Sodyum benzoat koruyucu olarak görünür. Uygun en fazla üç ketçap, sayı farklarıyla gösterilir. |
 | K37 | Belirsiz kod | Metne E999 ekle ve tekrar onayla. | Eski sonuç silinir. Kod için uyarı verilir ve öneri gösterilmez. |
 | K38 | Hızlı sonuç | UNO Geleneksel ile Aly Tam Buğdaylı lavaşı karşılaştır. | En üstte Aly ve “3 daha az katkı” görünür. Ayrıntılar kapalıdır. |
-| K39 | Eşitlik | İki eşit etiket seç. Sonra farklı gruptan bir ürün ekle. | Önce beraberlik, ardından kazanan seçilememe nedeni görünür. |
+| K39 | Eşitlik | Aly 390 g, Aly Grilled 520 g ve UNO Tam Buğday 325 g lavaşları seç. Sonra farklı gruptan bir ürün ekle. | İki Aly 8 katkı ve 2 koruyucuyla eş lider olur. Grup değişince kazanan gösterilmez. |
 
 K19 ve K22’de örnek ürünler elle kontrol edilir. Tüm katalog denetiminde 500 ürünün her birinde yedi temel değer, kaynak, fotoğraf, küçük önizleme ve en az beş alternatif bulunmalıdır.
 
@@ -193,3 +193,4 @@ Sürüm numarası bu belgeyi ve kapsadığı özellikleri izler. Web ve mobil ba
 | 1.15 | 27.12.2026 | İçindekiler fotoğrafını okuma ve alternatif önerme kapsama alındı (2, 3, 6 ve K35–K37). [Web · 6924270](https://github.com/huseyin-akkaya/FitizBaby/commit/6924270ee6d8f90a792045fc8eb310a8694f53f0) [Mobil · 435c1a0](https://github.com/huseyin-akkaya/FitizBaby-Mobile/commit/435c1a0cd3926f050024c8135c592b651bf50944) | Katalogda olmayan ürünlerin etiketlerini de markette incelemek. |
 | 1.16 | 27.12.2026 | Sonuç ve gerekçe en üste taşındı. Ayrıntılar isteğe bağlı açılır (3, 6 ve K38–K39). [Web · 24054f4](https://github.com/huseyin-akkaya/FitizBaby/commit/24054f429355705736940fe432f87c8f55ba3d6f) [Mobil · fb70fe8](https://github.com/huseyin-akkaya/FitizBaby-Mobile/commit/fb70fe813024b1b5de4027e09309c3638132f367) | Markette karar verirken uzun tabloları kaydırmadan farkı görmek. |
 | 1.17 | 29.12.2026 | Giriş yönü, arama, dört ürün seçimi, miktar ve ölçü uyarıları düzeltildi (K1, K5, K18, K23–K29). [Web · 7c247e2](https://github.com/huseyin-akkaya/FitizBaby/commit/7c247e291603da072ef900df1c043110fed0bf4b) [Mobil · a1cd227](https://github.com/huseyin-akkaya/FitizBaby-Mobile/commit/a1cd2276414d4ace2f4ab1a8cbb0720b85b9c8a5) | Kullanıcı denemelerinde bulunan hataları gidermek ve tekrarını önlemek. |
+| 1.18 | 29.12.2026 | Android hesap istekleri ve geri tuşu düzeltildi. Filiz ayarları menüye eklendi. E500 ile birlikte yazılan sodyum bikarbonat bir kez sayılıyor (K1, K6, K12, K38–K39). [Web · 402e5b6](https://github.com/huseyin-akkaya/FitizBaby/commit/402e5b6e8f3db203d6333449e318d4fa16dbec7a) [Mobil · 72fc0e7](https://github.com/huseyin-akkaya/FitizBaby-Mobile/commit/72fc0e7daa7b85575ab6c97b4250b405270f3cbd) | Telefonda kayıtları ve ayarları erişilebilir tutmak, lavaş karşılaştırmasında hatalı belirsizliği gidermek. |
