@@ -48,7 +48,11 @@ class _MealsState extends State<Meals> {
     try {
       Map? body;
       if (p != null) {
-        final value = number(amount.text);
+        final raw = amount.text.trim().replaceAll(',', '.');
+        if (!RegExp(r'^(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)$').hasMatch(raw)) {
+          throw 'Geçerli bir miktar girin.';
+        }
+        final value = number(raw);
         if (!value.isFinite || value <= 0 || value > 100000) {
           throw 'Geçerli bir miktar girin.';
         }
@@ -64,11 +68,11 @@ class _MealsState extends State<Meals> {
           if (old['snapshot']?['serving'] != p.serving) {
             throw 'Kayıtlı ürünün birimi farklı veya eksik.';
           }
-          rows[index] = {
-            ...old,
-            'mode': 'custom',
-            'amount': quantity(old) + value,
-          };
+          final total = quantity(old) + value;
+          if (total > 100000) {
+            throw 'Aynı öğünde bu ürünün toplam miktarı 100.000 değerini aşamaz.';
+          }
+          rows[index] = {...old, 'mode': 'custom', 'amount': total};
         }
         body = {'revision': doc!['revision'], 'data': data};
       }
@@ -113,7 +117,7 @@ class _MealsState extends State<Meals> {
               "${meals[key]} · ${snapshot?['name'] ?? row['productId']}",
             ),
             subtitle: Text(
-              "$q ${snapshot?['serving']?.split(' ').last ?? '—'}",
+              "${q == q.truncate() ? q.truncate() : q} ${snapshot?['serving']?.split(' ').last ?? '—'}",
             ),
           ),
         );

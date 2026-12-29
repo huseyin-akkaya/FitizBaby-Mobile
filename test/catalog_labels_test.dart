@@ -179,6 +179,10 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  test('K29 · Ölçü farkı grup farkından önce açıklanır', () {
+    expect(compareLabels([dry, otherType]).reason, contains('ölçüleri farklı'));
+  });
+
   test('K39 · Eşit, doğrulanmamış ve farklı gruptaki ürünler', () {
     expect(compareLabels([others.first, others.last]).leaders, hasLength(2));
     for (final p in [dry, otherType, example('Q', rankable: false)]) {

@@ -12,13 +12,13 @@ Verdict compareLabels(List<Product> items) {
   if (items.any((p) => !p.canRank)) {
     return skip('Eksik veya doğrulanmamış etiket var.');
   }
-  if (items.first.family.isEmpty ||
-      items.any((p) => !p.sameType(items.first))) {
-    return skip('Aynı gruptan ürünler seç.');
-  }
   if (items.first.serving.isEmpty ||
       items.any((p) => p.serving != items.first.serving)) {
     return skip('Referans ölçüleri farklı.');
+  }
+  if (items.first.family.isEmpty ||
+      items.any((p) => !p.sameType(items.first))) {
+    return skip('Aynı gruptan ürünler seç.');
   }
   int additives(Product p) => p.review!.items.length;
   int preservatives(Product p) => p.review!.preservatives.length;
