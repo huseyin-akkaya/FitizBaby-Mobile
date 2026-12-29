@@ -1,6 +1,6 @@
 # FitizBaby Mobil
 
-**SPEC 1.18** · [Değişiklik günlüğü](SPEC.md#9-değişiklik-günlüğü) · [Kabul ölçütleri](SPEC.md#7-kabul-ölçütleri) · [PDF](output/pdf/FitizBaby-SPEC-1.18.pdf)
+**SPEC 1.19** · [Değişiklik günlüğü](SPEC.md#9-değişiklik-günlüğü) · [Kabul ölçütleri](SPEC.md#7-kabul-ölçütleri) · [PDF](output/pdf/FitizBaby-SPEC-1.19.pdf)
 
 FitizBaby, paketli gıdaların besin değerlerini incelemek, ürün karşılaştırmak ve günlük öğünleri takip etmek için geliştirilen bir Flutter uygulamasıdır. Android uygulaması ve web sitesi aynı demo hesabını kullanır.
 
@@ -45,7 +45,7 @@ Her hazır üründe kalori, protein, karbonhidrat, şeker, yağ, doymuş yağ ve
 
 **Ketçap** arayın. Ürün detayında **Benzerleri karşılaştır** ile en fazla üç alternatif seçin. Etiket filtresinde koruyucu, tatlandırıcı veya palm yağı gibi seçenekleri işaretleyin. Filtre seçildiğinde eksik ve doğrulanmamış etiketler de gizlenir.
 
-**Etiketi tara** seçeneğini Android alt çubuğundaki tarayıcı simgesinden veya [webde](https://fitizbaby-demo.onrender.com/etiket) açın. İçindekiler bölümünü çekin veya galeriden seçin. Metni kontrol edip ürün grubunu seçin. Türkçe okuyucu ilk kullanımda internetten yüklenir. Fotoğraf ve metin cihazda işlenir. Önerilerde eşleşen katkı ve koruyucu sayılarından en az biri azalır, diğeri artmaz.
+**Etiketi tara** seçeneğini Android alt çubuğundaki tarayıcı simgesinden veya [webde](https://fitizbaby-demo.onrender.com/etiket) açın. İçindekiler bölümünü çekin veya galeriden seçin. Metni kontrol edip ürün grubunu seçin. Türkçe okuyucu ilk kullanımda internetten yüklenir. Fotoğraf ve metin cihazda işlenir. Şüpheli sayılara dokunup ambalajla karşılaştırın. Benzer etiket bulunursa ayrı açılır ve okunan listenin yerini almaz. Önerilerde eşleşen katkı ve koruyucu sayılarından en az biri azalır, diğeri artmaz.
 
 **Karşılaştır** ekranı önce sonucu ve gerekçesini gösterir. Aynı ürün grubunda ve aynı ölçüde hem katkı hem koruyucu sayısında en düşük değeri sağlayan ürün öne çıkar. İçerik ve besin değerleri ayrı ayrı açılır.
 

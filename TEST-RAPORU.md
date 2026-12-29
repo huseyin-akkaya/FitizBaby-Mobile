@@ -1,8 +1,16 @@
 # FitizBaby kabul testleri
 
-29.12.2026 · Android 1.2.7+10 · [SPEC 1.18](SPEC.md)
+29.12.2026 · Android 1.2.7+10 · [SPEC 1.19](SPEC.md)
 
 SPEC 1.18, önceki 39 ölçütü korur. Aşağıdaki tablo hangi adımların ekranda, hangilerinin uygulama kodu veya sunucu üzerinden kontrol edildiğini belirtir.
+
+## 1.19 etiket tarama
+
+- Yerel Chrome’da 320 piksel genişlikte iki dilli, kıvrımlı granola ambalajı denendi. İlk sürümde üretici açıklaması nedeniyle alkol uyarısı oluştu. Düzeltilen sürümde Türkçe listenin sonundaki iz uyarısı korundu. İkinci dil ve üretici adresi analiz alanına girmedi.
+- Ayçiçek lesitini bir kez E322 olarak eşleşti. Granola grubunda üç öneri görüldü. Benzer katalog kaydı fotoğraftan okunan metni değiştirmedi.
+- Bazı yüzdeler ve kelimeler yanlış okundu. Sayıya dokununca metindeki yeri seçildi. Metin değişikliği onayı ve sonucu sıfırladı. Belirsiz E2O2 kodunda öneri çıkmadı. Düz bir test etiketinde E211 korundu.
+- Web ve sunucu testlerinden 83’ü geçti. Ayrı veritabanı gereken 61 test için geçici PostgreSQL denetimleri de çalıştırıldı. Üç grupta 97, 7 ve 2 test geçti. Derleme ve kod denetimi başarılıydı.
+- Tarayıcı testi fiziksel kamera denemesi veya genel bir doğruluk ölçümü değildir. Android 1.2.7 paketinde değişiklik yok.
 
 ## 1.18 telefon kontrolleri
 

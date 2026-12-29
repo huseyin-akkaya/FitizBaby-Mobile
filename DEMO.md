@@ -41,6 +41,13 @@ Webde Calve Ketçap’ı açın. **Benzerleri karşılaştır** bölümünden He
 3. Örnek deneme için “Domates, şeker, sirke, tuz, koruyucu (E211)” yazılı bir görsel kullanın. **Ketçap** seçip kontrol kutusunu işaretleyin ve **İçeriği incele** düğmesine dokunun.
 4. Sodyum benzoat ve önerilerdeki sayı farklarını kontrol edin. Metne E999 ekleyin. Önceki sonuç ve onay silinmeli, yeniden incelemede öneri çıkmamalı.
 
+### İki dilli ambalajda deneme
+
+- Türkçe içindekiler listesinin tamamını ve hemen altındaki uyarıyı kadraja alın. Metin doğru ayrılmadıysa **İlk okunan metni göster** bölümüne ve fotoğrafa bakın.
+- Şüpheli bir sayıya dokunarak metindeki yerini seçin. Yüzdeleri ve katkı kodlarını paketten kontrol edin. Örneğin, fotoğrafta görülen %2 bazı taramalarda 962 olarak okunabilir.
+- **Benzer etiket** görünürse ürünün farklı bir tarifi olabileceğini dikkate alın. Grubu seçmek içerik metnini değiştirmez.
+- İçindekilerde “Emülgatör (Ayçiçek Lesitini)” yazan bir örnekte onaydan sonra lesitin E322 olarak eşleşir. Üreticinin alkol katılmadığına ilişkin açıklaması ürünü kapsam dışına çıkarmamalıdır.
+
 ## Ürün fotoğraflarını kontrol etme
 
 Webde ve **Mobil katalog** bölümünde lavaş arayın. UNO ve Aly paketlerini listede bulun. UNO detayını açın ve benzer ürünler arasından Aly Tam Buğdaylı’yı seçin. Karşılaştırmada her iki ürünün fotoğrafını kontrol edin. Üreticiler ambalajları değiştirebilir.

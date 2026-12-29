@@ -7,7 +7,7 @@
 | Ad Soyad | Teslim nüshasında |
 | Öğrenci No | Teslim nüshasında |
 | Uygulamanın adı | FitizBaby |
-| Sürüm | 1.18 |
+| Sürüm | 1.19 |
 | Tarih | 29.12.2026 |
 
 ## 1. Uygulamanın özeti
@@ -53,7 +53,7 @@ Markette iki lavaş paketini elime aldığımda hangisinde daha az katkı maddes
 | Ana sayfa | Menüde “Filiz ayarları”, altta “Mobil katalog”, “Etiketi tara”, “Yenile” ve “Çıkış” | Web sayfalarına veya mobil kataloğa geçilir. Çıkışta giriş ekranı açılır. |
 | Web ürünleri | Ürün kartları, grup seçimi, etiket tercihleri ve ürün ekleme düğmesi | Seçilen ürünün detayı, karşılaştırma veya kişisel ürün formu açılır. |
 | Ürün ekleme | Ad, marka, kategori, ölçü, besin tablosu, içindekiler ve isteğe bağlı fotoğraf | “Bilgileri kontrol et” ile özet açılır. Kullanıcı düzeltebilir veya kaydedebilir. |
-| Etiketi tara | Kamera, galeri, büyütme, düzenlenebilir metin, ürün grubu ve onay | Alt çubuktan veya Ürünler sayfasından açılır. Öneriye dokununca ürün detayına geçilir. |
+| Etiketi tara | Kamera, galeri, büyütme, düzenlenebilir metin, şüpheli sayılar, varsa benzer etiket, ürün grubu ve onay | Alt çubuktan veya Ürünler sayfasından açılır. Öneriye dokununca ürün detayına geçilir. |
 | Mobil katalog | Arama, kategori, marka, protein ve etiket filtreleri, sıralama, fotoğraflı kartlar, kalp ve “Kıyasla” | Ürün detayı veya karşılaştırma açılır. Sağ üst menüden favorilere, öğünlere ve asistana geçilir. |
 | Ürün detayı | Fotoğraf, marka, ölçü, besin tablosu, kaynak, içindekiler ve koruyucu uyarıları | “Benzerleri karşılaştır” seçim listesini, “Öğüne ekle” seçilen ürünle öğün ekranını açar. |
 | Benzer ürünler | İlk ürünün adı, aynı gruptaki alternatifler, fotoğraflar ve seçim kutuları | “Etiketleri karşılaştır” ile ilk ürün ve seçilen alternatifler birlikte açılır. |
@@ -154,7 +154,7 @@ Denemelerde aksi belirtilmedikçe mobil katalog kullanılır. Arama denemelerine
 | K32 | Kişisel ürün | Mobil katalogda olmayan bir ürünü ara. “Ürün ekle”ye dokun. | Uygulama içinde aynı hesapla ürün formu açılır. Menüde de aynı seçenek bulunur. |
 | K33 | Etiket kontrolü | Karbonhidratı 5 g, şekeri 9 g gir. Uyarıdan sonra şekeri 3 g yap ve özeti aç. | Hatalı değer kaydedilmez. Özette 3 g görünür. “Bilgileri düzelt” alanları korur. |
 | K34 | Aynı ürün | Marka ve ad olarak Teksüt ve Lor Peyniri girip özeti aç. | Eşleşme uyarısı görünür. Kullanıcı kaydetmeden geri dönebilir. |
-| K35 | Etiket okuma | Türkçe bir etiketi galeriden seç, büyüt ve bir kelimeyi düzelt. | Metin değişince onay sıfırlanır. Onaysız inceleme yapılamaz. |
+| K35 | Etiket okuma | İki dilli etiketi seç, şüpheli sayıya dokun ve metni düzelt. | Türkçe liste ve iz uyarısı korunur. Değişiklik onayı sıfırlar. Onay olmadan inceleme başlamaz. |
 | K36 | Alternatif | Domates, tuz ve E211 içeren bir metinle Ketçap grubunu seç ve onayla. | Sodyum benzoat koruyucu olarak görünür. Uygun en fazla üç ketçap, sayı farklarıyla gösterilir. |
 | K37 | Belirsiz kod | Metne E999 ekle ve tekrar onayla. | Eski sonuç silinir. Kod için uyarı verilir ve öneri gösterilmez. |
 | K38 | Hızlı sonuç | UNO Geleneksel ile Aly Tam Buğdaylı lavaşı karşılaştır. | En üstte Aly ve “3 daha az katkı” görünür. Ayrıntılar kapalıdır. |
@@ -194,3 +194,4 @@ Sürüm numarası bu belgeyi ve kapsadığı özellikleri izler. Web ve mobil ba
 | 1.16 | 27.12.2026 | Sonuç ve gerekçe en üste taşındı. Ayrıntılar isteğe bağlı açılır (3, 6 ve K38–K39). [Web · 24054f4](https://github.com/huseyin-akkaya/FitizBaby/commit/24054f429355705736940fe432f87c8f55ba3d6f) [Mobil · fb70fe8](https://github.com/huseyin-akkaya/FitizBaby-Mobile/commit/fb70fe813024b1b5de4027e09309c3638132f367) | Markette karar verirken uzun tabloları kaydırmadan farkı görmek. |
 | 1.17 | 29.12.2026 | Giriş yönü, arama, dört ürün seçimi, miktar ve ölçü uyarıları düzeltildi (K1, K5, K18, K23–K29). [Web · 7c247e2](https://github.com/huseyin-akkaya/FitizBaby/commit/7c247e291603da072ef900df1c043110fed0bf4b) [Mobil · a1cd227](https://github.com/huseyin-akkaya/FitizBaby-Mobile/commit/a1cd2276414d4ace2f4ab1a8cbb0720b85b9c8a5) | Kullanıcı denemelerinde bulunan hataları gidermek ve tekrarını önlemek. |
 | 1.18 | 29.12.2026 | Android hesap istekleri ve geri tuşu düzeltildi. Filiz ayarları menüye eklendi. E500 ile birlikte yazılan sodyum bikarbonat bir kez sayılıyor (K1, K6, K12, K38–K39). [Web · 402e5b6](https://github.com/huseyin-akkaya/FitizBaby/commit/402e5b6e8f3db203d6333449e318d4fa16dbec7a) [Mobil · 72fc0e7](https://github.com/huseyin-akkaya/FitizBaby-Mobile/commit/72fc0e7daa7b85575ab6c97b4250b405270f3cbd) | Telefonda kayıtları ve ayarları erişilebilir tutmak, lavaş karşılaştırmasında hatalı belirsizliği gidermek. |
+| 1.19 | 29.12.2026 | Etiket taramada eğri satırlar düzleştiriliyor. Türkçe liste ayrılıyor. Şüpheli sayılar seçilebiliyor. Varsa benzer etiket ayrıca gösteriliyor (K35–K37). [Web · 8334017](https://github.com/huseyin-akkaya/FitizBaby/commit/83340178cc2852135d2d53b8ebc7a8cf1462d1a6) | İkinci dil ve üretici açıklamalarının yanlış uyarı oluşturmasını önlemek, hatalı okumayı düzeltmeyi kolaylaştırmak. |

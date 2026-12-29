@@ -1,6 +1,6 @@
 # FitizBaby uygulama planı
 
-[SPEC 1.18](SPEC.md) işlevleri ve kabul ölçütlerini tanımlar. Bu plan, kodun nasıl çalıştığını ve demoda hangi davranışların sınanacağını açıklar.
+[SPEC 1.19](SPEC.md) işlevleri ve kabul ölçütlerini tanımlar. Bu plan, kodun nasıl çalıştığını ve demoda hangi davranışların sınanacağını açıklar.
 
 ## 1. Giriş ve hesap sınırı
 
@@ -24,6 +24,8 @@ API her hazır ürün için family alanını gönderir. Mobil katalog grup, ür�
 ### Etiket analizi
 
 [Ortak analiz](https://github.com/huseyin-akkaya/FitizBaby/blob/fd64e6010b399a19664e76ecc2acfc0ba105f250/src/utils/labelReview.js) yalnızca içindekiler metnini tarar. API, ürünle birlikte labelReview alanını döndürür. Flutter [etiket kartı](lib/widgets/label_panel.dart) bu sonuçları gösterir. Eski bir API sonuç göndermediğinde analiz mevcut değil uyarısı çıkar.
+
+[Etiket okuyucu](https://github.com/huseyin-akkaya/FitizBaby/blob/83340178cc2852135d2d53b8ebc7a8cf1462d1a6/src/utils/readPhoto.js) sık yazılı bölümü bulup satır aralıklarını izler. Bölümün başı ve sonu ayırt edilemezse fotoğrafın tamamını okur. Okunan sayılar için otomatik düzeltme yapılmaz. Katalogla kelime benzerliği yüksek ve diğer adaylardan ayrışan bir kayıt varsa kullanıcı onu ayrıca inceleyebilir.
 
 Aynı ad ve kod bir kez sayılır. Sayılar eşitse karşılaştırma eşitlik bildirir. Sıralamada ikinci ölçüt koruyucu sayısıdır. Kişisel, kaynaksız ve çözülemeyen kod içeren kayıtlar sona bırakılır. Web detayında aynı türde daha az katkı eşleşen, koruyucu sayısı daha yüksek olmayan bir ürün varsa doğrudan karşılaştırma açılabilir.
 
@@ -53,6 +55,7 @@ Aynı ad ve kod bir kez sayılır. Sayılar eşitse karşılaştırma eşitlik b
 | K38–K39 | [Karşılaştırma sonucunu](lib/widgets/quick_comparison.dart) farklı seçim sıraları, beraberlik ve doğrulanmamış etiketlerle sına. | 26 Flutter ve 14 web/sunucu testi geçti. Tarayıcıda 320, 360 ve 1280 pikselde seçim değişikliği ve ayrıntılar kontrol edildi. |
 | K1–K39 | [Kabul testleri raporu](TEST-RAPORU.md) | 29.12.2026 tarihinde Flutter, web, yerel PostgreSQL ve Small Phone başlatma kontrolleri yapıldı. Fiziksel kamera ve gerçek posta teslimi açık kaldı. |
 | K1, K6, K12, K38–K39 | Android’de hesap verilerine erişim, Filiz ayarları ve üç lavaşın karşılaştırması | 320 × 568 pikselde eski tarayıcı koşullarıyla yeniden deneme, favori kaydı, takvim, Filiz tercihleri ve iki eş lider doğrulandı. [1.18 test kaydı](TEST-RAPORU.md) |
+| K35–K37 | İki dilli granola fotoğrafı, hatalı yüzde, alkol katılmadığı açıklaması ve E211 örneği | 320 pikselde lesitin eşleşti, üç alternatif açıldı. Okunan metin değişince onay ve önceki sonuç temizlendi. |
 
 **Cihazda son kontrol** · [Demo yönergesini](DEMO.md) izleyerek aynı hesabın favorisini ve aynı günün öğününü web ile mobilde karşılaştır. Gerçek Android telefonda metni büyüt ve klavye açıkken taşma olup olmadığını dene.
 
